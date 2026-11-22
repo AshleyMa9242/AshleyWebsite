@@ -398,3 +398,16 @@
 ## Selected work: two cards per row
 
 1. `.project-grid` is now 2 columns (was 3), so the UI/UX and Visual design cards fill the 1200px frame. The 32px gap and the single column at 768px and below are unchanged.
+
+## style.css reformatted for reading
+
+1. Rewrote css/style.css in Ashley's preferred layout: one property per line, 4-space indent, a blank line between rules, comments above the rule they describe, and section headings (Colours, Base, Page frame and top bar, Homepage cards, Project pages, Responsive, …). 153 → ~790 lines.
+2. Format only: a script confirmed the CSS is identical once comments and whitespace are removed, the rule order is unchanged, and all 26 original comments are kept.
+
+## HTML and JS reformatted for reading
+
+1. index.html, project.html and js/project.js now use the same layout as style.css: 4-space indent, one element (or one property) per line, blank lines between blocks, and section comments (===== Top bar =====, ===== Selected work =====, …). Text inside a paragraph stays on one line.
+2. project.js: the page-building code now names its parts (gallery, status, facts) before putting the header together. Same output.
+3. Checked with a script: both HTML pages are identical to before apart from whitespace between tags and the new comments; every project page (and the "not found" page) produces the same HTML and title as before; the left-rail, back-link and reduced-motion code is unchanged apart from whitespace.
+4. The project count check now expects 13 (Photo Vocab App was removed from project.js), so the console no longer logs an error.
+5. skills-lock.json and .impeccable/config.json were already formatted. .agents/, .vercel/ and the .md notes were not touched.
