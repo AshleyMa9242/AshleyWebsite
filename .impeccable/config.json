@@ -20,6 +20,39 @@
         ],
         "createdAt": "2026-11-16T02:44:40.779Z",
         "reason": "user decided: Ashley specified --color-bg #FBF4E1 (light tint of Pantone Anise Flower) as part of her new colour system"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-23T15:50:15.267Z",
+        "reason": "user requested Inter as the body font in this session"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-23T15:56:08.888Z",
+        "reason": "user asked for the Roomie reference: name pill floating inside each project card"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-23T16:06:02.977Z",
+        "reason": "page has 72px serif intro and 48px section headings; user asked for small, quiet poster captions"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "project.html"
+        ],
+        "createdAt": "2026-11-23T17:36:05.371Z",
+        "reason": "only borders on project.html are thin top/bottom section dividers (wireframe), 56px from the text; text sits flush left by design, not inside a box"
       }
     ]
   }

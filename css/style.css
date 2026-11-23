@@ -1,15 +1,26 @@
 /* ===== Colours ===== */
 
 :root {
-    --color-bg: #FBF4E1;                         /* page background (60%) - light tint of Pantone Anise Flower */
+    --color-bg: #FFFFFF;                         /* page background (60%) - white */
     --color-card: #F37E9B;                       /* project cards, simple screenshots (30%) - Pantone Rosy Future */
     --color-card-neutral: #F3EAD2;               /* project cards, colorful screenshots - warm sand */
-    --color-accent: #3AB0A2;                     /* tags, active/hover link line (10%) - Pantone Waterfall */
-    --color-text: #1A1A1A;                       /* main text */
-    --color-text-muted: rgba(26, 26, 26, 0.72);  /* secondary text */
+    --color-accent: #6B5FD8;                     /* nav marker, active/hover links (10%) - deep lavender, 4.9:1 on white */
+    --color-text: #3F3E4A;                       /* main text */
+    --color-text-muted: rgba(132, 130, 130, 0.72);  /* secondary text */
     --color-line: rgba(26, 26, 26, 0.2);         /* footer divider (kept) */
     --color-green: #C9D77E;                      /* only the unused .flow-line still refers to this */
-    --color-white: #FFFFFF;                      /* currently unused */
+    --color-white: #FFFFFF;                      /* project label pill */
+    --color-highlight: #E9E7FD;
+    --color-sky: #8FCBF0;                        /* homepage background blob - the Sheridan Ride card blue */                  /* text selection and "In progress" label - soft lavender */
+    --color-accent-text: var(--color-accent);    /* accent as text */
+
+    --page-x: 24px;                              /* page side padding: header, main grid and footer on every page */
+
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --font-libre-baskerville: "Libre Baskerville", "Libre Baskerville Fallback", Georgia, serif;
+   /* --font-libre-baskerville: "Nanum+Myeongjo:wght@800", Georgia, serif; */
+
 }
 
 /* ===== Base ===== */
@@ -22,7 +33,8 @@ body {
     margin: 0;
     background: var(--color-bg);
     color: var(--color-text);
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: var(--font-body);
+    font-weight: 400;
     font-size: 1rem;
     line-height: 1.5;
 }
@@ -45,9 +57,10 @@ a:hover {
     outline-offset: 2px;
 }
 
+/* Selected text: accent purple on a very light tint of it (every page). */
 ::selection {
-    color: var(--color-text);
-    background: var(--color-accent);
+    color: var(--color-accent-text);
+    background: var(--color-highlight);
 }
 
 /* ===== Page frame and top bar ===== */
@@ -55,6 +68,42 @@ a:hover {
 .page {
     width: min(1200px, calc(100% - 240px));
     margin-inline: auto;
+}
+
+/* Homepage grid: nav | content (800px max, centred) | matching spacer. Everything sits in the middle column
+   except the nav, which shares the first row with the hero so their tops line up. */
+.page--site main {
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 800px) minmax(110px, 1fr);
+    column-gap: 0;
+    align-items: start;
+}
+
+.page--site main > * {
+    grid-column: 2;
+}
+
+/* The nav's cell spans all 4 content rows (hero, work, posters, about) so it can stay stuck the whole way down.
+   Update the span if a section is added to or removed from <main>. */
+.page--site .site-nav {
+    position: sticky;
+    top: 104px; /* = main padding-top: scrolls up with the top bar, then stays 104px from the top */
+    grid-column: 1;
+    grid-row: 1 / span 4;
+}
+
+.page--site .hero {
+    grid-row: 1;
+}
+
+/* Project page: the sidebar's cell is row 1 next to the whole article; its top meets the hero image's top. */
+.page--project .site-nav {
+    grid-row: 1;
+    top: 48px;
+    padding-top: 0;
+}
+
+.site-nav-back {
+    margin-bottom: 16px;
 }
 
 .site-header {
@@ -150,15 +199,6 @@ footer,
     min-height: calc(100dvh - 220px);
 }
 
-.hero-title {
-    display: grid;
-    gap: 16px;
-}
-
-.note {
-    font: 700 1.5rem/1.2 'Gaegu', cursive;
-}
-
 h1 {
     max-width: 640px;
     font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem);
@@ -175,6 +215,13 @@ h2 {
     letter-spacing: -.015em;
 }
 
+/* Homepage type: every heading in Libre Baskerville, everything else in DM Sans.
+   Libre Baskerville ships in 400 only, so the weight follows it. */
+.page--site :is(h2, h3, h4) {
+    font-family: var(--font-libre-baskerville);
+    font-weight: 400;
+}
+
 h3 {
     font-size: 1.375rem;
     font-weight: 600;
@@ -189,15 +236,6 @@ p {
 .project-meta,
 .work-status {
     color: var(--color-text-muted);
-}
-
-/* Figma H2 scale: the one-line intro sits under the display name without competing with it. */
-.tagline {
-    max-width: 760px;
-    color: var(--color-text-muted);
-    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
-    font-weight: 300;
-    line-height: 1.25;
 }
 
 .facts {
@@ -226,7 +264,534 @@ dt {
     color: var(--color-text-muted);
 }
 
+/* ===== Homepage layout: logo top-left, side nav, serif intro in an 800px column ===== */
+
+.page.page--site {
+    width: auto;
+    margin-inline: 0;
+    padding-inline: var(--page-x);
+}
+
+.page--site .site-header {
+    padding-block: 24px;
+}
+
+/* One line, right side of the top bar: "Mon 23 Nov · Oakville · 8°C" (filled by js/site.js). */
+.weather {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.page--site .brand {
+    min-height: 0;
+}
+
+/* Small optical nudge so the top of "Work" meets the top of the "Hi" capital. */
+/* Text starts exactly at --page-x, the logo's left edge; the star hangs outside in the margin.
+   padding-top is the optical nudge so "Work" meets the top of the headline capital. */
+.site-nav {
+    flex-direction: column;
+    padding: 2px 24px 0 0;
+}
+
+/* Block links so long names wrap inside the sidebar column; padding-right keeps them off the main column. */
+.site-nav a {
+    position: relative;
+    display: block;
+    min-height: 0;
+    padding-block: 3px;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 21px;
+}
+
+/* Hover/focus: the text blurs away and a 5-petal flower blooms in its place.
+   The flower is absolute (no layout change); the text stays in the HTML, so screen readers still read it.
+   Touch devices (hover: none) never get the effect. Active items only change colour (rule above). */
+.nav-flower {
+    position: absolute;
+    left: 0;
+    top: 13.5px; /* middle of the first line */
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.nav-flower circle {
+    r: 0;
+    cx: 0;
+    cy: 0;
+    opacity: 0;
+    fill: var(--color-accent);
+}
+
+.nav-flower .ctr {
+    fill: var(--color-bg);
+}
+
+.nav-text {
+    display: inline-block;
+    transform-origin: left center;
+}
+
+@media (hover: hover) {
+    .nav-flower circle {
+        transition: r .5s cubic-bezier(.3, 1.4, .5, 1), cx .5s cubic-bezier(.3, 1.4, .5, 1),
+            cy .5s cubic-bezier(.3, 1.4, .5, 1), opacity .2s ease-out;
+    }
+
+    .nav-text {
+        transition: opacity .3s ease-out, transform .3s ease-out, filter .3s ease-out;
+    }
+
+    .site-nav a:is(:hover, :focus-visible) .nav-text {
+        opacity: 0;
+        transform: scale(.7);
+        filter: blur(3px);
+    }
+
+    .site-nav a:is(:hover, :focus-visible) .nav-flower circle {
+        r: 12px;
+        opacity: 1;
+    }
+
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .c0 { cx: 0; cy: -12px; }
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .c1 { cx: 11.41px; cy: -3.71px; }
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .c2 { cx: 7.05px; cy: 9.71px; }
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .c3 { cx: -7.05px; cy: 9.71px; }
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .c4 { cx: -11.41px; cy: -3.71px; }
+
+    .site-nav a:is(:hover, :focus-visible) .nav-flower .ctr {
+        r: 6px;
+    }
+}
+
+@media (hover: none) {
+    .nav-flower {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-flower circle,
+    .nav-text {
+        transition: none;
+    }
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current] {
+    color: var(--color-accent-text);
+}
+
+.site-nav a:active,
+.page--site .footer-links a:active {
+    opacity: .7;
+}
+
+.page--site main {
+    row-gap: 96px;
+    padding-top: 104px;
+}
+
+/* Hero to first project card ≈ 64px: 96px row gap - 56px + the card grid's 24px top margin. */
+.page--site .hero {
+    margin-bottom: -56px;
+}
+
+/* ===== Homepage background: two faint blobs behind the first screen ===== */
+/* The page is its own stacking context, so z-index -1 sits above the white body but below all content. */
+.page--site {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-blobs {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 100vh;
+    overflow: hidden;
+    opacity: .18;
+    pointer-events: none;
+}
+
+/* Blur on each blob (not the wrapper) so the soft edge fades out with no visible rim. */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: blob-drift 28s ease-in-out infinite alternate;
+}
+
+.blob--purple {
+    top: 18%;
+    left: 30%;
+    width: 280px;
+    height: 280px;
+    background: var(--color-accent);
+}
+
+.blob--blue {
+    top: 34%;
+    left: 52%;
+    width: 300px;
+    height: 300px;
+    background: var(--color-sky);
+    animation-name: blob-drift-alt;
+    animation-duration: 34s;
+    animation-delay: -11s;
+}
+
+@keyframes blob-drift {
+    from { transform: translate(0, 0) scale(.92); }
+    to   { transform: translate(60px, 40px) scale(1.12); }
+}
+
+@keyframes blob-drift-alt {
+    from { transform: translate(0, 0) scale(1.12); }
+    to   { transform: translate(-60px, -30px) scale(.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blob {
+        animation: none;
+    }
+}
+
+.page--site .hero {
+    align-content: start;
+    gap: 48px;
+    min-height: 0;
+}
+
+.hero-intro {
+    display: grid;
+    gap: 8px;
+}
+
+/* Typewriter intro (script in index.html). */
+.typing .hero-intro {
+    opacity: 0;
+}
+
+.type-char {
+    opacity: 0;
+}
+
+.type-char.is-typed {
+    opacity: 1;
+}
+
+/* Zero-width caret so it never pushes text onto a new line. */
+.type-caret {
+    position: relative;
+    display: inline-block;
+    width: 0;
+    height: .9em;
+}
+
+.type-caret::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: -.1em;
+    left: .06em;
+    width: 2px;
+    background: var(--color-accent);
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Second line of the intro: same serif at about 0.6 of the name line. */
+.hero-sub {
+    max-width: none;
+    font-family: var(--font-libre-baskerville);
+    font-size: clamp(1.75rem, .9rem + 2.8vw, 2.75rem);
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.hero h1,
+.case-title {
+    max-width: none;
+    font-family: var(--font-libre-baskerville);
+    font-size: clamp(2.5rem, 1rem + 5vw, 4.5rem);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+}
+
+.hero-info {
+    max-width: 520px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+    transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Reveal order after typing: 1) headline (typed), 2) info paragraph, 3) nav + Selected work cards, 0.4s later. */
+.page--site #work,
+.page--site .site-nav {
+    transition: opacity .9s cubic-bezier(.22, 1, .36, 1) .4s, transform .9s cubic-bezier(.22, 1, .36, 1) .4s;
+}
+
+/* Held back until the typewriter finishes (class removed by the script in index.html). */
+.intro-pending .hero-info,
+.intro-pending #work,
+.intro-pending .site-nav {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.hero-info .ink {
+    color: var(--color-text);
+}
+
+.hero-info .accent {
+    color: var(--color-accent-text);
+}
+
+.about p {
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* Footer: in normal flow at the end, same width and left edge as the card column. */
+.page--site .site-footer {
+    width: min(800px, 100% - 220px);
+    margin: 160px auto 0;
+    padding-block: 24px 48px;
+}
+
+.page--site .footer-row {
+    align-items: center;
+    margin: 0;
+}
+
+.footer-copy {
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.page--site .footer-links a {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.page--site .footer-links a:hover,
+.page--site .footer-links a:focus-visible {
+    color: var(--color-accent-text);
+}
+
+/* ===== Project page (Sheridan Ride) ===== */
+
+/* Two columns: the sidebar is exactly as wide as the homepage nav column; the main column is the rest.
+   (The % resolves where the variable is used: the grid and the footer share the same width.) */
+.page--project {
+    --rail: max(110px, (100% - 800px) / 2);
+}
+
+.page--project main {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    padding-top: 48px;
+}
+
+.cs-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+/* Text sits in a narrower column centred inside the main column. */
+.cs-intro,
+.cs-section {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.cs-intro {
+    display: grid;
+    gap: 16px;
+    margin-top: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.cs-title {
+    font-family: var(--font-libre-baskerville);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+.cs-lede {
+    color: var(--color-text-muted);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.cs-info {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.cs-info dt {
+    margin-bottom: 6px;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.cs-info dd {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.cs-prototype {
+    justify-self: start;
+    margin-top: 8px;
+    color: var(--color-accent-text);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.cs-prototype:hover,
+.cs-prototype:focus-visible {
+    text-decoration: underline;
+}
+
+.cs-prototype:active {
+    opacity: .7;
+}
+
+/* ~48px per section (24px above and below the divider). Overrides the older .case-section spacing. */
+.cs .cs-section {
+    display: grid;
+    gap: 12px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-block: 24px;
+}
+
+.cs > .case-gallery {
+    max-width: 800px;
+    margin: 56px auto 0;
+}
+
+/* Several hero images side by side on a sand panel, same 2:1 box as a single hero. */
+.cs-hero--set {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+    aspect-ratio: 2 / 1;
+    padding: 40px;
+    background: var(--color-card-neutral);
+}
+
+.cs-hero--set img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: contain;
+}
+
+.cs-section + .cs-section {
+    border-top: 1px solid var(--color-line);
+}
+
+.cs-section h2 {
+    font-size: clamp(32px, 1.5rem + 1vw, 36px);
+    line-height: 1.2;
+}
+
+.cs-eyebrow {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+}
+
+/* Footer lines up with the text column. */
+.page--project .site-footer {
+    width: auto;
+    margin: 48px 0 0 var(--rail);
+}
+
+.page--project .footer-row {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.page--project .footer-pager {
+    margin-bottom: 24px;
+}
+
+/* Footer row 1 on project pages: back / next. */
+.footer-pager {
+    margin-bottom: 24px;
+}
+
+.footer-pager a {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.footer-pager a:hover,
+.footer-pager a:focus-visible {
+    color: var(--color-accent-text);
+}
+
+.footer-pager a:active {
+    opacity: .7;
+}
+
 /* ===== Homepage: Selected work cards ===== */
+
+/* Cards without a case study yet are a <div> instead of an <a> (no link, no hover) and carry this label.
+   To publish one: turn the <div> back into <a href="project.html?id=…">, delete the label,
+   and add the id to CASE_STUDIES in project.html. */
+.soon-label {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.cover .soon-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-white);
+}
 
 .group-title {
     margin-top: 40px;
@@ -244,12 +809,13 @@ dt {
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
     margin-top: 24px;
 }
 
 .project {
+    position: relative;
     min-width: 0;
 }
 
@@ -264,28 +830,48 @@ dt {
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2 / 1;
+    max-width: 800px;
+    max-height: 400px;
     min-height: 0;
     padding: 20px;
     overflow: hidden;
-    border-radius: 16px;
+    border: 1px solid rgba(26, 26, 26, .06);
+    border-radius: 24px;
     background: var(--color-card);
-    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(26, 26, 26, .04), 0 12px 32px -12px rgba(26, 26, 26, .12);
+    transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+a.project-card-link:hover .cover,
+a.project-card-link:focus-visible .cover {
+    transform: translateY(-4px);
+}
+
+a.project-card-link:active .cover {
+    transform: scale(.99);
+}
+
+/* Name · meta pill floating in the card's bottom-left corner. */
+.project-label {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    max-width: calc(100% - 48px);
+    padding: 8px 18px;
+    border: 1px solid rgba(26, 26, 26, .1);
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: 0 1px 2px rgba(26, 26, 26, .05), 0 8px 24px -8px rgba(26, 26, 26, .16);
 }
 
 .cover.card--neutral {
     background: var(--color-card-neutral);
-}
-
-/* Projects without a screenshot show their name inside the box, bottom-left. */
-.cover-title {
-    align-self: flex-end;
-    margin-inline-end: auto;
-    color: var(--color-text);
-    font-size: 28px;
-    font-weight: 300;
-    font-style: italic;
-    line-height: 1.1;
 }
 
 /* One equal column per image, whatever the count. */
@@ -309,24 +895,18 @@ dt {
     object-fit: contain;
 }
 
-.sheridan-screens {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3%;
-    width: 100%;
-    height: 100%;
+/* A single full-bleed image fills the whole cover. */
+.cover--photo {
+    padding: 0;
+    background: none;
 }
 
-.sheridan-screens img {
-    display: block;
-    width: auto;
-    max-width: 31%;
+.cover--photo > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    border-radius: 12px;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .project-card-link {
@@ -336,31 +916,46 @@ dt {
     text-decoration: none;
 }
 
-.project > h4 {
-    font-size: 20px;
-    font-weight: 600;
+.project-label h4 {
+    font-size: 16px;
+    font-weight: 400;
 }
 
 .project-meta {
     font-size: 16px;
 }
 
-/* Tag pill sits in the thumbnail's top-left corner. */
-.project-tag {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: var(--color-accent);
-    color: var(--color-text);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.2;
+.project-label .project-meta::before {
+    content: "· ";
 }
 
-.project-card-link:hover h4,
+/* Small status label: hidden until hover, then follows the pointer (position set in index.html script).
+   Keyboard focus shows it at the default top-left spot. */
+.project-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    translate: 16px 16px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--color-highlight);
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s ease-out;
+}
+
+.project-card-link:hover .project-tag,
+a.project-card-link:focus-visible .project-tag {
+    opacity: 1;
+}
+
+a.project-card-link:hover h4,
 .exploration-grid > a:hover h3 {
     text-decoration: underline;
     text-underline-offset: .3em;
@@ -389,7 +984,7 @@ strong {
     margin-top: 40px;
 }
 
-.exploration-grid > a {
+.exploration-grid > :is(a, div) {
     display: inline-block;
     width: 100%;
     margin-bottom: 48px;
@@ -419,13 +1014,19 @@ strong {
     min-width: 0;
 }
 
+/* Quiet captions: the posters carry the section, titles stay small, regular and grey. */
 .exploration-card h3 {
-    margin-top: 16px;
+    margin-top: 12px;
+    color: #707070;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.4;
 }
 
 .exploration-card p {
-    margin-top: 4px;
+    margin-top: 2px;
     color: var(--color-text-muted);
+    font-size: 13px;
 }
 
 /* ===== About, contact and footer ===== */
@@ -435,8 +1036,14 @@ strong {
     gap: 24px;
 }
 
-.body-large {
-    font-size: 1.25rem;
+/* Paragraphs sit closer together than the heading gap. */
+.about p + p {
+    margin-top: -8px;
+}
+
+.about a:hover,
+.about a:focus-visible {
+    color: var(--color-accent-text);
 }
 
 .resume {
@@ -476,6 +1083,16 @@ strong {
     font-weight: 600;
 }
 
+/* Read by screen readers, not shown: keeps the heading outline when a title is dropped visually. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .skip-link {
     position: fixed;
     top: 8px;
@@ -509,12 +1126,11 @@ strong {
     gap: 16px;
 }
 
+/* Category line above a project title: same mono label style as the section eyebrows. */
 .eyebrow {
     color: var(--color-text-muted);
-    font-size: .8125rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 15px;
 }
 
 .case-intro {
@@ -668,6 +1284,27 @@ strong {
         border-image: conic-gradient(var(--color-bg) 0 0) fill 0 // 0 100vmax;
     }
 
+    /* Top bar stays put while the 800px column scrolls: logo left, date/weather right. */
+    /* Top bar is in normal flow and scrolls away with the page. */
+    .page--site .site-header {
+        position: static;
+        padding-block: 12px;
+        border-image: none;
+    }
+
+
+
+    .page--project main {
+        padding-top: 48px;
+    }
+
+    /* Project sidebar: starts level with the hero top and sticks 48px from the top of the screen. */
+    .page--project .site-nav {
+        top: 48px;
+    }
+
+
+
     section,
     footer,
     .resume,
@@ -697,13 +1334,11 @@ strong {
     }
 }
 
-@media (max-width: 768px) {
-    .project-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
 @media (max-width: 1000px) {
+    .cs-info {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .case-facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -721,6 +1356,107 @@ strong {
     }
 }
 
+/* Tablets and phones (under 1024px): one column — top bar, vertical nav, headline, intro, cards. Footer stacked. */
+@media (max-width: 1023px) {
+    .page--site main {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+        padding-top: 6px; /* with the slimmer bar below: "Work" starts ~18px under the logo; no big desktop gap */
+    }
+
+    .page--site main > *,
+    .page--site .site-nav,
+    .page--site .hero {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Vertical nav, same line-height as desktop, left edge on the logo. */
+    .page--site .site-nav {
+        position: static;
+        flex-direction: column;
+        gap: 0;
+        width: auto;
+        margin-bottom: 44px; /* headline ~44px below the nav */
+        padding: 0;
+    }
+
+    /* Spacing without the desktop row gap: intro → first card ≈ 28px (the card grid adds 24px); sections 96px apart. */
+    .page--site .hero {
+        margin-bottom: 0;
+    }
+
+    .page--site main > section + section:not(#work) {
+        margin-top: 96px;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 7vw, 56px);
+    }
+
+    .hero-sub {
+        font-size: clamp(18px, 4vw, 28px);
+    }
+
+    .hero-info {
+        max-width: none;
+    }
+
+    .page--project main {
+        padding-top: 48px;
+    }
+
+    .page--project .site-nav {
+        display: none;
+    }
+
+    .page--project .site-footer {
+        margin-left: 0;
+    }
+
+    /* Logo and weather stay on one line; only "8°C" shows. */
+    .page--site .site-header {
+        flex-direction: row;
+        align-items: center;
+        padding-block: 12px;
+    }
+
+    .weather-lead {
+        display: none;
+    }
+
+    .page--site .site-footer {
+        width: auto;
+    }
+
+    .page--site .footer-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* Phones (under 768px): narrower side margin, smaller blobs, info in one column. */
+@media (max-width: 767px) {
+    :root {
+        --page-x: 20px;
+    }
+
+    .blob--purple {
+        width: 168px;
+        height: 168px;
+    }
+
+    .blob--blue {
+        width: 180px;
+        height: 180px;
+    }
+
+    .cs-info {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 700px) {
     .exploration-grid {
         column-count: 2;
@@ -728,6 +1464,18 @@ strong {
 }
 
 @media (max-width: 600px) {
+    .project-label {
+        left: 12px;
+        bottom: 12px;
+        max-width: calc(100% - 24px);
+        padding: 8px 16px;
+    }
+
+    .project-label h4,
+    .project-meta {
+        font-size: 15px;
+    }
+
     .site-header {
         align-items: flex-start;
         flex-direction: column;
@@ -745,8 +1493,7 @@ strong {
         padding-top: 64px;
     }
 
-    .facts,
-    .project-grid {
+    .facts {
         grid-template-columns: minmax(0, 1fr);
     }
 

@@ -3,56 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ashley Ma portfolio project.">
-    <title>Project — Ashley Ma</title>
+    <meta name="description" content="A case study by Ashley Ma.">
+    <title>Case study — Ashley Ma</title>
 
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand_assets/favicon.svg">
 
-    <!-- Fonts: Nunito Sans (text) and Gaegu (handwritten note) -->
+    <!-- Fonts: DM Sans (text), IBM Plex Mono (nav, labels, weather, footer links), Libre Baskerville (headlines) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;1,6..12,300&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;family=IBM+Plex+Mono&amp;family=Libre+Baskerville&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/site.js" defer></script>
+    <!-- One template for every case study: builds the page for ?id= (published ids are listed in js/project.js). -->
     <script src="js/project.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="page">
+    <div class="page page--site page--project">
 
-        <!-- ===== Top bar ===== -->
+        <!-- ===== Top bar (same as the homepage) ===== -->
         <header class="site-header">
             <a class="brand" href="index.html" aria-label="ASH home">
                 <img src="assets/brand_assets/ASHlogo.svg" width="96" height="39" alt="ASH">
             </a>
-            <nav aria-label="Main navigation">
-                <a href="index.html#work" aria-current="true">Work</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
-            </nav>
+            <!-- Filled in by js/site.js: "Mon 23 Nov · Oakville · 8°C" -->
+            <p class="weather"></p>
         </header>
 
-        <!-- ===== Project ===== -->
-        <main id="main" class="case-main" tabindex="-1">
+        <main id="main" tabindex="-1">
 
-            <!-- Left rail: back link and "On this page" contents (filled in by js/project.js) -->
-            <aside class="rail">
-                <a class="page-back" href="index.html#work">← Back</a>
-                <nav class="toc" aria-label="On this page"></nav>
-            </aside>
+            <!-- ===== Sticky sidebar: back link, then the sections (added by js/project.js) ===== -->
+            <nav class="site-nav" aria-label="On this page">
+                <a class="site-nav-back" href="index.html#work"><svg class="nav-flower" viewBox="-25 -25 50 50" aria-hidden="true"><circle class="c0"/><circle class="c1"/><circle class="c2"/><circle class="c3"/><circle class="c4"/><circle class="ctr"/></svg><span class="nav-text">← Work</span></a>
+            </nav>
 
-            <!-- js/project.js replaces this with the project picked by ?id= in the address -->
-            <article id="project-content" class="case-study">
+            <!-- js/project.js fills this: hero, intro, then the sections -->
+            <article id="project-content" class="cs">
                 <p>Loading project…</p>
             </article>
 
         </main>
 
-        <!-- ===== Footer ===== -->
-        <footer class="site-footer">
+        <!-- ===== Footer: back link, then the same row as the homepage ===== -->
+        <footer id="contact" class="site-footer">
+            <div class="footer-row footer-pager">
+                <a href="index.html#work">← Back to work</a>
+            </div>
             <div class="footer-row">
-                <p class="signature">* Ashley</p>
+                <p class="footer-copy">© 2026 Ashley Ma</p>
                 <div class="footer-links">
                     <a class="contact-link" href="https://www.linkedin.com/in/ashleymadesign/">LinkedIn</a>
                     <a class="contact-link" href="mailto:Ashley.ma0902@gmail.com">Email</a>

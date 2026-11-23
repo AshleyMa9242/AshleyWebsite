@@ -1,77 +1,52 @@
 // ===== Project data =====
 // Each key is the ?id= in the address, e.g. project.html?id=sheridan-ride
-// images:  the gallery shown at the top of the project page
-// content: the case study sections, written as HTML
+// hero:      the image(s) at the very top: one image fills the box; several sit side by side on a sand panel
+// category:  optional small mono label above the title
+// intro:     the one-line value statement under the title
+// facts:     optional [label, value] pairs shown as the info columns
+// prototype: optional link shown as "Clickable prototype ↗"
+// images:    optional gallery under the intro
+// content:   the sections, written as HTML. Each <section class="case-section"> becomes a sidebar link and gets a
+//            numbered label; its name comes from data-label="…" or, failing that, its <h2>. An id="…" on the section is kept.
 
 const image = (src, alt, width, height) => ({ src, alt, width, height });
 
 const projects = {
     "sheridan-ride": {
         title: "Sheridan Ride",
-        category: "UX/UI · Student carpool platform",
         intro: "A student-only carpool platform that matches Sheridan students by route, time, and destination, not only by the same starting point.",
+        hero: [
+            image("assets/images/sheridanRide/home-cover.png", "Sheridan Ride app screens: home, find a ride, and post a ride", 1600, 800)
+        ],
         facts: [
-            ["Prototype", `<a href="https://sheridan-ride-finder.lovable.app/" target="_blank" rel="noopener">Clickable prototype ↗</a>`],
-            ["My role", "UX/UI Design Lead · Product Management"],
-            ["Team", "4 people (product manager, front-end, back-end, and me)"],
+            ["My contribution", "UX/UI Design Lead · Product management"],
             ["Timeline", "Fall 2026 · In progress"],
-            ["Tools", "Figma, Notion"]
+            ["Team", "4 people (PM, front-end, back-end, and me)"],
+            ["Skills", "Figma, Notion"]
         ],
-        images: [
-            image("assets/images/sheridanRide/01-home-page.png", "Sheridan Ride home screen with route search and map", 804, 1748),
-            image("assets/images/sheridanRide/02-search-results.png", "Sheridan Ride search results listing four available rides", 804, 1748),
-            image("assets/images/sheridanRide/03-confirm-ride.png", "Sheridan Ride confirm ride screen with route map, seats, payment, and price", 804, 1748),
-            image("assets/images/sheridanRide/04-posted-ride-details.png", "Sheridan Ride booked ride details with driver and route", 804, 1748),
-            image("assets/images/sheridanRide/05-post-a-ride.png", "Sheridan Ride post a ride form with seats and price per seat", 804, 1748),
-            image("assets/images/sheridanRide/06-ride-details.png", "Sheridan Ride posted ride accepting requests, seen by the driver", 804, 1748)
-        ],
+        prototype: "https://sheridan-ride-finder.lovable.app/",
+        images: [],
         content: `
-            <section class="case-section">
-                <h2>The problem</h2>
-                <p>Many Sheridan students commute every day. Transit is slow, and Uber is too expensive to use daily. Drivers pay for gas alone.</p>
-                <p>Carpooling should help, but Canada is very spread out. If you only match people who start from the same place, almost nobody finds a match.</p>
+            <section class="case-section" id="overview" data-label="Overview">
+                <!-- content here -->
             </section>
-
-            <section class="case-section">
-                <h2>The key insight</h2>
-                <p>People don’t need the same starting point. They only need to be going the same way. So we match students along the route, not only by where they start.</p>
+            <section class="case-section" id="problem" data-label="Problem">
+                <!-- content here -->
             </section>
-
-            <section class="case-section">
-                <h2>What I did</h2>
-                <h3>Design</h3>
-                <ul>
-                    <li>Designed wireframes for the main flows</li>
-                    <li>Designed the full UI in Figma</li>
-                    <li>Ran design reviews with the team</li>
-                </ul>
-                <h3>Product management</h3>
-                <ul>
-                    <li>Helped plan the product and decide which features to keep</li>
-                    <li>Set up our team task system and kept the project on schedule</li>
-                    <li>Worked with our front-end and back-end leads to turn the designs into a working app</li>
-                </ul>
+            <section class="case-section" id="solution" data-label="Solution">
+                <!-- content here -->
             </section>
-
-            <section class="case-section">
-                <h2>Design decisions</h2>
-
-                <h3>1. Pickup points along the route</h3>
-                <p>Search results show rides from different pickup points, like a GO station or a nearby street. Students don’t need the same starting point. They only need to be on the way.</p>
-
-                <h3>2. Everything you need to decide, in one card</h3>
-                <p>Each ride card shows the time, price per seat, pickup point, driver rating, and seats left. A verified badge shows the driver is a Sheridan student. When only one seat is left, the tag changes color.</p>
-
-                <h3>3. Fair prices, set by distance</h3>
-                <p>When drivers post a ride, the price is set by distance. A tip shows what similar rides cost, so drivers don’t need to guess.</p>
-
-                <h3>4. Find and post, always one tap away</h3>
-                <p>Passengers and drivers use the same app, so Find and Post are both in the bottom navigation.</p>
-
-                <!-- Pending: Ashley's text was cut off here.
-                <h3>5. We kept it simple</h3>
-                <p>Our first idea showed a match score for each ride. We cut it to … </p>
-                -->
+            <section class="case-section" id="design-process" data-label="Design process">
+                <!-- content here -->
+            </section>
+            <section class="case-section" id="final-design" data-label="Final design">
+                <!-- content here -->
+            </section>
+            <section class="case-section" id="ai" data-label="How I worked with AI">
+                <!-- content here -->
+            </section>
+            <section class="case-section" id="reflection" data-label="Reflection">
+                <!-- content here -->
             </section>`
     },
 
@@ -100,6 +75,11 @@ const projects = {
         title: "roopy",
         category: "Graphic design & social media",
         intro: "Brand visuals and social content developed across fragrance campaigns, editorial layouts, Skin Tea Break, and a weekend playlist series.",
+        hero: [
+            image("assets/images/portfolio/roopy-mbti.jpg", "roopy MBTI fragrance poster series", 900, 1200),
+            image("assets/images/portfolio/roopy-skin-tea-hand-cream.jpg", "Skin Tea Break poster with four hand creams on a table", 900, 1200),
+            image("assets/images/portfolio/roopy-fragrance.jpg", "roopy fragrance campaign poster", 900, 1200)
+        ],
         images: [],
         content: `
             <section class="case-section">
@@ -162,11 +142,12 @@ const projects = {
         title: "Endpaper Talks",
         category: "Event identity",
         intro: "Online and offline visual design for an art book club, including event posters and promotional materials.",
-        images: [
+        hero: [
             image("assets/images/portfolio/endpaper-talks.jpg", "Black and white Endpaper Talks art book event poster", 498, 1200),
             image("assets/images/portfolio/x-art-bookshop.jpg", "X-Art Bookshop poster with illustrated hands and books", 499, 1200),
             image("assets/images/portfolio/parallel-institute.jpg", "Parallel Institute poster with illustrated hands", 494, 1200)
         ],
+        images: [],
         content: `
             <section class="case-section">
                 <h2>Project</h2>
@@ -299,80 +280,83 @@ console.assert(Object.keys(projects).length === 13, "Every portfolio project nee
 
 
 // ===== Build the page for the project in the address =====
+// One template (project.html) for every published case study. Any other id goes back to the homepage.
+// To publish another project: add its id here, give it a hero above, and make its homepage card a link again.
 
-const project = projects[new URLSearchParams(window.location.search).get("id")];
+const PUBLISHED = ["sheridan-ride", "roopy", "endpaper-talks"];
+
+const projectId = new URLSearchParams(window.location.search).get("id");
+const project = PUBLISHED.includes(projectId) ? projects[projectId] : null;
+if (!project) location.replace("index.html");
+
 const container = document.querySelector("#project-content");
-
-if (!project) {
-    document.title = "Project not found — Ashley Ma";
-    container.innerHTML = `
-        <header class="case-header">
-            <p class="eyebrow">Portfolio</p>
-            <h1>Project not found</h1>
-            <p>Return to the project list and choose another project.</p>
-        </header>
-        <a class="back-link" href="index.html#work">← Back to work</a>`;
-} else {
-    document.title = `${project.title} — Ashley Ma`;
-
-    // Gallery: the first image loads first; the rest load as you scroll.
-    const galleryImages = project.images.map(({ src, alt, width, height }, index) => {
-        const loading = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
-        return `<img src="${src}" alt="${alt}" width="${width}" height="${height}" ${loading} decoding="async">`;
-    }).join("");
-    const galleryClass = project.images.length === 1 ? "gallery-one" : "";
-    const gallery = project.images.length
-        ? `<div class="case-gallery ${galleryClass}">${galleryImages}</div>`
-        : "";
-
-    // Optional parts of the header: status line and the facts row (role, team, …).
-    const status = project.status
-        ? `<p class="muted">${project.status}</p>`
-        : "";
-    const facts = project.facts
-        ? `<dl class="facts case-facts">${project.facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join("")}</dl>`
-        : "";
-
-    container.innerHTML = `
-        <header class="case-header">
-            <p class="eyebrow">${project.category}</p>
-            <h1>${project.title}</h1>
-            <p class="case-intro">${project.intro}</p>
-            ${status}
-            ${facts}
-        </header>
-        ${gallery}
-        ${project.content}
-        <a class="back-link" href="index.html#work">← Back to all work</a>`;
-}
-
-
-// ===== Left rail: "On this page" contents =====
-// Overview plus each section heading.
+const FLOWER = `<svg class="nav-flower" viewBox="-25 -25 50 50" aria-hidden="true"><circle class="c0"/><circle class="c1"/><circle class="c2"/><circle class="c3"/><circle class="c4"/><circle class="ctr"/></svg>`;
+const imageTag = ({ src, alt, width, height }, extra = "") =>
+    `<img src="${src}" alt="${alt}" width="${width}" height="${height}" ${extra} decoding="async">`;
 
 if (project) {
-    const nav = document.querySelector(".toc");
-    const sections = [
-        container.querySelector(".case-header"),
-        ...container.querySelectorAll(".case-section")
-    ];
-    const label = (section, index) => index ? section.querySelector("h2").textContent : "Overview";
+    document.title = `${project.title} — Ashley Ma`;
 
-    sections.forEach((section, index) => {
-        section.id = index
-            ? label(section, index).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-            : "overview";
-        section.tabIndex = -1;
+    // Hero: one image fills the box; several sit side by side on a sand panel (like the homepage card).
+    const hero = project.hero.length === 1
+        ? imageTag(project.hero[0], 'class="cs-hero" fetchpriority="high"')
+        : `<div class="cs-hero cs-hero--set">${project.hero.map((item) => imageTag(item, 'fetchpriority="high"')).join("")}</div>`;
+
+    const category = project.category ? `<p class="cs-eyebrow">${project.category}</p>` : "";
+    const facts = project.facts
+        ? `<dl class="cs-info">${project.facts.map(([term, detail]) => `<div><dt>${term}</dt><dd>${detail}</dd></div>`).join("")}</dl>`
+        : "";
+    const prototype = project.prototype
+        ? `<a class="cs-prototype" href="${project.prototype}" target="_blank" rel="noopener">Clickable prototype ↗</a>`
+        : "";
+
+    // Gallery under the intro: the first image loads first; the rest load as you scroll.
+    const gallery = project.images.length
+        ? `<div class="case-gallery ${project.images.length === 1 ? "gallery-one" : ""}">${project.images.map((item, index) => imageTag(item, index ? 'loading="lazy"' : "")).join("")}</div>`
+        : "";
+
+    container.innerHTML = `
+        ${hero}
+        <header class="cs-intro">
+            ${category}
+            <h1 class="cs-title">${project.title}</h1>
+            <p class="cs-lede">${project.intro}</p>
+            ${facts}
+            ${prototype}
+        </header>
+        ${gallery}
+        ${project.content}`;
+
+    // ===== Sidebar + numbered section labels =====
+    // Sections come from the content; if none is called "Overview", the intro is the Overview item.
+    const items = [...container.querySelectorAll(".case-section")].map((section) => ({
+        element: section,
+        label: section.dataset.label || section.querySelector("h2").textContent
+    }));
+    if (!items.some(({ label }) => label === "Overview")) {
+        items.unshift({ element: container.querySelector(".cs-intro"), label: "Overview", intro: true });
+    }
+
+    const nav = document.querySelector(".site-nav");
+    const links = items.map(({ element, label, intro }, index) => {
+        element.id ||= intro ? "overview" : label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        element.tabIndex = -1;
+        if (!intro) {
+            element.classList.add("cs-section");
+            const eyebrow = document.createElement("p");
+            eyebrow.className = "cs-eyebrow";
+            eyebrow.textContent = `${String(index + 1).padStart(2, "0")} · ${label}`;
+            element.prepend(eyebrow);
+        }
+        const link = document.createElement("a");
+        link.href = `#${element.id}`;
+        link.innerHTML = FLOWER;
+        const text = document.createElement("span");
+        text.className = "nav-text";
+        text.textContent = label;
+        link.append(text);
+        return nav.appendChild(link);
     });
-
-    nav.replaceChildren();
-    const links = sections.map((section, index) => nav.appendChild(
-        Object.assign(document.createElement("a"), {
-            className: "toc-link",
-            href: `#${section.id}`,
-            textContent: label(section, index)
-        })
-    ));
     links[0].setAttribute("aria-current", "true");
 
     // shortcut: IntersectionObserver only (works in every browser); native scroll-target-group is Chrome-only today.
@@ -382,14 +366,14 @@ if (project) {
             ? link.setAttribute("aria-current", "true")
             : link.removeAttribute("aria-current"));
     }), { rootMargin: "-30% 0px -60% 0px" });
-    sections.forEach((section) => observer.observe(section));
+    items.forEach(({ element }) => observer.observe(element));
 }
 
 
-// ===== "← Back" link =====
+// ===== "← Work" link =====
 // Returns to the previous page when it was on this site; otherwise the link goes to the work list.
 
-document.querySelector(".page-back").addEventListener("click", (event) => {
+document.querySelector(".site-nav-back").addEventListener("click", (event) => {
     if (document.referrer && new URL(document.referrer).origin === window.location.origin) {
         event.preventDefault();
         history.back();
