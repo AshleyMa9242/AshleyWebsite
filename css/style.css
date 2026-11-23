@@ -2,16 +2,13 @@
 
 :root {
     --color-bg: #FFFFFF;                         /* page background (60%) - white */
-    --color-card: #F37E9B;                       /* project cards, simple screenshots (30%) - Pantone Rosy Future */
     --color-card-neutral: #F3EAD2;               /* project cards, colorful screenshots - warm sand */
     --color-accent: #6B5FD8;                     /* nav marker, active/hover links (10%) - deep lavender, 4.9:1 on white */
     --color-text: #3F3E4A;                       /* main text */
     --color-text-muted: rgba(132, 130, 130, 0.72);  /* secondary text */
     --color-line: rgba(26, 26, 26, 0.2);         /* footer divider (kept) */
-    --color-green: #C9D77E;                      /* only the unused .flow-line still refers to this */
     --color-white: #FFFFFF;                      /* project label pill */
     --color-highlight: #E9E7FD;
-    --color-sky: #8FCBF0;                        /* homepage background blob - the Sheridan Ride card blue */                  /* text selection and "In progress" label - soft lavender */
     --color-accent-text: var(--color-accent);    /* accent as text */
 
     --page-x: 24px;                              /* page side padding: header, main grid and footer on every page */
@@ -465,10 +462,12 @@ dt {
     }
 }
 
+/* All hero text (headline, subtitle, intro) stays within 800px. */
 .page--site .hero {
     align-content: start;
     gap: 48px;
     min-height: 0;
+    max-width: 800px;
 }
 
 .hero-intro {
@@ -517,6 +516,7 @@ dt {
 /* Second line of the intro: same serif at about 0.6 of the name line. */
 .hero-sub {
     max-width: none;
+    text-wrap: balance;
     font-family: var(--font-libre-baskerville);
     font-size: clamp(1.75rem, .9rem + 2.8vw, 2.75rem);
     line-height: 1.2;
@@ -535,11 +535,20 @@ dt {
 }
 
 .hero-info {
-    max-width: 520px;
     color: var(--color-text-muted);
     font-size: 16px;
     line-height: 1.7;
     transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Two short paragraphs, ~10px apart; "pretty" avoids a lone short word on the last line. */
+.hero-info p {
+    max-width: none;
+    text-wrap: pretty;
+}
+
+.hero-info p + p {
+    margin-top: 10px;
 }
 
 /* Reveal order after typing: 1) headline (typed), 2) info paragraph, 3) nav + Selected work cards, 0.4s later. */
@@ -1438,6 +1447,11 @@ strong {
 
 /* Phones (under 768px): narrower side margin, smaller blobs, info in one column. */
 @media (max-width: 767px) {
+    /* The subtitle's forced break after "a product designer" is desktop-only; phones wrap naturally. */
+    .br-desktop {
+        display: none;
+    }
+
     :root {
         --page-x: 20px;
     }
