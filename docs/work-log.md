@@ -411,3 +411,23 @@
 3. Checked with a script: both HTML pages are identical to before apart from whitespace between tags and the new comments; every project page (and the "not found" page) produces the same HTML and title as before; the left-rail, back-link and reduced-motion code is unchanged apart from whitespace.
 4. The project count check now expects 13 (Photo Vocab App was removed from project.js), so the console no longer logs an error.
 5. skills-lock.json and .impeccable/config.json were already formatted. .agents/, .vercel/ and the .md notes were not touched.
+
+## Brand assets and design system (18 Dec 2026)
+
+1. Logo and favicon fill changed to Ink #141310. Brand guidelines updated to v5.1, then v6 (see below). Committed as 51cb095.
+2. Built the design system in Figma file "PortfolioDesign" (https://www.figma.com/design/y5V8aIqmdl1Vg8T7e9GwVI/PortfolioDesign): variable collections ASH · Primitives, ASH · Color, ASH · Spacing, ASH · Radius, and ten ASH text styles. Logo and favicon are components ("ASH Logo", "ASH Favicon").
+3. Explored layouts in Figma page "Layouts — review" and in a Claude demo. Current direction is Layout B (sticky sidebar + cards), with three sidebar versions kept for comparison (v1, v2, v3).
+
+## Files renamed to one naming style (18 Dec 2026)
+
+1. All names are now lowercase, joined with "-". Renamed with `git mv`: assets/brand_assets → assets/brand, ASHlogo.svg → ash-logo.svg, sheridanRide → sheridan-ride, photoVocabApp → photo-vocab-app, brand-guidelines.md and WORK_LOG.md → docs/.
+2. Moved unused source files out of the repo to ~/Documents/AshleyWebsite-source/ (old-portfolio-assets, embedded-images, two original .mp4 files, and the resume .docx in private/). Checked: 60 files there, same count as removed.
+3. Added .DS_Store, *.docx and *.psd to .gitignore. Deleted .DS_Store files.
+4. Updated paths only in html, js, css and docs. All 56 files used by the three pages load locally. Committed as 29ae868 and pushed.
+
+## Design tokens file (18 Dec 2026)
+
+1. Added css/tokens.css, generated from the Figma variables and text styles: primitives, semantic colors, spacing, radius, fonts, and one class per text style (for example .text-heading-m). Variable names match the Web code syntax in Figma.
+2. tokens.css sets `font-optical-sizing: none` on Newsreader so letter shapes match Figma.
+3. Not linked in any page yet. The old variables in style.css are unchanged.
+4. Rewrote docs/brand-guidelines.md as v6 to match Figma and tokens.css (new fonts, tokens, Layout B components, motion rules, open items).

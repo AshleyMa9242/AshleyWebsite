@@ -1,236 +1,200 @@
 # ASH — Brand Guidelines
 
-Brand: **ASH** (Ashley Ma). Version 5.1, December 2026. Source of truth: Figma file "Design system", page "ASH Portfolio".
+Brand: **ASH** (Ashley Ma). Version 6, 18 December 2026.
 Use: reference for building Ashley's portfolio website.
-Design source: Figma file "Ash", frame "ASH — Visual Identity v4"
-https://www.figma.com/design/SWm0HNjwfSYC04z9eui5I1/Ash?node-id=9-28
 
-If this file and the Figma file disagree, ask Ashley before you choose.
+**Source of truth:** Figma file "PortfolioDesign" (page "ASH Portfolio" for foundations, page "Layouts — review" for layouts).
+https://www.figma.com/design/y5V8aIqmdl1Vg8T7e9GwVI/PortfolioDesign?node-id=15-2
+**In code:** `css/tokens.css` holds every color, spacing, radius and text style from Figma. Use those variables and classes. Do not type raw hex values or font sizes in other CSS files.
+
+If this file, `tokens.css` and Figma disagree, Figma wins. Ask Ashley before you choose.
 
 ---
 
 ## 1. Principles
 
 1. **Clear.** One idea per section. A visitor knows who Ashley is and what she does in five seconds.
-2. **Simple.** Empty space is the main material. Contrast is soft, not loud. One main font, color in whole sections. No decoration without a job.
-3. **A little handmade.** The rough ASH logo leads. Rough edges, a slight tilt with tape, and a short handwritten note add warmth. Use them once or twice per page, not everywhere.
+2. **Simple.** Empty space is the main material. Contrast is soft, not loud. No decoration without a job.
+3. **A little alive.** Small, calm motion (the word swap, the live clock, the mint cursor dot) shows that Ashley builds what she designs. Motion never competes with content.
 
-When two rules conflict, **Clear** wins, then **Simple**, then **Handmade**.
+When two rules conflict, **Clear** wins, then **Simple**, then **Alive**.
 
-Not wanted: stiff template layouts, crowded pages with many fonts and stickers, illustration, gradients, shadows, red.
+Not wanted: stiff template layouts, crowded pages, tickers, dot grids, code or grid textures, highlighter strokes, gradients, red.
 
 ---
 
 ## 2. Color
 
-Color comes in **sheets**: Ivory is the main reading ground; Mint, Khaki and Blue fill whole sections; Ink is for text and buttons. (Direction adapted from Aptos, Dec 2026.)
+The page is warm paper. Cards sit on it as raised paper. Mint is the only accent, used for hover and for one feature section.
 
-| Token | Name | HEX | Use |
+Use the **semantic** tokens (right column) in CSS. The primitives are raw values that the semantic tokens point to.
+
+| Semantic token | Points to | HEX | Use |
 |---|---|---|---|
-| `--color-canvas` | Ivory (paper) | `#F1EEE5` | Page background, nav shell, footer. Main reading ground |
-| `--color-raised` | Paper raised | `#FBFAF6` | Cards, prints |
-| `--color-sunken` | Paper sunken | `#E6E2D6` | Image placeholders |
-| `--color-secondary` | Grey 700 | `#3F3D37` | Supporting paragraphs |
-| `--color-mint` | Pale mint | `#D5FAD3` | Hero and other full-width feature sections |
-| `--color-khaki` | Stone khaki | `#9D937C` | Full-width text/statement sections only (not behind posters) |
-| `--color-blue` | Powder blue | `#BADBEE` | Stripe pattern, narrow graphic fields, fun space |
-| `--color-sand` | Pale sand | `#CCC5A3` | Light half of stripe patterns |
-| `--color-ink` | Umber black | `#141310` | All text, logo, primary button, dark half of stripes |
-| `--color-charcoal` | Warm charcoal | `#21201C` | Dark tiles and cards |
-| `--color-caption` | Measurement grey | `#5D5A52` | Secondary text, captions |
-| `--color-muted` | Metadata grey | `#8C887D` | Footer headings, small meta |
-| `--color-line` | Section rule | `#CFCABD` | 1 px dividers and outlines |
+| `--color-bg-page` | `--neutral-paper` | `#F1EEE5` | Page background |
+| `--color-bg-raised` | `--neutral-paper-raised` | `#FBFAF6` | Cards |
+| `--color-bg-sunken` | `--neutral-paper-sunken` | `#E6E2D6` | Image placeholders, preview window |
+| `--color-bg-inverse` | `--neutral-ink` | `#141310` | Primary button, dark tags |
+| `--color-bg-hover` | `--accent-mint` | `#D5FAD3` | Hover, active nav item |
+| `--color-bg-sheet` | `--accent-mint` | `#D5FAD3` | One full feature section (Fun space) |
+| `--color-text-primary` | `--neutral-ink` | `#141310` | Headings and body |
+| `--color-text-secondary` | `--neutral-grey-700` | `#3F3D37` | Supporting paragraphs |
+| `--color-text-caption` | `--neutral-grey-600` | `#5D5A52` | Captions, mono labels (smallest text allowed in this color) |
+| `--color-text-disabled` | `--neutral-grey-400` | `#8C887D` | Decorative only, never for text people must read |
+| `--color-text-inverse` | `--neutral-paper-raised` | `#FBFAF6` | Text on Ink |
+| `--color-border-default` | `--neutral-line` | `#CFCABD` | 1 px dividers |
+| `--color-border-strong` | `--neutral-grey-400` | `#8C887D` | Stronger outlines |
 
-```css
-:root {
-  --color-canvas: #F1EEE5;
-  --color-raised: #FBFAF6;
-  --color-sunken: #E6E2D6;
-  --color-secondary: #3F3D37;
-  --color-mint: #D5FAD3;
-  --color-khaki: #9D937C;
-  --color-blue: #BADBEE;
-  --color-sand: #CCC5A3;
-  --color-ink: #141310;
-  --color-charcoal: #21201C;
-  --color-caption: #5D5A52;
-  --color-muted: #8C887D;
-  --color-line: #CFCABD;
-}
-```
+Other primitives kept for later use: `--accent-blue` #BADBEE, `--accent-khaki` #9D937C, `--accent-sand` #CCC5A3, `--neutral-charcoal` #21201C.
 
 Rules:
 
-- Ivory is the default. Mint, Khaki and Blue appear as whole sections, not as small decorations.
-- **Text is Ink** (or the two grey text tokens). Ink text is safe on Ivory, Mint, Blue, Sand and Khaki.
-- Ivory text is allowed only on Ink and Charcoal.
-- Put posters and photos on Ivory, not on Khaki (Khaki makes them look dark).
-- Do not add other colors. No gradients or shadows. Stripes are hard-edged, never blended.
+- Page is `--color-bg-page`. Cards are `--color-bg-raised`.
+- Mint is for hover and for one feature section. Do not use it as decoration.
+- Text is Ink or one of the grey text tokens. Ivory text only on Ink.
+- Contrast on paper: Ink 16:1, grey-700 9.4:1, grey-600 5.9:1 (minimum for 11 px mono), grey-400 3:1 (decorative only).
+- No gradients. A very faint paper grain over the page is allowed.
 
 ---
 
 ## 3. Typography
 
-| Role | Font | Source |
-|---|---|---|
-| Main font (headings and body) | **Nunito Sans** | Google Fonts |
-| Accent (handwritten notes only) | **Gaegu** Bold | Google Fonts |
+| Role | Font | Weight | Source |
+|---|---|---|---|
+| Display, headings, body | **Newsreader** (variable) | Display 335, Headings 420, Body 358 | Google Fonts |
+| Labels, nav, buttons, meta | **IBM Plex Mono** | 400, uppercase | Google Fonts |
+| Logo text style (rare) | **Inter** | 500 | Google Fonts |
+| Handwritten notes | **Reenie Beanie** | 400 | Google Fonts — Posters archive only |
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;1,6..12,300&display=swap" rel="stylesheet">
-```
+Text styles (each one is a class in `tokens.css`):
 
-Type scale (desktop):
-
-| Style | Size / line height | Weight | Letter spacing | Use |
-|---|---|---|---|---|
-| Display | 72 px / 105% | 300 italic | -2% | Home hero sentence |
-| H1 | 48 px / 110% | 300 | -1.5% | Page and section titles |
-| H2 | 32 px / 120% | 300 | -1% | Project titles |
-| H3 | 22 px / 130% | 600 | 0 | Small headings |
-| Body L | 20 px / 150% | 400 | 0 | Intro paragraphs |
-| Body | 16 px / 150% | 400 | 0 | Default text |
-| Caption | 13 px / 140% | 600, uppercase | 8% | Labels, meta |
-| Note | 24 px / 120% | Gaegu 700 | 0 | Handwritten notes |
+| Figma style | CSS class | Size / line height | Letter spacing |
+|---|---|---|---|
+| ASH/Display/XL | `.text-display-xl` | 200 / 95% | -3% |
+| ASH/Display/L | `.text-display-l` | 120 / 95% | -3% |
+| ASH/Heading/L | `.text-heading-l` | 56 / 100% | -2% |
+| ASH/Heading/M | `.text-heading-m` | 40 / 100% | -2% |
+| ASH/Heading/S | `.text-heading-s` | 24 / 110% | -2% |
+| ASH/Body/L | `.text-body-l` | 18 / 140% | 1% |
+| ASH/Body/M | `.text-body-m` | 16 / 120% | 2% |
+| ASH/Label/Mono | `.text-label-mono` | 11 / 130%, uppercase | 3% |
+| ASH/UI/Logo | `.text-ui-logo` | 22 / 100% | 0 |
+| ASH/Note/Handwritten | `.text-note-hand` | 30 / 100% | 0 |
 
 Rules:
 
-- Headings are **light (300), not bold**. The difference between headings and body comes from **size**, not from heavy weight.
-- Only the Display style (the hero sentence) is italic.
-- Do not use weights above 600 anywhere. The logo is the only heavy element on the page.
+- Newsreader has an optical-size axis. `tokens.css` sets `font-optical-sizing: none` so letters look the same as in Figma. Keep it.
+- Difference between headings and body comes from size, not heavy weight.
+- Mono labels are always uppercase and 11 px.
 - Text is left-aligned. One text column is at most 640 px wide.
-- On mobile, scale Display to about 40 px and H1 to about 32 px.
-- Gaegu rules are in section 7.
+- Reenie Beanie appears only in the Posters archive, never on the homepage.
 
 ---
 
 ## 4. Logo
 
-File: `assets/brand/ash-logo.svg` (original vector, 1263 × 515).
+Files: `assets/brand/ash-logo.svg` (wordmark, 1263 × 515) and `assets/brand/favicon.svg` (the letter "A").
 
-- **One color only:** Ink or Ivory. No gradients, outlines or shadows.
-- On Ivory, Mint, Blue, Sand and Khaki, use the Ink logo.
-- On Ink, Charcoal and dark or grainy photos, use the Ivory logo.
+- **One color only:** Ink, or Ivory on Ink. No outlines or shadows.
+- Use the favicon "A" where the space is small (under 64 px wide), for example the sidebar and the preview window.
 - **Clear space:** ¼ of the logo height on every side.
-- **Minimum size:** 64 px wide on screen. Below that, use the letter "A" from the logo as the favicon.
-- Do not stretch, rotate, redraw or recreate the logo with a font. Always use the SVG file.
+- Never stretch, rotate, redraw, or recreate the logo with a font. Always use the SVG file.
 - To color it in code, set the SVG paths to `fill="currentColor"` and control it with CSS `color`.
+- In Figma, the logo and favicon are components ("ASH Logo", "ASH Favicon"). Scale an instance with Scale (K), not by resizing, or the shape stays the old size.
 
 ---
 
 ## 5. Layout
 
-- Grid: 12 columns, max width 1200 px, gutter 24 px.
-- Page margin: 120 px on desktop, 24 px on mobile.
-- Spacing scale (px): 4, 8, 16, 24, 40, 64, 96, 160.
-- Use **160 px** between page sections. Empty space is part of the design.
-- No shadows. Separate areas with empty space or a 1 px `--color-line` divider.
-- Buttons and tags have a full pill radius (`border-radius: 999px`).
-- Color blocks and project covers use the rough edge from section 7, not rounded corners.
+Current direction: **Layout B — Modular studio** (Figma frame "Layout B — v3").
+
+- Desktop frame 1440 px. Sticky left sidebar 300 px, content column on the right, 12 px gap and 12 px outer margin.
+- Content is a stack of cards: `--color-bg-raised`, `--radius-md` (10 px), padding 24 px (hero 32 px).
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 45, 64, 96, 160 (`--space-*`).
+- Radius: 0, 4 (small tags), 10 (cards, images), 999 (pills) (`--radius-*`).
+- Separate items inside a card with 1 px `--color-border-default` lines.
+- Use auto layout in Figma (and flex/grid in CSS) for spacing. Do not use absolute position to push something to an edge; use space-between instead.
 
 ---
 
 ## 6. Components
 
-**Navigation**
-Logo on the left (about 96 px wide). Links on the right: Work, About, Resume, Contact. Body style, Ink.
+**Sidebar (top to bottom)**
+1. Info, no card: favicon, date and live time ("Thursday, December 17 / Oakville, 10:58:24"), weather in mono. Centered.
+2. Notification cards: icon + "Currently building" + one line; a smaller faded card behind it.
+3. Nav card: Selected work, Posters, Fun space, About. Active item has a mint background.
+4. Contact pill: Ink, full width.
 
 **Buttons**
-- Primary: Ink background, Ivory text, pill, padding 16 px 28 px, weight 600.
-- Secondary: transparent background, 1.5 px Ink outline, Ink text, same size.
-- One primary button per view.
+Mono uppercase label, pill shape. Primary: Ink background, Ivory text. Hover: Mint background, Ink text. One primary button per view.
 
-**Text link**
-Ink text with a 1 px Ink underline and an arrow, for example "Read case study →".
+**Hero**
+Mono label top ("Portfolio · 2027"). Display headline "Design it.": the first word swaps between Design, Code and Ship every 3 seconds, on the same beat as the clock seconds. "it." sits at the right edge. One intro paragraph at the bottom.
 
-**Tags**
-Pill, padding 6 px 12 px, Caption style, Ink text. Background is Mint (main tag), Blue or Sand.
+**Selected work**
+Left: text list (number, project name, type · year), one row per project. Right: one preview window. Default shows the favicon; on hover it shows that project's cover. All covers use one size. Label "Selected work / 03 projects" at the card bottom.
 
-**Project card**
-Cover image on top, then one line below: **Project name** (weight 600) / type · year (muted text). Covers sit in a 2-column grid with a 24 px gap. One column on mobile.
+**Posters**
+Poster strip plus an Index list. The archive (scanned-paper look, tape, Reenie Beanie notes) lives inside this section only.
 
-**Home page structure**
-1. Nav
-2. Hero: one Display sentence, then three short facts in a row (Currently, Previously, Focus)
-3. Selected work: H1 title and the project grid
-4. Footer: divider, "* Ashley" on the left, links on the right
+**Fun space**
+Card with a 16:9 preview: grey by default; on hover it turns to color and plays a short loop. "Play →" opens the Polaroid booth on its own page (`/fun/`) on the same site.
+
+**About and Contact**
+About: heading plus a list of facts with 1 px lines. Contact: mono links with lines.
+
+**Footer**
+Giant "Ashley Ma" in Newsreader, cropped so only the top part shows.
 
 ---
 
-## 7. Handmade details
+## 7. Motion and interaction
 
-Use these three details only. Each page should have at most two or three handmade moments in total.
-
-### 7.1 Rough edges
-
-Color blocks and project covers have a hand-cut edge, like the logo. Text, buttons, tags and inputs stay clean.
-
-How to build it: apply an SVG displacement filter to the block, not to the text inside it.
-
-```html
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="rough-edge">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
-    <feDisplacementMap in="SourceGraphic" in2="noise" scale="7"/>
-  </filter>
-</svg>
-```
-
-```css
-.rough { filter: url(#rough-edge); }
-```
-
-Keep the effect small (scale 5 to 8). Put captions and text outside the filtered element so they stay sharp. If the filter causes problems, use an SVG `clip-path` with an irregular path instead.
-
-### 7.2 Tilt and tape
-
-- Rotate project covers by 1 to 2 degrees. Alternate the direction (for example `1.4deg`, then `-1.1deg`).
-- Add one tape strip at the top edge of the cover: about 96 × 28 px, Powder blue, 92% opacity, rotated about 3 degrees, overlapping the edge by about 10 px.
-- Never tilt text, navigation, buttons or the logo.
-- On hover, a cover may straighten to 0 degrees. Keep any motion short (about 150 ms) and respect `prefers-reduced-motion`.
-
-### 7.3 Gaegu notes
-
-- Font: Gaegu Bold, 24 px, Ink.
-- Short notes of 2 to 4 words, for example "hi, I'm Ashley" above the hero sentence, or "new!" beside a section title.
-- At most two notes per page.
-- Never use Gaegu for body text, headings, navigation or buttons.
+- **Mint cursor dot:** a small mint circle follows the pointer (multiply blend). Over key elements (headline, project rows, nav, buttons, contact links, posters) it grows into a 120 px circle. It is always a perfect circle. Hidden on touch screens.
+- **Word swap:** every 3 seconds, synced to the clock.
+- **Live clock:** Toronto time, updates every second.
+- Animate only `transform` and `opacity`. No `transition: all`.
+- Respect `prefers-reduced-motion`: stop the word swap and the cursor growth.
 
 ---
 
 ## 8. Voice and content
 
 - Language: English. Plain, short sentences. Friendly and direct.
-- Sentence case for headings and buttons.
-- Buttons start with a verb: "View work", "Read case study", "Download resume".
+- Sentence case for headings. Mono labels are uppercase.
+- Buttons start with a verb: "View work", "Play", "Read case study".
 - Tagline: **Design × Front-end × AI**
-- Hero sentence in the Figma mock: "Ashley Ma is a designer who builds for the web." This is a draft. Confirm the final wording with Ashley.
 
-**Facts must come from Ashley's resume.** Do not invent experience, numbers, locations, links or project details. If something is missing, leave a clear placeholder and ask her. Web development, UX and product management are coursework, so do not present them as work experience.
-
-Project names, years and links in the Figma mock are placeholders.
+**Facts must come from Ashley.** Do not invent experience, numbers, locations, links or project details. If something is missing, leave a clear placeholder and ask her. Web development, UX and product management are coursework, so do not present them as work experience. The resume file is not stored in this repo.
 
 ---
 
 ## 9. Accessibility
 
-- Body text contrast is at least 4.5:1. Ink on Ivory, Mint, Blue, Sand and Khaki all pass. Soft contrast must not go below this.
+- Body text contrast is at least 4.5:1 (see section 2).
 - Do not use color alone to show meaning.
 - All images need alt text. The logo's alt text is "ASH".
-- Keyboard focus must be visible: use a 2 px Ink outline with a 2 px offset.
+- Keyboard focus must be visible: 2 px Ink outline with a 2 px offset. Hover effects also work on focus.
 - The page must work at 320 px width.
 
 ---
 
 ## 10. Quick checklist
 
-- [ ] Only Nunito Sans, plus Gaegu for at most two short notes
-- [ ] Only the section 2 colors (Ivory, Mint, Khaki, Blue, Sand, Ink, Charcoal, greys)
-- [ ] Page background is Ivory, not white
-- [ ] Headings are weight 300, and nothing is heavier than 600
-- [ ] All text is Ink or a gray text token
-- [ ] Logo is the SVG file, in Ink or Ivory
-- [ ] 160 px between sections, no shadows, no gradients
-- [ ] Rough edges only on blocks and covers
-- [ ] No tilted text
+- [ ] Colors, spacing, radius and type come from `tokens.css`
+- [ ] Page is paper `#F1EEE5`, cards are `#FBFAF6`
+- [ ] Newsreader + IBM Plex Mono only (Reenie Beanie only in Posters)
+- [ ] Mint only for hover, active state and the Fun space section
+- [ ] Logo and favicon are the SVG files
+- [ ] Mono labels 11 px uppercase in grey-600 or darker
+- [ ] Motion: only transform and opacity, reduced motion respected
 - [ ] No invented facts
+
+---
+
+## Open items (ask Ashley)
+
+- Final sidebar version (v1 / v2 / v3 in Figma). This file describes v3.
+- Polaroid prints have a soft shadow in the demo. Confirm if shadows are allowed there.
+- Text for "Currently building" and the notification cards.
+- Project covers (one size) and the Fun space preview video (Jitter).
