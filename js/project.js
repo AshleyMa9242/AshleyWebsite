@@ -16,7 +16,7 @@ const projects = {
         title: "Sheridan Ride",
         intro: "A student-only carpool platform that matches Sheridan students by route, time, and destination, not only by the same starting point.",
         hero: [
-            image("assets/images/sheridanRide/home-cover.png", "Sheridan Ride app screens: home, find a ride, and post a ride", 1600, 800)
+            image("assets/images/sheridan-ride/home-cover.png", "Sheridan Ride app screens: home, find a ride, and post a ride", 1600, 800)
         ],
         facts: [
             ["My contribution", "UX/UI Design Lead · Product management"],

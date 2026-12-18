@@ -33,7 +33,7 @@
 ## A favicon
 
 1. Inspected the original SVG and identified its explicit A path. Checked modern-web-guidance for favicon metadata; the catalog had no directly applicable favicon guide.
-2. Created assets/brand_assets/favicon.svg using the unchanged A path and even-odd fill rule, centered in a square viewBox with Ink on Fog. Preserved the source logo.
+2. Created assets/brand/favicon.svg using the unchanged A path and even-odd fill rule, centered in a square viewBox with Ink on Fog. Preserved the source logo.
 3. Linked the SVG favicon from index.html. No dependencies or client-side logic were added.
 4. The sips renderer could not decode SVG; Quick Look successfully produced a temporary thumbnail. Visually inspected the A shape and padding. Verified the exact path matches the source, the favicon link resolves locally, the original logo is unchanged, and git diff --check passes. Browser tab rendering remains unverified.
 
@@ -82,7 +82,7 @@
 
 ## Place all source artwork
 
-1. Mapped every distinct visual in `oldPortfolioAssets` to its related project page.
+1. Mapped every distinct visual in `old-portfolio-assets` to its related project page.
 2. Added the remaining Christmas graphic and Cat Climbing Frame pattern to their existing galleries.
 3. Added four exhibition photographs and two unique long-form articles to Endpaper Talks; each duplicated article export is displayed once.
 4. Converted HEIC and PSD artwork to browser-ready JPEG derivatives while preserving all original files.
@@ -112,7 +112,7 @@
 
 ## Import embedded images in Figma portfolio order
 
-1. Read the Figma portfolio page (0Kah4E4QKn26i84m65Q9Gw, node 1:28) and matched each file in `assets/images/embedded-images` to its page.
+1. Read the Figma portfolio page (0Kah4E4QKn26i84m65Q9Gw, node 1:28) and matched each file in `~/Documents/AshleyWebsite-source/embedded-images` to its page.
 2. Created 1200px JPEG derivatives (quality 82) in `assets/images/portfolio`; originals are unchanged.
 3. Restored Super Plants between roopy and Endpaper Talks, following the Figma commercial sequence, with seven images and the Figma project text.
 4. Reordered roopy to the Figma sequence: brand content, Skin Tea Break, WeChat editorial layouts, fragrance campaign (with the MBTI graphic), and weekend playlist.
@@ -128,7 +128,7 @@
 
 ## Update Sheridan Ride screens
 
-1. Replaced the three earlier Figma exports with Ashley's six new screens in `assets/images/sheridanRide`, used directly because the PNGs are already small (25–95 KB).
+1. Replaced the three earlier Figma exports with Ashley's six new screens in `assets/images/sheridan-ride`, used directly because the PNGs are already small (25–95 KB).
 2. The detail page shows all six screens in file order. The homepage cover uses home, search results, and booked ride details.
 3. File names 05 and 06 do not match their content: 05 is the passenger's booked ride and 06 is the driver's posted ride. Alt text follows the content, and the file names are unchanged.
 4. Deleted the three earlier exports and their provenance rows.
@@ -357,7 +357,7 @@
 
 ## Updated Endpaper posters
 
-1. Ashley replaced two source posters in `oldPortfolioAssets` (`135X325X3-01.png` → endpaper-talks.jpg and `-03.png` → x-art-bookshop.jpg). Re-exported both web copies (1200px tall, JPEG 82): now 498x1200 and 499x1200. Updated their width attributes in project.js and on the homepage card. Source files are unchanged.
+1. Ashley replaced two source posters in `old-portfolio-assets` (`135X325X3-01.png` → endpaper-talks.jpg and `-03.png` → x-art-bookshop.jpg). Re-exported both web copies (1200px tall, JPEG 82): now 498x1200 and 499x1200. Updated their width attributes in project.js and on the homepage card. Source files are unchanged.
 2. Captured the homepage card and the Endpaper page on localhost:3000 at 1280px.
 
 ## Rename Personal explorations
@@ -366,7 +366,7 @@
 
 ## Photo Vocab App screens
 
-1. Moved Ashley's six UI screenshots from `assets/images/Photo_vacob_app/` to `assets/images/photoVocabApp/` with URL-safe names in flow order (01-learn … 06-review, 375x812). The old folder was removed.
+1. Moved Ashley's six UI screenshots from `assets/images/Photo_vacob_app/` to `assets/images/photo-vocab-app/` with URL-safe names in flow order (01-learn … 06-review, 375x812). The old folder was removed.
 2. Added them to the `photo-vocab-app` images array in project.js, so they show in the gallery at the top of the project page, like Sheridan Ride. Homepage card unchanged.
 3. The screens have transparent rounded corners, and the gallery's beige loading background showed through them. Gallery PNGs now have no background (style.css). JPGs keep the placeholder.
 
@@ -393,7 +393,7 @@
 
 ## Photo Vocab App card hidden
 
-1. At Ashley's request, removed the Photo Vocab App card from the homepage UI/UX grid by wrapping it in an HTML comment (easy to restore). The project page data in js/project.js and the screenshots in assets/images/photoVocabApp/ are kept.
+1. At Ashley's request, removed the Photo Vocab App card from the homepage UI/UX grid by wrapping it in an HTML comment (easy to restore). The project page data in js/project.js and the screenshots in assets/images/photo-vocab-app/ are kept.
 
 ## Selected work: two cards per row
 

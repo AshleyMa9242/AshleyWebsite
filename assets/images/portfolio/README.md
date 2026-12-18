@@ -53,17 +53,17 @@ Sheridan Ride PNGs are direct exports of the named frames in the supplied Figma 
 | endpaper-social-oliver.jpg | 公众号1.JPG — Oliver Wood crop |
 | endpaper-social-chang.jpg | 公众号1.JPG — Chang Yuchen crop |
 | endpaper-social-week-four.jpg | 公众号1.JPG — week four schedule crop |
-| super-plants-profile.jpg | embedded-images/embedded-candidate-16-828x1792.png |
-| super-plants-618.jpg | embedded-images/embedded-candidate-10-1200x2000.png |
-| super-plants-labour-day.jpg | embedded-images/embedded-candidate-11-4996x8327.png |
-| super-plants-summer-slim.jpg | embedded-images/embedded-candidate-12-1200x2000.png |
-| super-plants-trim.jpg | embedded-images/embedded-candidate-14-1201x2000.png |
-| super-plants-summer-day.jpg | embedded-images/embedded-candidate-15-1201x2001.png |
-| super-plants-private-moss.jpg | embedded-images/embedded-candidate-13-1200x2000.png |
-| roopy-profile.jpg | embedded-images/embedded-candidate-28-827x1587.png |
-| roopy-lupine.jpg | embedded-images/embedded-candidate-30-2552x3402.png |
-| roopy-skin-tea-plate.jpg | embedded-images/embedded-candidate-26-2552x3403.png |
-| roopy-skin-tea-hand-cream.jpg | embedded-images/embedded-candidate-24-5316x7087.png |
-| roopy-mbti.jpg | embedded-images/embedded-candidate-19-1179x1572.png |
-| roopy-skin-tea-invitation-poster.jpg | Quick Look frame of assets/videos/肌肤茶歇.邀请函-做咩了做-饮茶先啦-Original.mp4 |
-| roopy-skin-tea-launch-poster.jpg | Quick Look frame of assets/videos/肌肤茶歇-叮-今日份肌肤茶点上线-Original.mp4 |
+| super-plants-profile.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-16-828x1792.png |
+| super-plants-618.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-10-1200x2000.png |
+| super-plants-labour-day.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-11-4996x8327.png |
+| super-plants-summer-slim.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-12-1200x2000.png |
+| super-plants-trim.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-14-1201x2000.png |
+| super-plants-summer-day.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-15-1201x2001.png |
+| super-plants-private-moss.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-13-1200x2000.png |
+| roopy-profile.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-28-827x1587.png |
+| roopy-lupine.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-30-2552x3402.png |
+| roopy-skin-tea-plate.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-26-2552x3403.png |
+| roopy-skin-tea-hand-cream.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-24-5316x7087.png |
+| roopy-mbti.jpg | ~/Documents/AshleyWebsite-source/embedded-images/embedded-candidate-19-1179x1572.png |
+| roopy-skin-tea-invitation-poster.jpg | Quick Look frame of ~/Documents/AshleyWebsite-source/videos-original/肌肤茶歇.邀请函-做咩了做-饮茶先啦-Original.mp4 |
+| roopy-skin-tea-launch-poster.jpg | Quick Look frame of ~/Documents/AshleyWebsite-source/videos-original/肌肤茶歇-叮-今日份肌肤茶点上线-Original.mp4 |

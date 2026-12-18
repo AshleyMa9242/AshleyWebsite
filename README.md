@@ -33,7 +33,7 @@ Content is sourced from `assets/Ashley_Ma_Resume.docx`, the supplied Figma files
 - JavaScript syntax, local assets, project routes, and Git whitespace: checked.
 - Rendered mobile and keyboard interaction still need browser verification.
 
-See WORK_LOG.md for the implementation record.
+See docs/work-log.md for the implementation record.
 
 ## Project sections
 
@@ -43,4 +43,4 @@ Desktop navigation sits in a sticky left column, with the logo above the vertica
 - Earlier visual work: roopy, then Endpaper Talks. Super Plant is removed.
 - Personal explorations: Standing Bar, Nobuyoshi Araki, Hokusai, Song of the Failure Cat, Christmas graphics, Disco Ball, Candy, Drink Packaging, and Cat Climbing Frame in a responsive multi-column layout. Kandinsky, Fender Editorial, and Tea Drink Packaging remain excluded.
 
-Every project card links to a project route in `project.html`. Project summaries follow the supplied Figma, Notion, and resume content without adding dates, roles, or outcomes. Original files remain in `assets/images/oldPortfolioAssets`; optimized derivatives are in `assets/images/portfolio`.
+Every project card links to a project route in `project.html`. Project summaries follow the supplied Figma, Notion, and resume content without adding dates, roles, or outcomes. Original files remain in `~/Documents/AshleyWebsite-source/old-portfolio-assets`; optimized derivatives are in `assets/images/portfolio`.

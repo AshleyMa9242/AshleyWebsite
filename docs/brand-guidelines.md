@@ -106,7 +106,7 @@ Rules:
 
 ## 4. Logo
 
-File: `assets/brand_assets/ASHlogo.svg` (original vector, 1263 × 515).
+File: `assets/brand/ash-logo.svg` (original vector, 1263 × 515).
 
 - **One color only:** Ink or Ivory. No gradients, outlines or shadows.
 - On Ivory, Mint, Blue, Sand and Khaki, use the Ink logo.
