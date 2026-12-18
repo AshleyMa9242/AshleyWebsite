@@ -1,6 +1,6 @@
 # ASH — Brand Guidelines
 
-Brand: **ASH** (Ashley Ma). Version 4, November 2026.
+Brand: **ASH** (Ashley Ma). Version 5.1, December 2026. Source of truth: Figma file "Design system", page "ASH Portfolio".
 Use: reference for building Ashley's portfolio website.
 Design source: Figma file "Ash", frame "ASH — Visual Identity v4"
 https://www.figma.com/design/SWm0HNjwfSYC04z9eui5I1/Ash?node-id=9-28
@@ -12,7 +12,7 @@ If this file and the Figma file disagree, ask Ashley before you choose.
 ## 1. Principles
 
 1. **Clear.** One idea per section. A visitor knows who Ashley is and what she does in five seconds.
-2. **Simple.** Empty space is the main material. Contrast is soft, not loud. One main font, two colors. No decoration without a job.
+2. **Simple.** Empty space is the main material. Contrast is soft, not loud. One main font, color in whole sections. No decoration without a job.
 3. **A little handmade.** The rough ASH logo leads. Rough edges, a slight tilt with tape, and a short handwritten note add warmth. Use them once or twice per page, not everywhere.
 
 When two rules conflict, **Clear** wins, then **Simple**, then **Handmade**.
@@ -23,38 +23,49 @@ Not wanted: stiff template layouts, crowded pages with many fonts and stickers, 
 
 ## 2. Color
 
-| Token | Name | HEX | Pantone | Use |
-|---|---|---|---|---|
-| `--color-lavender` | Lavender Oil | `#C3A6CD` | 15-3615 TCX | Main color. Blocks, project covers, large surfaces |
-| `--color-green` | Daiquiri Green | `#C9D77E` | 12-0435 TCX | Accent only. Tags, tape, highlights |
-| `--color-ink` | Ink | `#1A1A1A` | — | All text, logo, primary button |
-| `--color-bg` | Fog | `#F5F5F5` | — | Page background |
-| `--color-mist` | Mist | `#E8E8E8` | — | Neutral placeholder blocks |
-| `--color-white` | White | `#FFFFFF` | — | Only for text and the logo on Ink |
-| `--color-line` | Line | `rgba(26, 26, 26, 0.2)` | — | 1 px dividers and outlines |
+Color comes in **sheets**: Ivory is the main reading ground; Mint, Khaki and Blue fill whole sections; Ink is for text and buttons. (Direction adapted from Aptos, Dec 2026.)
+
+| Token | Name | HEX | Use |
+|---|---|---|---|
+| `--color-canvas` | Ivory (paper) | `#F1EEE5` | Page background, nav shell, footer. Main reading ground |
+| `--color-raised` | Paper raised | `#FBFAF6` | Cards, prints |
+| `--color-sunken` | Paper sunken | `#E6E2D6` | Image placeholders |
+| `--color-secondary` | Grey 700 | `#3F3D37` | Supporting paragraphs |
+| `--color-mint` | Pale mint | `#D5FAD3` | Hero and other full-width feature sections |
+| `--color-khaki` | Stone khaki | `#9D937C` | Full-width text/statement sections only (not behind posters) |
+| `--color-blue` | Powder blue | `#BADBEE` | Stripe pattern, narrow graphic fields, fun space |
+| `--color-sand` | Pale sand | `#CCC5A3` | Light half of stripe patterns |
+| `--color-ink` | Umber black | `#141310` | All text, logo, primary button, dark half of stripes |
+| `--color-charcoal` | Warm charcoal | `#21201C` | Dark tiles and cards |
+| `--color-caption` | Measurement grey | `#5D5A52` | Secondary text, captions |
+| `--color-muted` | Metadata grey | `#8C887D` | Footer headings, small meta |
+| `--color-line` | Section rule | `#CFCABD` | 1 px dividers and outlines |
 
 ```css
 :root {
-  --color-lavender: #C3A6CD;
-  --color-green: #C9D77E;
-  --color-ink: #1A1A1A;
-  --color-bg: #F5F5F5;
-  --color-mist: #E8E8E8;
-  --color-white: #FFFFFF;
-  --color-line: rgba(26, 26, 26, 0.2);
-  --color-text-secondary: #444444;
-  --color-text-muted: #6B6B6B;
+  --color-canvas: #F1EEE5;
+  --color-raised: #FBFAF6;
+  --color-sunken: #E6E2D6;
+  --color-secondary: #3F3D37;
+  --color-mint: #D5FAD3;
+  --color-khaki: #9D937C;
+  --color-blue: #BADBEE;
+  --color-sand: #CCC5A3;
+  --color-ink: #141310;
+  --color-charcoal: #21201C;
+  --color-caption: #5D5A52;
+  --color-muted: #8C887D;
+  --color-line: #CFCABD;
 }
 ```
 
 Rules:
 
-- Page ratio is about 75% Fog, 15% Lavender, 8% Ink, 2% Green.
-- The page background is Fog, a very light gray. Do not use a pure white page.
-- **Text is always Ink** (or the two gray text tokens). Never set text in Lavender or Green.
-- Ink text is safe on Fog, Mist, Lavender and Green.
-- White text is allowed only on Ink.
-- Do not add other colors. Do not use tints, gradients or shadows.
+- Ivory is the default. Mint, Khaki and Blue appear as whole sections, not as small decorations.
+- **Text is Ink** (or the two grey text tokens). Ink text is safe on Ivory, Mint, Blue, Sand and Khaki.
+- Ivory text is allowed only on Ink and Charcoal.
+- Put posters and photos on Ivory, not on Khaki (Khaki makes them look dark).
+- Do not add other colors. No gradients or shadows. Stripes are hard-edged, never blended.
 
 ---
 
@@ -97,9 +108,9 @@ Rules:
 
 File: `assets/brand_assets/ASHlogo.svg` (original vector, 1263 × 515).
 
-- **One color only:** Ink or White. No gradients, outlines or shadows.
-- On Fog, Mist, Lavender and Green, use the Ink logo.
-- On Ink and on dark or grainy photos, use the White logo.
+- **One color only:** Ink or Ivory. No gradients, outlines or shadows.
+- On Ivory, Mint, Blue, Sand and Khaki, use the Ink logo.
+- On Ink, Charcoal and dark or grainy photos, use the Ivory logo.
 - **Clear space:** ¼ of the logo height on every side.
 - **Minimum size:** 64 px wide on screen. Below that, use the letter "A" from the logo as the favicon.
 - Do not stretch, rotate, redraw or recreate the logo with a font. Always use the SVG file.
@@ -125,7 +136,7 @@ File: `assets/brand_assets/ASHlogo.svg` (original vector, 1263 × 515).
 Logo on the left (about 96 px wide). Links on the right: Work, About, Resume, Contact. Body style, Ink.
 
 **Buttons**
-- Primary: Ink background, White text, pill, padding 16 px 28 px, weight 600.
+- Primary: Ink background, Ivory text, pill, padding 16 px 28 px, weight 600.
 - Secondary: transparent background, 1.5 px Ink outline, Ink text, same size.
 - One primary button per view.
 
@@ -133,7 +144,7 @@ Logo on the left (about 96 px wide). Links on the right: Work, About, Resume, Co
 Ink text with a 1 px Ink underline and an arrow, for example "Read case study →".
 
 **Tags**
-Pill, padding 6 px 12 px, Caption style, Ink text. Background is Green (main tag), Lavender or Mist.
+Pill, padding 6 px 12 px, Caption style, Ink text. Background is Mint (main tag), Blue or Sand.
 
 **Project card**
 Cover image on top, then one line below: **Project name** (weight 600) / type · year (muted text). Covers sit in a 2-column grid with a 24 px gap. One column on mobile.
@@ -174,7 +185,7 @@ Keep the effect small (scale 5 to 8). Put captions and text outside the filtered
 ### 7.2 Tilt and tape
 
 - Rotate project covers by 1 to 2 degrees. Alternate the direction (for example `1.4deg`, then `-1.1deg`).
-- Add one tape strip at the top edge of the cover: about 96 × 28 px, Daiquiri Green, 92% opacity, rotated about 3 degrees, overlapping the edge by about 10 px.
+- Add one tape strip at the top edge of the cover: about 96 × 28 px, Powder blue, 92% opacity, rotated about 3 degrees, overlapping the edge by about 10 px.
 - Never tilt text, navigation, buttons or the logo.
 - On hover, a cover may straighten to 0 degrees. Keep any motion short (about 150 ms) and respect `prefers-reduced-motion`.
 
@@ -203,7 +214,7 @@ Project names, years and links in the Figma mock are placeholders.
 
 ## 9. Accessibility
 
-- Body text contrast is at least 4.5:1. Ink on Fog, Mist, Lavender and Green all pass. Soft contrast must not go below this.
+- Body text contrast is at least 4.5:1. Ink on Ivory, Mint, Blue, Sand and Khaki all pass. Soft contrast must not go below this.
 - Do not use color alone to show meaning.
 - All images need alt text. The logo's alt text is "ASH".
 - Keyboard focus must be visible: use a 2 px Ink outline with a 2 px offset.
@@ -214,11 +225,11 @@ Project names, years and links in the Figma mock are placeholders.
 ## 10. Quick checklist
 
 - [ ] Only Nunito Sans, plus Gaegu for at most two short notes
-- [ ] Only Lavender, Green, Ink, Fog, Mist and White
-- [ ] Page background is Fog, not white
+- [ ] Only the section 2 colors (Ivory, Mint, Khaki, Blue, Sand, Ink, Charcoal, greys)
+- [ ] Page background is Ivory, not white
 - [ ] Headings are weight 300, and nothing is heavier than 600
 - [ ] All text is Ink or a gray text token
-- [ ] Logo is the SVG file, in Ink or White
+- [ ] Logo is the SVG file, in Ink or Ivory
 - [ ] 160 px between sections, no shadows, no gradients
 - [ ] Rough edges only on blocks and covers
 - [ ] No tilted text
