@@ -61,7 +61,8 @@ Rules:
 
 | Role | Font | Weight | Source |
 |---|---|---|---|
-| Display, headings, body | **Newsreader** (variable) | Display 335, Headings 420, Body 358 | Google Fonts |
+| Display and headings | **Newsreader** (variable) | Display 335, Headings 420 | Google Fonts |
+| Body text | **Hanken Grotesk** | 300 (Light) | Google Fonts |
 | Labels, nav, buttons, meta | **IBM Plex Mono** | 400, uppercase | Google Fonts |
 | Logo text style (rare) | **Inter** | 500 | Google Fonts |
 | Handwritten notes | **Reenie Beanie** | 400 | Google Fonts — Posters archive only |
@@ -75,16 +76,17 @@ Text styles (each one is a class in `tokens.css`):
 | ASH/Heading/L | `.text-heading-l` | 56 / 100% | -2% |
 | ASH/Heading/M | `.text-heading-m` | 40 / 100% | -2% |
 | ASH/Heading/S | `.text-heading-s` | 24 / 110% | -2% |
-| ASH/Body/L | `.text-body-l` | 18 / 140% | 1% |
-| ASH/Body/M | `.text-body-m` | 16 / 120% | 2% |
+| ASH/Body/L (Hanken Grotesk 300) | `.text-body-l` | 18 / 140% | 0 |
+| ASH/Body/M (Hanken Grotesk 300) | `.text-body-m` | 16 / 120% | 0 |
 | ASH/Label/Mono | `.text-label-mono` | 11 / 130%, uppercase | 3% |
 | ASH/UI/Logo | `.text-ui-logo` | 22 / 100% | 0 |
 | ASH/Note/Handwritten | `.text-note-hand` | 30 / 100% | 0 |
 
 Rules:
 
-- Newsreader has an optical-size axis. `tokens.css` sets `font-optical-sizing: none` so letters look the same as in Figma. Keep it.
-- Difference between headings and body comes from size, not heavy weight.
+- Newsreader has an optical-size axis. Figma and browsers both set it automatically from the font size (`font-optical-sizing: auto` in `tokens.css`), so large text gets the finer display letter shapes. Keep it on auto.
+- **Every text style** uses **Vertical trim: Cap height to baseline** (CSS `text-box: trim-both cap alphabetic`). Letters taller than capitals and descenders sit outside the text box, so any frame that holds text must have Clip content off. Padding and gaps are measured from cap height to baseline.
+- Headings are an editorial serif, body text is a light sans (like Aptos: serif at large sizes, plain at reading sizes). Difference comes from size, not heavy weight.
 - Mono labels are always uppercase and 11 px.
 - Text is left-aligned. One text column is at most 640 px wide.
 - Reenie Beanie appears only in the Posters archive, never on the homepage.
@@ -183,7 +185,7 @@ Giant "Ashley Ma" in Newsreader, cropped so only the top part shows.
 
 - [ ] Colors, spacing, radius and type come from `tokens.css`
 - [ ] Page is paper `#F1EEE5`, cards are `#FBFAF6`
-- [ ] Newsreader + IBM Plex Mono only (Reenie Beanie only in Posters)
+- [ ] Newsreader for headings, Hanken Grotesk for body, IBM Plex Mono for labels (Reenie Beanie only in Posters)
 - [ ] Mint only for hover, active state and the Fun space section
 - [ ] Logo and favicon are the SVG files
 - [ ] Mono labels 11 px uppercase in grey-600 or darker

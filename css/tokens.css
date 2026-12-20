@@ -59,6 +59,7 @@
 
   /* ---------- 5. Fonts ---------- */
   --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-logo: "Inter", system-ui, sans-serif;
   --font-hand: "Reenie Beanie", cursive;
@@ -69,16 +70,20 @@
    (ASH/Display/XL → .text-display-xl, and so on)
    ========================================================== */
 
-/* Turn off automatic optical size so letters look the same as in Figma */
+/* Headings: Newsreader. Optical size follows the font size (auto), the same as Figma does */
 .text-display-xl,
 .text-display-l,
 .text-heading-l,
 .text-heading-m,
-.text-heading-s,
+.text-heading-s {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+/* Body text: Hanken Grotesk Light (300) */
 .text-body-l,
 .text-body-m {
-  font-family: var(--font-serif);
-  font-optical-sizing: none;
+  font-family: var(--font-sans);
 }
 
 .text-display-xl { font-size: 200px; font-weight: 335; line-height: 0.95; letter-spacing: -0.03em; }
@@ -86,8 +91,8 @@
 .text-heading-l  { font-size: 56px;  font-weight: 420; line-height: 1;    letter-spacing: -0.02em; }
 .text-heading-m  { font-size: 40px;  font-weight: 420; line-height: 1;    letter-spacing: -0.02em; }
 .text-heading-s  { font-size: 24px;  font-weight: 420; line-height: 1.1;  letter-spacing: -0.02em; }
-.text-body-l     { font-size: 18px;  font-weight: 358; line-height: 1.4;  letter-spacing: 0.01em; }
-.text-body-m     { font-size: 16px;  font-weight: 358; line-height: 1.2;  letter-spacing: 0.02em; }
+.text-body-l     { font-size: 18px;  font-weight: 300; line-height: 1.4;  letter-spacing: 0; }
+.text-body-m     { font-size: 16px;  font-weight: 300; line-height: 1.2;  letter-spacing: 0; }
 
 .text-label-mono {
   font-family: var(--font-mono);
@@ -109,4 +114,20 @@
   font-family: var(--font-hand);
   font-size: 30px;
   line-height: 1;
+}
+
+/* Every text style uses "Vertical trim: Cap height to baseline" in Figma.
+   The text box starts at the top of the capital letters and ends at the baseline.
+   Browsers that don't support text-box simply ignore it (a little more space above and below). */
+.text-display-xl,
+.text-display-l,
+.text-heading-l,
+.text-heading-m,
+.text-heading-s,
+.text-body-l,
+.text-body-m,
+.text-label-mono,
+.text-ui-logo,
+.text-note-hand {
+  text-box: trim-both cap alphabetic;
 }

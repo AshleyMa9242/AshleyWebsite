@@ -428,6 +428,6 @@
 ## Design tokens file (18 Dec 2026)
 
 1. Added css/tokens.css, generated from the Figma variables and text styles: primitives, semantic colors, spacing, radius, fonts, and one class per text style (for example .text-heading-m). Variable names match the Web code syntax in Figma.
-2. tokens.css sets `font-optical-sizing: none` on Newsreader so letter shapes match Figma.
+2. tokens.css sets `font-optical-sizing: auto` on Newsreader, the same as Figma (first set to none by mistake, corrected the same day).
 3. Not linked in any page yet. The old variables in style.css are unchanged.
 4. Rewrote docs/brand-guidelines.md as v6 to match Figma and tokens.css (new fonts, tokens, Layout B components, motion rules, open items).
