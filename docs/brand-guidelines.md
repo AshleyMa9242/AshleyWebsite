@@ -44,6 +44,9 @@ Use the **semantic** tokens (right column) in CSS. The primitives are raw values
 | `--color-text-inverse` | `--neutral-paper-raised` | `#FBFAF6` | Text on Ink |
 | `--color-border-default` | `--neutral-line` | `#CFCABD` | 1 px dividers |
 | `--color-border-strong` | `--neutral-grey-400` | `#8C887D` | Stronger outlines |
+| `--color-icon-default` | `--neutral-grey-700` | `#3F3D37` | Icons and logo marks on paper |
+| `--color-icon-muted` | `--neutral-grey-600` | `#5D5A52` | Quiet icons, favicon |
+| `--color-icon-inverse` | `--neutral-paper-raised` | `#FBFAF6` | Icons on ink buttons |
 
 Other primitives kept for later use: `--accent-blue` #BADBEE, `--accent-khaki` #9D937C, `--accent-sand` #CCC5A3, `--neutral-charcoal` #21201C.
 

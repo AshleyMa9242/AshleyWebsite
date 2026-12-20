@@ -39,6 +39,10 @@
   --color-border-default: var(--neutral-line);
   --color-border-strong: var(--neutral-grey-400);
 
+  --color-icon-default: var(--neutral-grey-700);
+  --color-icon-muted: var(--neutral-grey-600);
+  --color-icon-inverse: var(--neutral-paper-raised);
+
   /* ---------- 3. Spacing ---------- */
   --space-4: 4px;
   --space-8: 8px;
