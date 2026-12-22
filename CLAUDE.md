@@ -1,54 +1,37 @@
-# CLAUDE.md — Frontend Website Rules
+# CLAUDE.md — AshleyWebsite rules
 
-## Always Do First
-- **Invoke the `frontend-design` skill** before writing any frontend code, every session, no exceptions.
+Portfolio site for Ashley Ma (ashleymadesign.com). Plain HTML / CSS / JS, deployed on Vercel. The owner is a beginner and edits the code herself, so keep everything simple and readable.
 
-## Reference Images
-- If a reference image is provided: match layout, spacing, typography, and color exactly. Swap in placeholder content (images via `https://placehold.co/`, generic copy). Do not improve or add to the design.
-- If no reference image: design from scratch with high craft (see guardrails below).
-- Screenshot your output, compare against reference, fix mismatches, re-screenshot. Do at least 2 comparison rounds. Stop only when no visible differences remain or user says so.
+## Source of truth
+- Figma file **PortfolioDesign**: https://www.figma.com/design/y5V8aIqmdl1Vg8T7e9GwVI/PortfolioDesign
+  - Homepage = frame **"Layout B — v4 · greeting"** on page "ASH Portfolio". Ignore older frames (v1–v3).
+  - Specs = page **"designSystem"** (color, typography, spacing, radius, icons & logos).
+- `css/tokens.css` mirrors the Figma variables and text styles. `docs/brand-guidelines.md` explains the rules.
+- If something in the code and Figma disagree, ask the owner. Do not guess.
 
-## Local Server
-- **Always serve on localhost** — never screenshot a `file:///` URL.
-- Start the dev server: `node serve.mjs` (serves the project root at `http://localhost:3000`)
-- `serve.mjs` lives in the project root. Start it in the background before taking any screenshots.
-- If the server is already running, do not start a second instance.
+## Stack (do not change without asking)
+- Plain CSS. **No Tailwind, no frameworks, no build step.**
+- Files: `index.html`, `project.html`, `work.html`, `css/tokens.css`, `css/style.css`, `js/site.js`, `js/project.js`.
+- Load order in HTML: Google Fonts → `css/tokens.css` → `css/style.css`.
+- Fonts: Newsreader (display + headings), Hanken Grotesk 300 (body), IBM Plex Mono (labels), Inter (logo), Reenie Beanie (poster notes only).
 
-## Screenshot Workflow
-- Puppeteer is installed at `C:/Users/nateh/AppData/Local/Temp/puppeteer-test/`. Chrome cache is at `C:/Users/nateh/.cache/puppeteer/`.
-- **Always screenshot from localhost:** `node screenshot.mjs http://localhost:3000`
-- Screenshots are saved automatically to `./temporary screenshots/screenshot-N.png` (auto-incremented, never overwritten).
-- Optional label suffix: `node screenshot.mjs http://localhost:3000 label` → saves as `screenshot-N-label.png`
-- `screenshot.mjs` lives in the project root. Use it as-is.
-- After screenshotting, read the PNG from `temporary screenshots/` with the Read tool — Claude can see and analyze the image directly.
-- When comparing, be specific: "heading is 32px but reference shows ~24px", "card gap is 16px but should be 24px"
-- Check: spacing/padding, font size/weight/line-height, colors (exact hex), alignment, border-radius, shadows, image sizing
+## Tokens
+- Use only variables from `tokens.css`: `--color-*`, `--space-*`, `--radius-*`, `--font-*`, and the `.text-*` classes.
+- No raw hex values and no new colors. Icons use `--color-icon-*`.
+- Every `.text-*` class uses cap-height trim (`text-box: trim-both cap alphabetic`), the same as Figma's vertical trim.
 
-## Output Defaults
-- Single `index.html` file, all styles inline, unless user says otherwise
-- Tailwind CSS via CDN: `<script src="https://cdn.tailwindcss.com"></script>`
-- Placeholder images: `https://placehold.co/WIDTHxHEIGHT`
-- Mobile-first responsive
+## Assets
+- Brand: `assets/brand/ash-logo.svg`, `assets/brand/favicon.svg`.
+- Organization logos: `assets/logo/` (square tile 40×40, radius 8, 0.5px `--color-border-default`, image covers the tile).
+- Images: `assets/images/<project>/`, videos: `assets/videos/`. File names are kebab-case.
 
-## Brand Assets
-- Always check the `assets/brand/` folder before designing. It may contain logos, color guides, style guides, or images.
-- If assets exist there, use them. Do not use placeholders where real assets are available.
-- If a logo is present, use it. If a color palette is defined, use those exact values — do not invent brand colors.
+## Code style
+- Simple, readable code. Short plain-English comment above each section.
+- Do not add features the owner did not ask for (no extra keyboard handlers, scroll tricks, etc.).
+- Animate only `transform` and `opacity`. Never `transition: all`. Respect `prefers-reduced-motion`.
+- Every clickable element needs hover and focus-visible states.
 
-## Anti-Generic Guardrails
-- **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
-- **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
-- **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
-- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
-- **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
-- **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
-- **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.
-- **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
-- **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
-
-## Hard Rules
-- Do not add sections, features, or content not in the reference
-- Do not "improve" a reference design — match it
-- Do not stop after one screenshot pass
-- Do not use `transition-all`
-- Do not use default Tailwind blue/indigo as primary color
+## Workflow
+- Ask before anything unclear. Do not guess content, numbers or links.
+- Commit in small steps with clear messages. **Never `git push`** unless the owner asks.
+- After a change, list what still does not match Figma.
