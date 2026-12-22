@@ -1541,3 +1541,568 @@ strong {
         column-count: 1;
     }
 }
+
+/* ==========================================================
+   Homepage v4 (Figma "Layout B — v4 · greeting")
+   Everything below starts with .page--home (the class on index.html's <body>),
+   so none of it can change project.html.
+   ========================================================== */
+
+/* ----- Page base: paper background, ink text, mint selection ----- */
+.page--home {
+    background: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+}
+
+.page--home ::selection {
+    color: var(--color-text-primary);
+    background: var(--color-bg-hover);
+}
+
+.page--home :focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+}
+
+/* Undo older global rules (h1, p, main, nav, dl) that were written for the old homepage. */
+.page--home :is(h1, h2, p, dl, dd) {
+    max-width: none;
+    margin: 0;
+    font-style: normal;
+}
+
+.page--home a {
+    text-decoration: none;
+}
+
+.page--home .caption {
+    color: var(--color-text-caption);
+}
+
+/* ----- Layout: 300px sticky sidebar + main column, 12px apart ----- */
+.page--home .home {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-12);
+    padding: var(--space-12);
+}
+
+.page--home .sidebar {
+    position: sticky;
+    top: var(--space-12);
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.page--home .main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: 0;
+}
+
+/* Every white box in the main column */
+.page--home .card {
+    padding: var(--space-24);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-raised);
+}
+
+/* Two cards side by side; the right one is 360px. They stack when there is no room. */
+.page--home .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    align-items: flex-start;
+}
+
+.page--home .row > :first-child {
+    flex: 1 1 420px;
+}
+
+.page--home .row > .list-card {
+    flex: 1 0 300px;
+    max-width: 360px;
+}
+
+/* Card title row: label left, section number right */
+.page--home .card-head {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 3px;
+}
+
+/* ----- Sidebar: favicon, date + clock, weather ----- */
+.page--home .sidebar-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 250px;
+    text-align: center;
+}
+
+.page--home .sidebar-clock {
+    margin-top: 18px;
+}
+
+.page--home .sidebar-weather {
+    margin-top: var(--space-8);
+    color: var(--color-text-caption);
+}
+
+/* ----- Sidebar: role cards (Porto Rocha–style stack) -----
+   The cards are sticky to the bottom of this 203px scroll area, so ones that don't fit wait in a stack.
+   js/site.js sets --depth (0, 1, 2) on stacked cards: each level is 10px narrower on both sides. */
+.page--home .role-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 203px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-radius: var(--radius-md);
+}
+
+.page--home .role-card {
+    position: sticky;
+    bottom: calc(var(--peek, 0) * 10px);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    flex-shrink: 0;
+    margin-inline: calc(var(--depth, 0) * 10px);
+    padding: 14px var(--space-16);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-raised);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+}
+
+/* Earlier cards sit on top of later ones */
+.page--home .role-card:nth-child(1) { z-index: 5; }
+.page--home .role-card:nth-child(2) { z-index: 4; }
+.page--home .role-card:nth-child(3) { z-index: 3; }
+.page--home .role-card:nth-child(4) { z-index: 2; }
+.page--home .role-card:nth-child(5) { z-index: 1; }
+
+.page--home .role-text {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-block: var(--space-4);
+}
+
+.page--home .role-org {
+    color: var(--color-text-caption);
+}
+
+/* Logo tile: 40×40, radius 8, thin border, image covers the tile */
+.page--home .logo-tile {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 0.5px solid var(--color-border-default);
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.page--home .logo-tile--placeholder {
+    background: var(--color-bg-hover);
+}
+
+/* ----- Sidebar: section nav (mint on hover and on the section in view) ----- */
+.page--home .site-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    width: auto;
+    padding: var(--space-24);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-raised);
+}
+
+.page--home .site-nav a {
+    display: flex;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 13px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.page--home .nav-index {
+    color: var(--color-text-caption);
+}
+
+.page--home .site-nav a:hover,
+.page--home .site-nav a:focus-visible,
+.page--home .site-nav a[aria-current] {
+    background: var(--color-bg-hover);
+}
+
+/* ----- Sidebar: Contact pill (ink; mint on hover) ----- */
+.page--home .pill-contact {
+    display: block;
+    padding: 18px 22px;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    text-align: center;
+}
+
+.page--home .pill-contact:hover,
+.page--home .pill-contact:focus-visible {
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
+}
+
+/* ----- Hero card: label top, headline middle, intro bottom ----- */
+.page--home .hero-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-64);
+    min-height: min(722px, calc(100dvh - 24px));
+    padding: 35px var(--space-32) 39px;
+    container-type: inline-size;
+}
+
+.page--home .hero-headline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    font-weight: inherit;
+}
+
+.page--home .greeting {
+    color: var(--color-text-secondary);
+}
+
+/* Big word left, "it." right. Shrinks with the card so it never overflows (200px at full width). */
+.page--home .word-row {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 28px;
+    font-size: min(200px, 19cqi);
+    white-space: nowrap;
+}
+
+.page--home .hero-intro {
+    max-width: 452px;
+}
+
+/* ----- Selected work: project list + preview ----- */
+.page--home .work-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.page--home .work-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-32);
+    align-items: flex-start;
+}
+
+.page--home .project-list {
+    flex: 1 1 400px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page--home .project-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    min-height: 48px;
+    padding-block: 11px;
+    border-top: 1px solid var(--color-border-default);
+}
+
+.page--home .project-list li:last-child .project-row {
+    border-bottom: 1px solid var(--color-border-default);
+}
+
+.page--home a.project-row:hover,
+.page--home a.project-row:focus-visible {
+    background: var(--color-bg-hover);
+}
+
+.page--home .project-num {
+    flex: 0 0 32px;
+}
+
+.page--home .project-meta {
+    flex: 1;
+    text-align: right;
+}
+
+/* Preview box: ASH logo by default; Sheridan Ride's cover fades in while its row is hovered or focused. */
+.page--home .work-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 1 1 480px;
+    max-width: 601px;
+    aspect-ratio: 601 / 485;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-sunken);
+}
+
+.page--home .work-preview-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.page--home .work-card:has(.project-row--ride:hover, .project-row--ride:focus-visible) .work-preview-cover {
+    opacity: 1;
+}
+
+/* ----- Posters: 5 whole posters side by side, lifted a little on hover/focus ----- */
+.page--home .posters-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.page--home .poster-strip {
+    display: flex;
+    gap: var(--space-8);
+}
+
+.page--home .poster {
+    flex: 1;
+    min-width: 0;
+    height: 160px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-sunken);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.page--home .poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.page--home .poster:hover,
+.page--home .poster:focus-visible {
+    transform: translateY(-4px);
+}
+
+/* ----- Index and Contact cards: label + rows with a top line, mint on hover ----- */
+.page--home .list-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding-top: 27px;
+}
+
+.page--home .list-card h2 {
+    margin-bottom: 9px;
+}
+
+.page--home .list-row {
+    display: flex;
+    gap: var(--space-16);
+    width: 100%;
+    padding: 15px 6px;
+    border: 0;
+    border-top: 1px solid var(--color-border-default);
+    background: none;
+    color: var(--color-text-primary);
+    text-align: left;
+    cursor: pointer;
+}
+
+.page--home .list-row:hover,
+.page--home .list-row:focus-visible {
+    background: var(--color-bg-hover);
+}
+
+.page--home .list-name {
+    flex: 1;
+}
+
+/* ----- Fun space: grey stage + title row ----- */
+.page--home .fun-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.page--home .fun-stage {
+    aspect-ratio: 1056 / 594;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-sunken);
+}
+
+.page--home .fun-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page--home .fun-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding-block: 5px 3px;
+}
+
+/* ----- About: statement + facts ----- */
+.page--home .about-card {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+    padding-top: 27px;
+}
+
+.page--home .about-statement {
+    max-width: 500px;
+}
+
+.page--home .fact {
+    display: flex;
+    gap: var(--space-16);
+    padding-block: 14px;
+    border-top: 1px solid var(--color-border-default);
+}
+
+.page--home .fact dt {
+    flex: 0 0 90px;
+    margin: 0;
+}
+
+/* ----- Footer: giant "Ashley", cropped so only the top shows ----- */
+.page--home .footer-name {
+    aspect-ratio: 1104 / 237;
+    padding-top: 5cqi;
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.page--home .footer-name p {
+    font-size: 35cqi;
+    white-space: nowrap;
+}
+
+/* ----- Poster popup: whole poster on a framed sheet, always inside the screen ----- */
+.page--home .poster-dialog {
+    max-width: calc(100vw - 48px);
+    max-height: calc(100dvh - 48px);
+    padding: var(--space-24);
+    border: 0.5px solid var(--color-border-default);
+    background: var(--color-bg-raised);
+}
+
+.page--home .poster-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-bg-inverse) 50%, transparent);
+}
+
+.page--home .poster-dialog form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-16);
+}
+
+.page--home .dialog-close {
+    padding: 13px 18px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    cursor: pointer;
+}
+
+.page--home .dialog-close:hover,
+.page--home .dialog-close:focus-visible {
+    background: var(--color-bg-hover);
+    color: var(--color-text-primary);
+}
+
+/* 48px screen margin + 48px padding + close row (about 56px) */
+.page--home .poster-dialog img {
+    display: block;
+    max-width: calc(100vw - 96px);
+    max-height: calc(100dvh - 152px);
+    object-fit: contain;
+}
+
+/* ----- Mint cursor dot: small dot that grows into a 120px circle over links and buttons ----- */
+.page--home .cursor-dot {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .page--home .cursor-dot {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+        width: 120px;
+        height: 120px;
+        margin: -60px 0 0 -60px;
+        border-radius: 50%;
+        background: var(--color-bg-hover);
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(var(--x, 0), var(--y, 0)) scale(0.1);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .page--home .cursor-dot.is-visible {
+        opacity: 1;
+    }
+
+    .page--home .cursor-dot.is-big {
+        transform: translate(var(--x, 0), var(--y, 0)) scale(1);
+    }
+}
+
+/* ----- Phones: hide the sidebar, show only the main column ----- */
+@media (max-width: 767px) {
+    .page--home .sidebar {
+        display: none;
+    }
+
+    .page--home .main {
+        padding-top: 0;
+    }
+
+    .page--home .hero-card {
+        padding: var(--space-24);
+    }
+}
+
+/* ----- Reduced motion: no lifting, fading or trailing ----- */
+@media (prefers-reduced-motion: reduce) {
+    .page--home .poster,
+    .page--home .work-preview-cover,
+    .page--home .cursor-dot {
+        transition: none;
+    }
+
+    .page--home .poster:hover,
+    .page--home .poster:focus-visible {
+        transform: none;
+    }
+}
