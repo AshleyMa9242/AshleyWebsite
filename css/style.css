@@ -1334,7 +1334,7 @@ strong {
         display: grid;
         gap: 16px;
     }
-
+}
 
 /* Narrow or short screens: no rail contents, just the back link above the project. */
 @media (max-width: 1000px), (max-height: 480px) {
