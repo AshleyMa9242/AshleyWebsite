@@ -3,330 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ashley Ma — Design × Front-end">
+    <meta name="description" content="Ashley Ma — Design × Front-end × AI">
     <title>Ashley Ma ｜ Design × Front-end</title>
 
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/brand/favicon.svg">
 
-    <!-- Fonts: DM Sans (text), IBM Plex Mono (nav, weather, footer links), Libre Baskerville (headlines) -->
+    <!-- Fonts: Newsreader (headings), Hanken Grotesk 300 (body), IBM Plex Mono (labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;family=IBM+Plex+Mono&amp;family=Libre+Baskerville&amp;family=Newsreader:opsz,wght@6..72,200..800&amp;family=Hanken+Grotesk:wght@300..500&amp;display=swap" rel="stylesheet">    
-    
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200..800&amp;family=Hanken+Grotesk:wght@300&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/site.js" defer></script>
-
-    <!-- Hide the intro before first paint so the typewriter doesn't flash the full text (skipped for reduced motion). -->
-    <script>
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("typing", "intro-pending");
-    </script>
 </head>
-<body>
+<body class="page--home">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="page page--site">
+    <div class="home">
 
-        <!-- Two faint colour blobs drifting behind the first screen (decoration only) -->
-        <div class="hero-blobs" aria-hidden="true">
-            <span class="blob blob--purple"></span>
-            <span class="blob blob--blue"></span>
-        </div>
+        <!-- ===== Left sidebar (sticky; hidden on phones) ===== -->
+        <aside class="sidebar">
 
-        <!-- ===== Top bar ===== -->
-        <header class="site-header">
-            <a class="brand" href="index.html" aria-label="ASH home">
-                <img src="assets/brand/ash-logo.svg" width="96" height="39" alt="ASH">
-            </a>
-            <!-- Filled in by js/site.js: "Mon 23 Nov · Oakville · 8°C" -->
-            <p class="weather"></p>
-        </header>
+            <!-- Date, Oakville clock and weather (filled by js/site.js) -->
+            <div class="sidebar-info">
+                <img src="assets/brand/favicon.svg" width="28" height="28" alt="">
+                <p class="text-body-l sidebar-clock"><span data-date>Thursday, December 17</span><br><span data-time>Oakville</span></p>
+                <p class="text-label-mono sidebar-weather" data-weather></p>
+            </div>
 
-        <main id="main" tabindex="-1">
+            <!-- Role cards: only this area scrolls; cards below the fold wait in a stack at the bottom -->
+            <div class="role-cards" tabindex="0" aria-label="Roles">
+                <article class="role-card">
+                    <span class="logo-tile logo-tile--placeholder"></span>
+                    <div class="role-text">
+                        <p class="text-body-m">Currently building</p>
+                        <p class="text-body-m role-org">Case Study Workspace — a tool for recording design process</p>
+                    </div>
+                </article>
+                <article class="role-card">
+                    <img class="logo-tile" src="assets/logo/sheridantechbizsociety_logo.jpeg" width="40" height="40" alt="">
+                    <div class="role-text">
+                        <p class="text-body-m">Design Team Lead</p>
+                        <p class="text-body-m role-org">Sheridan TechBiz Society</p>
+                    </div>
+                </article>
+                <article class="role-card">
+                    <img class="logo-tile" src="assets/logo/knocky_logo.jpeg" width="40" height="40" alt="">
+                    <div class="role-text">
+                        <p class="text-body-m">North America Chapter Lead</p>
+                        <p class="text-body-m role-org">Knocky</p>
+                    </div>
+                </article>
+                <article class="role-card">
+                    <img class="logo-tile" src="assets/logo/bearhacks_logo.jpeg" width="40" height="40" alt="">
+                    <div class="role-text">
+                        <p class="text-body-m">Design Organizer</p>
+                        <p class="text-body-m role-org">BearHacks</p>
+                    </div>
+                </article>
+                <article class="role-card">
+                    <img class="logo-tile" src="assets/logo/adobe.jpeg" width="40" height="40" alt="">
+                    <div class="role-text">
+                        <p class="text-body-m">Adobe Ambassador</p>
+                        <p class="text-body-m role-org">Adobe</p>
+                    </div>
+                </article>
+            </div>
 
-            <!-- ===== Nav: shares the first grid row with the hero, tops aligned ===== -->
+            <!-- Section nav: the number is the section index -->
             <nav class="site-nav" aria-label="Main navigation">
-                <a href="#work" aria-current="true"><svg class="nav-flower" viewBox="-25 -25 50 50" aria-hidden="true"><circle class="c0"/><circle class="c1"/><circle class="c2"/><circle class="c3"/><circle class="c4"/><circle class="ctr"/></svg><span class="nav-text">Work</span></a>
-                <a href="#about"><svg class="nav-flower" viewBox="-25 -25 50 50" aria-hidden="true"><circle class="c0"/><circle class="c1"/><circle class="c2"/><circle class="c3"/><circle class="c4"/><circle class="ctr"/></svg><span class="nav-text">About</span></a>
-                <a href="#contact"><svg class="nav-flower" viewBox="-25 -25 50 50" aria-hidden="true"><circle class="c0"/><circle class="c1"/><circle class="c2"/><circle class="c3"/><circle class="c4"/><circle class="ctr"/></svg><span class="nav-text">Contact</span></a>
+                <a class="text-label-mono" href="#work"><span>Selected work</span><span class="nav-index">01</span></a>
+                <a class="text-label-mono" href="#posters"><span>Posters</span><span class="nav-index">02</span></a>
+                <a class="text-label-mono" href="#fun"><span>Fun space</span><span class="nav-index">↗</span></a>
+                <a class="text-label-mono" href="#about"><span>About</span><span class="nav-index">→</span></a>
             </nav>
 
-            <!-- ===== Hero ===== -->
-            <section class="hero" aria-labelledby="intro">
-                <div class="hero-intro">
-                    <h1 id="intro">Hi, this is Ashley.</h1>
-                    <p class="hero-sub">a product designer who can design it, code it, and make it feel right.</p>
-                </div>
+            <a class="pill-contact text-label-mono" href="#contact">Contact</a>
+        </aside>
 
-                <div class="hero-info">
-                    <p>Studying <span class="ink">Interactive Media Management</span> at Sheridan College, and designing for <span class="ink">BearHacks 2027</span> as a Design Organizer. Before that, I worked in <span class="ink">graphic design</span> and social media. Now I focus on <span class="accent">design × front-end</span>.</p>
-                </div>
+        <!-- ===== Main column (scrolls) ===== -->
+        <main id="main" class="main">
+
+            <!-- Hero: greeting changes with the time of day; the big word swaps every 3s -->
+            <section class="card hero-card" aria-labelledby="hero-title">
+                <p class="text-label-mono caption">Portfolio · 2027</p>
+                <h1 id="hero-title" class="hero-headline">
+                    <span class="text-body-l greeting">Good <span data-daypart>afternoon</span>, I’m Ashley, and I</span>
+                    <span class="text-display-xl word-row"><span data-swap-word>design</span> <span>it.</span></span>
+                </h1>
+                <p class="text-body-l hero-intro">IMM student at Sheridan College, working across design, front-end and AI.</p>
             </section>
 
-            <!-- ===== Selected work ===== -->
-            <section id="work" class="work" aria-labelledby="work-title">
-                <h2 id="work-title" class="visually-hidden">Selected work</h2>
-
-                <!-- UI/UX cards -->
-                <div class="work-group">
-                    <h3 id="uiux-title" class="visually-hidden">UI/UX</h3>
-                    <div class="project-grid">
-
-                        <a class="project-card-link" href="project.html?id=sheridan-ride">
-                            <article class="project">
-                                <p class="project-tag">In progress</p>
-                                <div class="cover cover--photo">
-                                    <img src="assets/images/sheridan-ride/home-cover.png" width="1600" height="800" alt="" decoding="async">
-                                    <div class="project-label">
-                                        <h4>Sheridan Ride</h4>
-                                        <p class="project-meta">UX/UI · 2026</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </a>
-
-                        <!-- Hidden: Photo Vocab App card. To show it again, delete this comment opener and its closer.
-                        <div class="project-card-link" data-project="photo-vocab-app">
-                            <article class="project">
-                                <p class="project-tag">In progress</p>
-                                <div class="cover card--neutral">
-                                    <p class="soon-label">Coming soon</p>
-                                    <div class="project-label">
-                                        <h4>Photo Vocab App</h4>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                        -->
-
-                        <div class="project-card-link" data-project="case-study-workspace">
-                            <article class="project">
-                                <p class="project-tag">Coming soon</p>
-                                <div class="cover card--neutral">
-                                    <div class="project-label">
-                                        <h4>Case Study Workspace</h4>
-                                        <p class="project-meta">Web app concept</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Visual design cards -->
-                <div class="work-group">
-                    <h3 id="visual-title" class="group-title">Visual design</h3>
-
-                    <div class="project-grid">
-
-                        <a class="project-card-link" href="project.html?id=roopy">
-                            <article class="project">
-                                <div class="cover card--neutral">
-                                    <span class="cover-art" aria-hidden="true">
-                                        <img src="assets/images/portfolio/roopy-mbti.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
-                                        <img src="assets/images/portfolio/roopy-skin-tea-hand-cream.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
-                                        <img src="assets/images/portfolio/roopy-fragrance.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async">
-                                    </span>
-                                    <div class="project-label">
-                                        <h4>roopy</h4>
-                                        <p class="project-meta">Social content · 2023</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </a>
-
-                     <!-- Hidden:     <a class="project-card-link" href="project.html?id=endpaper-talks">
-                            <article class="project">
-                                <div class="cover card--neutral">
-                                    <span class="cover-art" aria-hidden="true">
-                                        <img src="assets/images/portfolio/endpaper-talks.jpg" width="498" height="1200" alt="" loading="lazy" decoding="async">
-                                        <img src="assets/images/portfolio/x-art-bookshop.jpg" width="499" height="1200" alt="" loading="lazy" decoding="async">
-                                        <img src="assets/images/portfolio/parallel-institute.jpg" width="494" height="1200" alt="" loading="lazy" decoding="async">
-                                    </span>
-                                    <div class="project-label">
-                                        <h4>Endpaper Talks</h4>
-                                        <p class="project-meta">Event identity · 2022</p>
-                                    </div>
-                                </div>
-                            </article>
-                        </a>
-                    -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- ===== Poster & graphic studies ===== -->
-            <section class="work personal-work" aria-labelledby="personal-title">
-                <h2 id="personal-title">Poster &amp; graphic studies</h2>
-                <p class="section-intro">Posters, packaging, and graphic experiments.</p>
-
-                <div class="exploration-grid">
-
-                    <div data-project="standing-bar">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/standing-bar.jpg" width="800" height="1200" alt="Standing Bar poster with monochrome street photography and orange lettering" loading="lazy" decoding="async">
-                            <h3>Standing Bar</h3>
-                            <p>Poster study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="araki">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/araki.jpg" width="857" height="1200" alt="Araki exhibition poster with monochrome photography" loading="lazy" decoding="async">
-                            <h3>Nobuyoshi Araki</h3>
-                            <p>Poster study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="hokusai">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/hokusai.jpg" width="857" height="1200" alt="Hokusai exhibition poster with Japanese prints and blue typography" loading="lazy" decoding="async">
-                            <h3>Hokusai</h3>
-                            <p>Poster study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="failure-cat">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/failure-cat-1.jpg" width="720" height="1200" alt="Failure Cat collage poster" loading="lazy" decoding="async">
-                            <h3>Song of the Failure Cat</h3>
-                            <p>Poster series</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="christmas">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/christmas-series.jpg" width="900" height="1200" alt="Christmas graphic compositions in red, green, and cream" loading="lazy" decoding="async">
-                            <h3>Christmas graphics</h3>
-                            <p>Poster series</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="disco-ball">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/disco-ball.jpg" width="867" height="1200" alt="Disco Ball poster with monochrome imagery and yellow accents" loading="lazy" decoding="async">
-                            <h3>Disco Ball</h3>
-                            <p>Poster study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="candy">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/candy.jpg" width="1200" height="1200" alt="Candy poster with a yellow banana illustration and bilingual lyrics" loading="lazy" decoding="async">
-                            <h3>Candy</h3>
-                            <p>Poster study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
-                    <div data-project="drink-packaging">
-                        <article class="exploration-card">
-                            <div class="exploration-collage" aria-hidden="true">
-                                <img src="assets/images/portfolio/packaging-0206-02.jpg" width="859" height="1200" alt="" loading="lazy" decoding="async">
-                                <img src="assets/images/portfolio/packaging-0206-03.jpg" width="859" height="1200" alt="" loading="lazy" decoding="async">
-                                <img src="assets/images/portfolio/packaging-0210-04.jpg" width="859" height="1200" alt="" loading="lazy" decoding="async">
-                                <img src="assets/images/portfolio/packaging-0210-05.jpg" width="859" height="1200" alt="" loading="lazy" decoding="async">
+            <!-- Selected work: list on the left, preview on the right (Sheridan Ride shows its cover on hover) -->
+            <section id="work" class="card work-card" aria-labelledby="work-title">
+                <div class="work-body">
+                    <ul class="project-list" role="list">
+                        <li>
+                            <a class="project-row project-row--ride" href="project.html?id=sheridan-ride">
+                                <span class="text-label-mono caption project-num">01</span>
+                                <span class="text-heading-s">Sheridan Ride</span>
+                                <span class="text-label-mono caption project-meta">UX/UI · Team · 2026</span>
+                            </a>
+                        </li>
+                        <li>
+                            <div class="project-row">
+                                <span class="text-label-mono caption project-num">02</span>
+                                <span class="text-heading-s">Case Study Workspace</span>
+                                <span class="text-label-mono caption project-meta">Web app · 2026</span>
                             </div>
-                            <h3>Drink Packaging</h3>
-                            <p>Packaging design</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
+                        </li>
+                        <li>
+                            <a class="project-row" href="project.html?id=roopy">
+                                <span class="text-label-mono caption project-num">03</span>
+                                <span class="text-heading-s">roopy</span>
+                                <span class="text-label-mono caption project-meta">Social content · 2023</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="work-preview" aria-hidden="true">
+                        <img class="work-preview-logo" src="assets/brand/favicon.svg" width="40" height="40" alt="">
+                        <img class="work-preview-cover" src="assets/images/sheridan-ride/home-cover.png" width="1600" height="800" alt="" loading="lazy" decoding="async">
                     </div>
-
-                    <div data-project="cat-climbing-frame">
-                        <article class="exploration-card">
-                            <img src="assets/images/portfolio/cat-climbing-frame.jpg" width="900" height="1200" alt="Purple cat climbing frame graphic design" loading="lazy" decoding="async">
-                            <h3>Cat Climbing Frame</h3>
-                            <p>Graphic study</p>
-                            <p class="soon-label">Coming soon</p>
-                        </article>
-                    </div>
-
+                </div>
+                <div class="card-head">
+                    <h2 id="work-title" class="text-label-mono">Selected work</h2>
+                    <span class="text-label-mono caption">01</span>
                 </div>
             </section>
 
-            <!-- ===== About ===== -->
-            <section id="about" class="about" aria-labelledby="about-title">
-                <h2 id="about-title">About</h2>
-                <p>I'm Ashley, a Design Organizer at BearHacks 2027 and an Interactive Media Management student at Sheridan College, based in Oakville, Ontario.</p>
-                <p>I started in graphic design and social media. Now I'm learning to build what I design, with front-end code and AI tools. I use AI to move faster, but the thinking stays mine.</p>
-                <p>I'm looking for roles where design and code meet. Say hi on <a href="https://www.linkedin.com/in/ashleymadesign/">LinkedIn</a> or at <a href="mailto:Ashley.ma0902@gmail.com">Ashley.ma0902@gmail.com</a>.</p>
-            </section>
+            <!-- Posters: 5 posters side by side + an index; each opens the poster popup -->
+            <div id="posters" class="row">
+                <section class="card posters-card" aria-labelledby="posters-title">
+                    <div class="card-head">
+                        <h2 id="posters-title" class="text-label-mono">Posters — archive</h2>
+                        <span class="text-label-mono caption">02</span>
+                    </div>
+                    <div class="poster-strip">
+                        <button class="poster" type="button" data-poster="assets/images/portfolio/araki.jpg">
+                            <img src="assets/images/portfolio/araki.jpg" width="857" height="1200" alt="Araki exhibition poster with monochrome photography" loading="lazy" decoding="async">
+                        </button>
+                        <button class="poster" type="button" data-poster="assets/images/portfolio/standing-bar.jpg">
+                            <img src="assets/images/portfolio/standing-bar.jpg" width="800" height="1200" alt="Standing Bar poster with monochrome street photography and orange lettering" loading="lazy" decoding="async">
+                        </button>
+                        <button class="poster" type="button" data-poster="assets/images/portfolio/disco-ball.jpg">
+                            <img src="assets/images/portfolio/disco-ball.jpg" width="867" height="1200" alt="Disco Ball poster with monochrome imagery and yellow accents" loading="lazy" decoding="async">
+                        </button>
+                        <button class="poster" type="button" data-poster="assets/images/portfolio/failure-cat-1.jpg">
+                            <img src="assets/images/portfolio/failure-cat-1.jpg" width="720" height="1200" alt="Failure Cat collage poster" loading="lazy" decoding="async">
+                        </button>
+                        <button class="poster" type="button" data-poster="assets/images/portfolio/hokusai.jpg">
+                            <img src="assets/images/portfolio/hokusai.jpg" width="857" height="1200" alt="Hokusai exhibition poster with Japanese prints and blue typography" loading="lazy" decoding="async">
+                        </button>
+                    </div>
+                </section>
 
-        </main>
-
-        <!-- ===== Footer / Contact ===== -->
-        <footer id="contact" class="site-footer">
-            <div class="footer-row">
-                <p class="footer-copy">© 2026 Ashley Ma</p>
-                <div class="footer-links">
-                    <a class="contact-link" href="https://www.linkedin.com/in/ashleymadesign/">LinkedIn</a>
-                    <a class="contact-link" href="mailto:Ashley.ma0902@gmail.com">Email</a>
-                </div>
+                <section class="card list-card" aria-labelledby="index-title">
+                    <h2 id="index-title" class="text-label-mono caption">Index</h2>
+                    <button class="list-row text-label-mono" type="button" data-poster="assets/images/portfolio/araki.jpg" data-alt="Araki exhibition poster with monochrome photography">
+                        <span class="caption">001</span><span class="list-name">Araki</span><span class="caption">Poster</span>
+                    </button>
+                    <button class="list-row text-label-mono" type="button" data-poster="assets/images/portfolio/standing-bar.jpg" data-alt="Standing Bar poster with monochrome street photography and orange lettering">
+                        <span class="caption">002</span><span class="list-name">Standing Bar</span><span class="caption">Poster</span>
+                    </button>
+                    <button class="list-row text-label-mono" type="button" data-poster="assets/images/portfolio/disco-ball.jpg" data-alt="Disco Ball poster with monochrome imagery and yellow accents">
+                        <span class="caption">003</span><span class="list-name">Disco Ball</span><span class="caption">Poster</span>
+                    </button>
+                    <button class="list-row text-label-mono" type="button" data-poster="assets/images/portfolio/failure-cat-1.jpg" data-alt="Failure Cat collage poster">
+                        <span class="caption">004</span><span class="list-name">Failure Cat</span><span class="caption">Series</span>
+                    </button>
+                    <button class="list-row text-label-mono" type="button" data-poster="assets/images/portfolio/hokusai.jpg" data-alt="Hokusai exhibition poster with Japanese prints and blue typography">
+                        <span class="caption">005</span><span class="list-name">Hokusai</span><span class="caption">Poster</span>
+                    </button>
+                </section>
             </div>
-        </footer>
 
+            <!-- Fun space: grey placeholder until the preview video and /fun/ page exist -->
+            <section id="fun" class="card fun-card" aria-labelledby="fun-title">
+                <div class="card-head">
+                    <h2 id="fun-title" class="text-label-mono">Fun space</h2>
+                    <span class="text-label-mono caption">03</span>
+                </div>
+                <div class="fun-stage"></div>
+                <div class="fun-foot">
+                    <div class="fun-title">
+                        <p class="text-heading-s">Polaroid booth</p>
+                        <p class="text-label-mono caption">Built with ZIM.js</p>
+                    </div>
+                    <p class="text-label-mono caption">Coming soon</p>
+                </div>
+            </section>
+
+            <!-- About + Contact -->
+            <div class="row">
+                <section id="about" class="card about-card" aria-labelledby="about-title">
+                    <h2 id="about-title" class="text-label-mono caption">About</h2>
+                    <p class="text-heading-l about-statement">Half designer,<br>half developer.</p>
+                    <dl class="fact-list">
+                        <div class="fact"><dt class="text-label-mono caption">Now</dt><dd class="text-body-m">Interactive Media Management, Sheridan College</dd></div>
+                        <div class="fact"><dt class="text-label-mono caption">Before</dt><dd class="text-body-m">Graphic design and social media</dd></div>
+                        <div class="fact"><dt class="text-label-mono caption">Focus</dt><dd class="text-body-m">Design × Front-end × AI</dd></div>
+                        <div class="fact"><dt class="text-label-mono caption">Based</dt><dd class="text-body-m">Oakville, Ontario</dd></div>
+                    </dl>
+                </section>
+
+                <section id="contact" class="card list-card" aria-labelledby="contact-title">
+                    <h2 id="contact-title" class="text-label-mono caption">Contact</h2>
+                    <a class="list-row text-label-mono" href="mailto:ashley.ma0902@gmail.com">ashley.ma0902@gmail.com</a>
+                    <a class="list-row text-label-mono" href="https://www.linkedin.com/in/ashleymadesign">LinkedIn ↗</a>
+                    <a class="list-row text-label-mono" href="https://github.com/AshleyMa9242">GitHub ↗</a>
+                </section>
+            </div>
+
+            <!-- Footer: giant name, cropped so only the top shows -->
+            <footer class="footer-name" aria-label="Ashley Ma">
+                <p class="text-display-xl" aria-hidden="true">Ashley</p>
+            </footer>
+        </main>
     </div>
-    <script>
-        // Typewriter intro: characters appear one by one. Every character is laid out from the start (just invisible),
-        // so nothing shifts; screen readers get the whole line from a hidden copy.
-        if (document.documentElement.classList.contains("typing")) {
-            const queue = [];
-            document.querySelectorAll(".hero-intro > *").forEach((line) => {
-                const text = line.textContent.trim();
-                const label = document.createElement("span");
-                label.className = "visually-hidden";
-                label.textContent = text;
-                const shown = document.createElement("span");
-                shown.setAttribute("aria-hidden", "true");
-                for (const char of text) {
-                    const span = document.createElement("span");
-                    span.className = "type-char";
-                    span.textContent = char;
-                    shown.append(span);
-                    // A short beat after the comma in "Hi," so it reads like a greeting.
-                    const beat = line.tagName === "H1" && char === "," ? 300 : 0;
-                    queue.push({ span, speed: (line.tagName === "H1" ? 50 : 18) + beat });
-                }
-                line.replaceChildren(label, shown);
-            });
-            document.documentElement.classList.remove("typing");
 
-            const caret = document.createElement("span");
-            caret.className = "type-caret";
-            caret.setAttribute("aria-hidden", "true");
-            let index = 0;
-            const typeNext = () => {
-                const item = queue[index++];
-                if (!item) {
-                    // Typing done: after a short beat, fade the info paragraph in.
-                    setTimeout(() => document.documentElement.classList.remove("intro-pending"), 250);
-                    return;
-                }
-                item.span.classList.add("is-typed");
-                item.span.after(caret);
-                const next = queue[index];
-                const lineBreak = next && next.span.parentNode !== item.span.parentNode;
-                setTimeout(typeNext, item.speed + (lineBreak ? 900 : 0));
-            };
-            setTimeout(typeNext, 300);
-        }
+    <!-- Poster popup (opened by js/site.js) -->
+    <dialog class="poster-dialog" aria-label="Poster">
+        <form method="dialog">
+            <button class="dialog-close text-label-mono" type="submit">Close</button>
+        </form>
+        <img alt=""><!-- src and alt are set when a poster is clicked -->
+    </dialog>
 
-        // "In progress" label trails the pointer while it is over the card.
-        document.querySelectorAll(".project-tag").forEach((tag) => {
-            const card = tag.parentElement;
-            card.addEventListener("pointermove", (event) => {
-                const box = card.getBoundingClientRect();
-                tag.style.translate = `${event.clientX - box.left + 14}px ${event.clientY - box.top + 14}px`;
-            });
-        });
-    </script>
+    <!-- Mint cursor dot (mouse only) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
 </body>
 </html>
