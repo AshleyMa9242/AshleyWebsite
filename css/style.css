@@ -162,18 +162,6 @@ nav a {
     background: var(--color-accent);
 }
 
-.page-back:hover {
-    text-decoration: underline;
-}
-
-.page-back {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: .875rem;
-    text-decoration: none;
-}
-
 /* ===== Homepage: hero, headings and facts ===== */
 
 main {
@@ -183,8 +171,7 @@ main {
 }
 
 section,
-footer,
-.resume {
+footer {
     scroll-margin-top: 24px;
 }
 
@@ -230,8 +217,7 @@ p {
 }
 
 .muted,
-.project-meta,
-.work-status {
+.project-meta {
     color: var(--color-text-muted);
 }
 
@@ -239,13 +225,6 @@ p {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-}
-
-/* Project info row (role, team, timeline, tools) reuses the hero facts style with four columns. */
-.case-facts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 900px;
-    margin-top: 16px;
 }
 
 dt {
@@ -409,59 +388,6 @@ dt {
     isolation: isolate;
 }
 
-.hero-blobs {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: 100vh;
-    overflow: hidden;
-    opacity: .18;
-    pointer-events: none;
-}
-
-/* Blur on each blob (not the wrapper) so the soft edge fades out with no visible rim. */
-.blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    animation: blob-drift 28s ease-in-out infinite alternate;
-}
-
-.blob--purple {
-    top: 18%;
-    left: 30%;
-    width: 280px;
-    height: 280px;
-    background: var(--color-accent);
-}
-
-.blob--blue {
-    top: 34%;
-    left: 52%;
-    width: 300px;
-    height: 300px;
-    background: var(--color-sky);
-    animation-name: blob-drift-alt;
-    animation-duration: 34s;
-    animation-delay: -11s;
-}
-
-@keyframes blob-drift {
-    from { transform: translate(0, 0) scale(.92); }
-    to   { transform: translate(60px, 40px) scale(1.12); }
-}
-
-@keyframes blob-drift-alt {
-    from { transform: translate(0, 0) scale(1.12); }
-    to   { transform: translate(-60px, -30px) scale(.92); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .blob {
-        animation: none;
-    }
-}
-
 /* All hero text (headline, subtitle, intro) stays within 800px. */
 .page--site .hero {
     align-content: start;
@@ -475,56 +401,7 @@ dt {
     gap: 8px;
 }
 
-/* Typewriter intro (script in index.html). */
-.typing .hero-intro {
-    opacity: 0;
-}
-
-.type-char {
-    opacity: 0;
-}
-
-.type-char.is-typed {
-    opacity: 1;
-}
-
-/* Zero-width caret so it never pushes text onto a new line. */
-.type-caret {
-    position: relative;
-    display: inline-block;
-    width: 0;
-    height: .9em;
-}
-
-.type-caret::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: -.1em;
-    left: .06em;
-    width: 2px;
-    background: var(--color-accent);
-    animation: caret-blink 1s steps(1) infinite;
-}
-
-@keyframes caret-blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-/* Second line of the intro: same serif at about 0.6 of the name line. */
-.hero-sub {
-    max-width: none;
-    text-wrap: balance;
-    font-family: var(--font-libre-baskerville);
-    font-size: clamp(1.75rem, .9rem + 2.8vw, 2.75rem);
-    line-height: 1.2;
-    letter-spacing: -.02em;
-}
-
-.hero h1,
-.case-title {
+.hero h1 {
     max-width: none;
     font-family: var(--font-libre-baskerville);
     font-size: clamp(2.5rem, 1rem + 5vw, 4.5rem);
@@ -534,43 +411,10 @@ dt {
     letter-spacing: -.02em;
 }
 
-.hero-info {
-    color: var(--color-text-muted);
-    font-size: 16px;
-    line-height: 1.7;
-    transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* Two short paragraphs, ~10px apart; "pretty" avoids a lone short word on the last line. */
-.hero-info p {
-    max-width: none;
-    text-wrap: pretty;
-}
-
-.hero-info p + p {
-    margin-top: 10px;
-}
-
 /* Reveal order after typing: 1) headline (typed), 2) info paragraph, 3) nav + Selected work cards, 0.4s later. */
 .page--site #work,
 .page--site .site-nav {
     transition: opacity .9s cubic-bezier(.22, 1, .36, 1) .4s, transform .9s cubic-bezier(.22, 1, .36, 1) .4s;
-}
-
-/* Held back until the typewriter finishes (class removed by the script in index.html). */
-.intro-pending .hero-info,
-.intro-pending #work,
-.intro-pending .site-nav {
-    opacity: 0;
-    transform: translateY(12px);
-}
-
-.hero-info .ink {
-    color: var(--color-text);
-}
-
-.hero-info .accent {
-    color: var(--color-accent-text);
 }
 
 .about p {
@@ -780,57 +624,11 @@ dt {
 .footer-pager a:active {
     opacity: .7;
 }
-
 /* ===== Homepage: Selected work cards ===== */
-
-/* Cards without a case study yet are a <div> instead of an <a> (no link, no hover) and carry this label.
-   To publish one: turn the <div> back into <a href="project.html?id=…">, delete the label,
-   and add the id to CASE_STUDIES in project.html. */
-.soon-label {
-    color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: 13px;
-}
-
-.cover .soon-label {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--color-white);
-}
-
-.group-title {
-    margin-top: 40px;
-    color: var(--color-text-muted);
-    font-size: .8125rem;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.work-group + .work-group {
-    margin-top: 64px;
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-    margin-top: 24px;
-}
 
 .project {
     position: relative;
     min-width: 0;
-}
-
-.section-intro {
-    margin-top: 24px;
-    color: var(--color-text-muted);
 }
 
 /* Thumbnail box: screenshots are centred and contained (never cropped). */
@@ -852,122 +650,8 @@ dt {
     transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-a.project-card-link:hover .cover,
-a.project-card-link:focus-visible .cover {
-    transform: translateY(-4px);
-}
-
-a.project-card-link:active .cover {
-    transform: scale(.99);
-}
-
-/* Name · meta pill floating in the card's bottom-left corner. */
-.project-label {
-    position: absolute;
-    left: 24px;
-    bottom: 24px;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 6px;
-    max-width: calc(100% - 48px);
-    padding: 8px 18px;
-    border: 1px solid rgba(26, 26, 26, .1);
-    border-radius: 999px;
-    background: var(--color-white);
-    box-shadow: 0 1px 2px rgba(26, 26, 26, .05), 0 8px 24px -8px rgba(26, 26, 26, .16);
-}
-
-.cover.card--neutral {
-    background: var(--color-card-neutral);
-}
-
-/* One equal column per image, whatever the count. */
-.cover-art {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 8px;
-    width: 100%;
-    height: 100%;
-}
-
-.cover-art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    object-fit: contain;
-}
-
-/* A single full-bleed image fills the whole cover. */
-.cover--photo {
-    padding: 0;
-    background: none;
-}
-
-.cover--photo > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.project-card-link {
-    display: block;
-    min-width: 0;
-    color: inherit;
-    text-decoration: none;
-}
-
-.project-label h4 {
-    font-size: 16px;
-    font-weight: 400;
-}
-
 .project-meta {
     font-size: 16px;
-}
-
-.project-label .project-meta::before {
-    content: "· ";
-}
-
-/* Small status label: hidden until hover, then follows the pointer (position set in index.html script).
-   Keyboard focus shows it at the default top-left spot. */
-.project-tag {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 3;
-    translate: 16px 16px;
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: var(--color-highlight);
-    color: var(--color-text);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.2;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .15s ease-out;
-}
-
-.project-card-link:hover .project-tag,
-a.project-card-link:focus-visible .project-tag {
-    opacity: 1;
-}
-
-a.project-card-link:hover h4,
-.exploration-grid > a:hover h3 {
-    text-decoration: underline;
-    text-underline-offset: .3em;
 }
 
 figcaption {
@@ -981,62 +665,7 @@ strong {
     font-weight: 600;
 }
 
-.work-status {
-    margin-top: 40px;
-}
-
 /* ===== Homepage: Poster & graphic studies ===== */
-
-.exploration-grid {
-    column-count: 4;
-    column-gap: 24px;
-    margin-top: 40px;
-}
-
-.exploration-grid > :is(a, div) {
-    display: inline-block;
-    width: 100%;
-    margin-bottom: 48px;
-    color: inherit;
-    text-decoration: none;
-    break-inside: avoid;
-}
-
-.exploration-card img {
-    display: block;
-    width: 100%;
-    height: auto;
-    background: var(--color-card-neutral);
-}
-
-.exploration-collage {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-}
-
-/* Cells follow the artwork ratio, so there are no letterbox edges. */
-.exploration-collage img {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-width: 0;
-}
-
-/* Quiet captions: the posters carry the section, titles stay small, regular and grey. */
-.exploration-card h3 {
-    margin-top: 12px;
-    color: #707070;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.4;
-}
-
-.exploration-card p {
-    margin-top: 2px;
-    color: var(--color-text-muted);
-    font-size: 13px;
-}
 
 /* ===== About, contact and footer ===== */
 
@@ -1053,10 +682,6 @@ strong {
 .about a:hover,
 .about a:focus-visible {
     color: var(--color-accent-text);
-}
-
-.resume {
-    max-width: 640px;
 }
 
 .contact-link {
@@ -1087,21 +712,6 @@ strong {
     min-width: 0;
 }
 
-.signature {
-    font-size: 1.375rem;
-    font-weight: 600;
-}
-
-/* Read by screen readers, not shown: keeps the heading outline when a title is dropped visually. */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-}
-
 .skip-link {
     position: fixed;
     top: 8px;
@@ -1116,23 +726,10 @@ strong {
     transform: translateY(0);
 }
 
-.filter-definitions {
-    position: absolute;
-}
-
 /* ===== Project pages ===== */
-
-.case-main {
-    row-gap: 24px;
-}
 
 .case-study {
     min-width: 0;
-}
-
-.case-header {
-    display: grid;
-    gap: 16px;
 }
 
 /* Category line above a project title: same mono label style as the section eyebrows. */
@@ -1140,12 +737,6 @@ strong {
     color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: 15px;
-}
-
-.case-intro {
-    max-width: 720px;
-    font-size: 1.25rem;
-    color: var(--color-text-muted);
 }
 
 /* Columns follow the image count so the last row is never left with one lone image. */
@@ -1221,66 +812,6 @@ strong {
     margin-top: 8px;
 }
 
-.case-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px;
-}
-
-.value-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 32px;
-    list-style-position: inside;
-    padding: 0;
-}
-
-.steps {
-    display: grid;
-    gap: 16px;
-}
-
-.flow-line {
-    padding: 24px;
-    background: var(--color-green);
-    font-weight: 600;
-}
-
-.back-link {
-    display: inline-block;
-    margin-top: 112px;
-    padding-block: 12px;
-}
-
-.toc {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    font-size: .875rem;
-}
-
-.toc a {
-    min-height: 32px;
-    color: var(--color-text-muted);
-}
-
-.toc a[aria-current="true"] {
-    color: var(--color-text);
-}
-
-.toc-link::before {
-    content: "";
-    inline-size: 5px;
-    block-size: 5px;
-    margin-inline: -11px 6px;
-    background: currentColor;
-    opacity: 0;
-}
-
-.toc-link[aria-current="true"]::before {
-    opacity: 1;
-}
-
 /* ===== Responsive: large screens and smaller ===== */
 
 @media (min-width: 1001px) and (min-height: 481px) {
@@ -1301,8 +832,6 @@ strong {
         border-image: none;
     }
 
-
-
     .page--project main {
         padding-top: 48px;
     }
@@ -1312,43 +841,16 @@ strong {
         top: 48px;
     }
 
-
-
     section,
     footer,
-    .resume,
-    .case-header,
     .case-section {
         scroll-margin-top: 160px;
     }
-    /* Project pages: back link and contents in a left rail inside the same 1200px frame as the homepage. */
-    .case-main {
-        grid-template-columns: 200px minmax(0, 1fr);
-        column-gap: 40px;
-        align-items: start;
-    }
 
-    .rail {
-        position: sticky;
-        inset-block-start: 180px;
-        display: grid;
-        gap: 16px;
-    }
-}
-
-/* Narrow or short screens: no rail contents, just the back link above the project. */
-@media (max-width: 1000px), (max-height: 480px) {
-    .toc {
-        display: none;
-    }
 }
 
 @media (max-width: 1000px) {
     .cs-info {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .case-facts {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1360,9 +862,6 @@ strong {
         column-gap: 24px;
     }
 
-    .exploration-grid {
-        column-count: 3;
-    }
 }
 
 /* Tablets and phones (under 1024px): one column — top bar, vertical nav, headline, intro, cards. Footer stacked. */
@@ -1403,14 +902,6 @@ strong {
         font-size: clamp(32px, 7vw, 56px);
     }
 
-    .hero-sub {
-        font-size: clamp(18px, 4vw, 28px);
-    }
-
-    .hero-info {
-        max-width: none;
-    }
-
     .page--project main {
         padding-top: 48px;
     }
@@ -1447,23 +938,9 @@ strong {
 
 /* Phones (under 768px): narrower side margin, smaller blobs, info in one column. */
 @media (max-width: 767px) {
-    /* The subtitle's forced break after "a product designer" is desktop-only; phones wrap naturally. */
-    .br-desktop {
-        display: none;
-    }
 
     :root {
         --page-x: 20px;
-    }
-
-    .blob--purple {
-        width: 168px;
-        height: 168px;
-    }
-
-    .blob--blue {
-        width: 180px;
-        height: 180px;
     }
 
     .cs-info {
@@ -1471,21 +948,8 @@ strong {
     }
 }
 
-@media (max-width: 700px) {
-    .exploration-grid {
-        column-count: 2;
-    }
-}
-
 @media (max-width: 600px) {
-    .project-label {
-        left: 12px;
-        bottom: 12px;
-        max-width: calc(100% - 24px);
-        padding: 8px 16px;
-    }
 
-    .project-label h4,
     .project-meta {
         font-size: 15px;
     }
@@ -1515,13 +979,6 @@ strong {
         gap: 24px;
     }
 
-    .artwork-cover {
-        padding: 8px;
-        gap: 4px;
-    }
-
-    .case-columns,
-    .value-list,
     .case-gallery {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -1530,15 +987,8 @@ strong {
         margin-top: 48px;
     }
 
-    .case-section,
-    .back-link {
+    .case-section {
         margin-top: 80px;
-    }
-}
-
-@media (max-width: 480px) {
-    .exploration-grid {
-        column-count: 1;
     }
 }
 
