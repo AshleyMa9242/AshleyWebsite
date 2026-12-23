@@ -1432,6 +1432,55 @@ height: clamp(180px, 100dvh - 501px, 250px);
     flex: 1;
 }
 
+/* Resume placeholder row: same look, but not clickable yet */
+.page--home .list-row--soon {
+    cursor: default;
+}
+
+.page--home .list-row--soon:hover {
+    background: none;
+}
+
+/* ----- Right column next to About: Contact (natural height) + Team (fills the rest) ----- */
+.page--home .side-stack {
+    flex: 1 0 300px;
+    max-width: 360px;
+    align-self: stretch; /* as tall as the About card */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+/* ----- Team: square photo left, label top right, text bottom right ----- */
+.page--home .team-card {
+    flex: 1 1 0; /* starts at 0 and fills what Contact leaves, so the photo can't push it taller */
+    min-height: calc(104px + 2 * var(--space-12)); /* 104px photo when the cards stack */
+    display: flex;
+    gap: var(--space-16);
+    padding: var(--space-12);
+}
+
+.page--home .team-photo {
+    height: 100%; /* as tall as the inside of the card */
+    width: auto;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.page--home .team-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page--home .team-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
 /* ----- Fun space: grey stage + title row ----- */
 .page--home .fun-card {
     display: flex;
@@ -1602,8 +1651,14 @@ height: clamp(180px, 100dvh - 501px, 250px);
         text-align: left;
     }
 
-    .page--home .row > .list-card {
+    .page--home .row > .list-card,
+    .page--home .side-stack {
         max-width: none;
+    }
+
+    .page--home .team-photo {
+        width: 104px;
+        height: 104px;
     }
 }
 

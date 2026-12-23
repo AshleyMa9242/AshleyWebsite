@@ -197,7 +197,7 @@
                 </div>
             </section>
 
-            <!-- About + Contact -->
+            <!-- About + (Contact and Team) -->
             <div class="row">
                 <section id="about" class="card about-card" aria-labelledby="about-title">
                     <h2 id="about-title" class="text-label-mono caption">About</h2>
@@ -210,12 +210,33 @@
                     </dl>
                 </section>
 
-                <section id="contact" class="card list-card" aria-labelledby="contact-title">
-                    <h2 id="contact-title" class="text-label-mono caption">Contact</h2>
-                    <a class="list-row text-label-mono" href="mailto:ashley.ma0902@gmail.com"><span>ashley.ma0902@gmail.com</span></a>
-                    <a class="list-row text-label-mono" href="https://www.linkedin.com/in/ashleymadesign"><span>LinkedIn ↗</span></a>
-                    <a class="list-row text-label-mono" href="https://github.com/AshleyMa9242"><span>GitHub ↗</span></a>
-                </section>
+                <!-- Right column: Contact on top, Team fills the rest -->
+                <div class="side-stack">
+                    <section id="contact" class="card list-card" aria-labelledby="contact-title">
+                        <h2 id="contact-title" class="text-label-mono caption">Contact</h2>
+                        <a class="list-row text-label-mono" href="mailto:ashley.ma0902@gmail.com"><span>ashley.ma0902@gmail.com</span></a>
+                        <a class="list-row text-label-mono" href="https://www.linkedin.com/in/ashleymadesign"><span>LinkedIn ↗</span></a>
+                        <a class="list-row text-label-mono" href="https://github.com/AshleyMa9242"><span>GitHub ↗</span></a>
+                        <!-- Resume placeholder. When the PDF is ready, change this div to:
+                             <a class="list-row text-label-mono" href="assets/resume/ashley-ma-resume.pdf"><span>Resume ↗</span></a> -->
+                        <div class="list-row list-row--soon text-label-mono">
+                            <span class="list-name">Resume</span>
+                            <span class="caption">Coming soon</span>
+                        </div>
+                    </section>
+
+                    <!-- Team: photo left, text right -->
+                    <section class="card team-card" aria-labelledby="team-title">
+                        <img class="team-photo" src="assets/images/about/tutu-sofa.jpg" width="500" height="500" alt="Tutu, an orange and white cat, asleep on a sofa" loading="lazy">
+                        <div class="team-text">
+                            <h2 id="team-title" class="text-label-mono caption">Team</h2>
+                            <div class="team-bottom">
+                                <p class="text-heading-s">Studio manager.</p>
+                                <p class="text-body-m caption">Tutu, on a break.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
             </div>
 
             <!-- Footer: giant name, cropped so only the top shows -->
