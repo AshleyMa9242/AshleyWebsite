@@ -1580,12 +1580,17 @@ strong {
     color: var(--color-text-caption);
 }
 
+/* Trim the text itself (not only its row), so rows get the same height as in Figma */
+.page--home :is(.word-row, .site-nav a, .list-row) > span {
+    text-box: trim-both cap alphabetic;
+}
+
 /* ----- Layout: 300px sticky sidebar + main column, 12px apart ----- */
 .page--home .home {
     display: flex;
     align-items: flex-start;
     gap: var(--space-12);
-    padding: var(--space-12);
+    padding: var(--space-12) var(--space-12) 0; /* no bottom space: the giant name touches the page edge */
 }
 
 .page--home .sidebar {
@@ -1643,16 +1648,17 @@ strong {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 250px;
+    /* 250px like Figma; gets shorter on low windows so Contact keeps 45px of space below it (never under 120px) */
+height: clamp(180px, 100dvh - 501px, 250px);
     text-align: center;
 }
 
 .page--home .sidebar-clock {
-    margin-top: 18px;
+    margin-top: 26px;
 }
 
 .page--home .sidebar-weather {
-    margin-top: var(--space-8);
+    margin-top: var(--space-16);
     color: var(--color-text-caption);
 }
 
@@ -1771,7 +1777,7 @@ strong {
     flex-direction: column;
     justify-content: space-between;
     gap: var(--space-64);
-    min-height: min(722px, calc(100dvh - 24px));
+    min-height: min(722px, calc(100svh - 144px)); /* leaves about 120px of the next card in view */
     padding: 35px var(--space-32) 39px;
     container-type: inline-size;
 }
@@ -1792,11 +1798,36 @@ strong {
     display: flex;
     justify-content: space-between;
     padding-block: 28px;
-    font-size: min(200px, 19cqi);
+    font-size: min(200px, 19.3cqi);
     white-space: nowrap;
 }
 
+/* design / code / ship sit on top of each other. Only .is-on shows.
+   A new word rises in from below; the old one (.is-out) leaves upward. */
+.page--home .swap-words {
+    display: grid;
+}
+
+.page--home .swap-words span {
+    grid-area: 1 / 1;
+    text-box: trim-both cap alphabetic;
+    opacity: 0;
+    transform: translateY(0.2em);
+}
+
+.page--home .swap-words .is-on {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease 0.1s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.page--home .swap-words .is-out {
+    transform: translateY(-0.2em);
+    transition: opacity 0.2s ease, transform 0.3s ease-in;
+}
+
 .page--home .hero-intro {
+    display: block;
     max-width: 452px;
 }
 
@@ -1846,6 +1877,7 @@ strong {
 .page--home .project-meta {
     flex: 1;
     text-align: right;
+    font-size: 11px;
 }
 
 /* Preview box: ASH logo by default; Sheridan Ride's cover fades in while its row is hovered or focused. */
@@ -1853,7 +1885,7 @@ strong {
     position: relative;
     display: grid;
     place-items: center;
-    flex: 1 1 480px;
+    flex: 99 1 300px; /* 99 = takes free space first, up to 601px */
     max-width: 601px;
     aspect-ratio: 601 / 485;
     overflow: hidden;
@@ -1927,7 +1959,7 @@ strong {
     display: flex;
     gap: var(--space-16);
     width: 100%;
-    padding: 15px 6px;
+    padding: 12px 6px;
     border: 0;
     border-top: 1px solid var(--color-border-default);
     background: none;
@@ -1939,6 +1971,11 @@ strong {
 .page--home .list-row:hover,
 .page--home .list-row:focus-visible {
     background: var(--color-bg-hover);
+}
+
+/* Contact rows are a little taller than Index rows */
+.page--home #contact .list-row {
+    padding-block: 15px;
 }
 
 .page--home .list-name {
@@ -1998,7 +2035,7 @@ strong {
 /* ----- Footer: giant "Ashley", cropped so only the top shows ----- */
 .page--home .footer-name {
     aspect-ratio: 1104 / 237;
-    padding-top: 5cqi;
+    padding-top: 5%;
     overflow: hidden;
     container-type: inline-size;
 }
@@ -2012,9 +2049,15 @@ strong {
 .page--home .poster-dialog {
     max-width: calc(100vw - 48px);
     max-height: calc(100dvh - 48px);
-    padding: var(--space-24);
+    padding: 0;
     border: 0.5px solid var(--color-border-default);
+    border-radius: var(--radius-md);
     background: var(--color-bg-raised);
+}
+
+/* The space around the poster */
+.page--home .poster-sheet {
+    padding: var(--space-24);
 }
 
 .page--home .poster-dialog::backdrop {

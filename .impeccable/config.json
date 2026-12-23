@@ -53,6 +53,33 @@
         ],
         "createdAt": "2026-11-23T17:36:05.371Z",
         "reason": "only borders on project.html are thin top/bottom section dividers (wireframe), 56px from the text; text sits flush left by design, not inside a box"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T04:37:01.433Z",
+        "reason": "Claude: poster dialog img is hidden inside a closed <dialog>; js/site.js sets src before showModal()"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T04:42:04.040Z",
+        "reason": "Claude: Sheridan Ride cover in .work-preview is opacity 0 by design and fades in on row hover/focus (Figma: preview default = logo, hover = cover)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-23T13:31:24.686Z",
+        "reason": "user confirmed: keep Figma spacing (index/contact rows 6px inset, nav links 10px)"
       }
     ]
   }

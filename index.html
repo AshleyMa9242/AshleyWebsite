@@ -90,7 +90,10 @@
                 <p class="text-label-mono caption">Portfolio · 2027</p>
                 <h1 id="hero-title" class="hero-headline">
                     <span class="text-body-l greeting">Good <span data-daypart>afternoon</span>, I’m Ashley, and I</span>
-                    <span class="text-display-xl word-row"><span data-swap-word>design</span> <span>it.</span></span>
+                    <span class="text-display-xl word-row">
+                        <span class="swap-words"><span class="is-on">design</span> <span>code</span> <span>ship</span></span>
+                        <span>it.</span>
+                    </span>
                 </h1>
                 <p class="text-body-l hero-intro">IMM student at Sheridan College, working across design, front-end and AI.</p>
             </section>
@@ -122,7 +125,7 @@
                         </li>
                     </ul>
                     <div class="work-preview" aria-hidden="true">
-                        <img class="work-preview-logo" src="assets/brand/favicon.svg" width="40" height="40" alt="">
+                        <img class="work-preview-logo" src="assets/brand/favicon-light.svg" width="40" height="40" alt="">
                         <img class="work-preview-cover" src="assets/images/sheridan-ride/home-cover.png" width="1600" height="800" alt="" loading="lazy" decoding="async">
                     </div>
                 </div>
@@ -209,9 +212,9 @@
 
                 <section id="contact" class="card list-card" aria-labelledby="contact-title">
                     <h2 id="contact-title" class="text-label-mono caption">Contact</h2>
-                    <a class="list-row text-label-mono" href="mailto:ashley.ma0902@gmail.com">ashley.ma0902@gmail.com</a>
-                    <a class="list-row text-label-mono" href="https://www.linkedin.com/in/ashleymadesign">LinkedIn ↗</a>
-                    <a class="list-row text-label-mono" href="https://github.com/AshleyMa9242">GitHub ↗</a>
+                    <a class="list-row text-label-mono" href="mailto:ashley.ma0902@gmail.com"><span>ashley.ma0902@gmail.com</span></a>
+                    <a class="list-row text-label-mono" href="https://www.linkedin.com/in/ashleymadesign"><span>LinkedIn ↗</span></a>
+                    <a class="list-row text-label-mono" href="https://github.com/AshleyMa9242"><span>GitHub ↗</span></a>
                 </section>
             </div>
 
@@ -224,10 +227,12 @@
 
     <!-- Poster popup (opened by js/site.js) -->
     <dialog class="poster-dialog" aria-label="Poster">
-        <form method="dialog">
-            <button class="dialog-close text-label-mono" type="submit">Close</button>
-        </form>
-        <img alt=""><!-- src and alt are set when a poster is clicked -->
+        <div class="poster-sheet">
+            <form method="dialog">
+                <button class="dialog-close text-label-mono" type="submit">Close</button>
+            </form>
+            <img alt=""><!-- src and alt are set when a poster is clicked -->
+        </div>
     </dialog>
 
     <!-- Mint cursor dot (mouse only) -->

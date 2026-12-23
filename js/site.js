@@ -51,6 +51,17 @@ if (homeDate) {
     const homeWeather = document.querySelector("[data-weather]");
     const longDate = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/Toronto" });
     const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "America/Toronto" });
+    // The weather service sends the sky as a number. This turns the number into a word.
+    const skyWord = (code) => {
+        if (code <= 1) return "Clear";
+        if (code <= 3) return "Cloudy";
+        if (code <= 48) return "Fog";
+        if (code <= 67) return "Rain";
+        if (code <= 77) return "Snow";
+        if (code <= 82) return "Rain";
+        if (code <= 86) return "Snow";
+        return "Storm";
+    };
     const tick = () => {
         const now = new Date();
         homeDate.textContent = longDate.format(now);
@@ -58,25 +69,32 @@ if (homeDate) {
     };
     tick();
     setInterval(tick, 1000);
-    fetch("https://api.open-meteo.com/v1/forecast?latitude=43.4675&longitude=-79.6877&current=temperature_2m")
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=43.4675&longitude=-79.6877&current=temperature_2m,weather_code")
         .then((response) => response.ok ? response.json() : Promise.reject(response.status))
-        .then(({ current }) => { homeWeather.textContent = `${Math.round(current.temperature_2m)}°C`; })
+        .then(({ current }) => { homeWeather.textContent = `${Math.round(current.temperature_2m)}°C · ${skyWord(current.weather_code)}`; })
         .catch(() => {}); // no weather is fine
 }
 
-// ===== Hero: "Good morning/afternoon/evening" + design → code → ship every 3s, synced to the clock =====
-const swapWord = document.querySelector("[data-swap-word]");
-if (swapWord) {
-    const daypart = document.querySelector("[data-daypart]");
-    const words = ["design", "code", "ship"];
-    const updateHero = () => {
-        const now = Date.now();
-        swapWord.textContent = words[Math.floor(now / 3000) % words.length];
-        const hour = new Date(now).getHours(); // visitor's local time
-        daypart.textContent = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-        setTimeout(updateHero, 3000 - (now % 3000)); // wake up exactly when the next 3s slot starts
-    };
-    updateHero();
+// ===== Hero: "Good morning/afternoon/evening" =====
+const daypart = document.querySelector("[data-daypart]");
+if (daypart) {
+    const hour = new Date().getHours(); // visitor's local time
+    daypart.textContent = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+}
+
+// ===== Hero: design → code → ship, every 1.5 seconds =====
+// This only moves two class names. The smooth movement itself is in style.css (.swap-words).
+const swapWords = document.querySelectorAll(".swap-words span");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (swapWords.length && !lessMotion) {
+    let current = 0;
+    setInterval(() => {
+        const next = (current + 1) % swapWords.length; // 0, 1, 2, then back to 0
+        swapWords.forEach((word) => word.classList.remove("is-out"));
+        swapWords[current].classList.replace("is-on", "is-out");
+        swapWords[next].classList.add("is-on");
+        current = next;
+    }, 1500);
 }
 
 // ===== Sidebar role cards: stack at the bottom of the scroll area =====
@@ -115,6 +133,10 @@ if (posterDialog) {
             bigPoster.alt = button.dataset.alt || button.querySelector("img").alt;
             posterDialog.showModal();
         });
+    });
+    // Click the grey area to close. The sheet covers the whole popup, so a click that lands on the dialog itself is outside it.
+    posterDialog.addEventListener("click", (event) => {
+        if (event.target === posterDialog) posterDialog.close();
     });
 }
 
