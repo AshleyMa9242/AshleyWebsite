@@ -1432,15 +1432,6 @@ height: clamp(180px, 100dvh - 501px, 250px);
     flex: 1;
 }
 
-/* Resume placeholder row: same look, but not clickable yet */
-.page--home .list-row--soon {
-    cursor: default;
-}
-
-.page--home .list-row--soon:hover {
-    background: none;
-}
-
 /* ----- Right column next to About: Contact (natural height) + Team (fills the rest) ----- */
 .page--home .side-stack {
     flex: 1 0 300px;
@@ -1454,10 +1445,10 @@ height: clamp(180px, 100dvh - 501px, 250px);
 /* ----- Team: square photo left, label top right, text bottom right ----- */
 .page--home .team-card {
     flex: 1 1 0; /* starts at 0 and fills what Contact leaves, so the photo can't push it taller */
-    min-height: calc(104px + 2 * var(--space-12)); /* 104px photo when the cards stack */
+    min-height: calc(80px + 2 * var(--space-24)); /* never smaller than an 80px photo */
     display: flex;
     gap: var(--space-16);
-    padding: var(--space-12);
+    padding: var(--space-24);
 }
 
 .page--home .team-photo {
@@ -1489,7 +1480,7 @@ height: clamp(180px, 100dvh - 501px, 250px);
 }
 
 .page--home .fun-stage {
-    aspect-ratio: 1056 / 594;
+    height: 264px;
     border-radius: var(--radius-md);
     background: var(--color-bg-sunken);
 }
@@ -1625,8 +1616,20 @@ height: clamp(180px, 100dvh - 501px, 250px);
     }
 }
 
+/* ----- Narrow screens: show 3 posters, not 5, so they are not squeezed. All 5 still open from the Index. ----- */
+@media (max-width: 899px) {
+    .page--home .poster:nth-child(n + 4) {
+        display: none;
+    }
+}
+
 /* ----- Phones: hide the sidebar, show only the main column ----- */
 @media (max-width: 767px) {
+    /* Tile height that fits 3 posters on a phone */
+    .page--home .poster {
+        height: 140px;
+    }
+
     .page--home .sidebar {
         display: none;
     }
@@ -1657,8 +1660,8 @@ height: clamp(180px, 100dvh - 501px, 250px);
     }
 
     .page--home .team-photo {
-        width: 104px;
-        height: 104px;
+        width: 80px;
+        height: 80px;
     }
 }
 

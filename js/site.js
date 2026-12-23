@@ -140,6 +140,14 @@ if (posterDialog) {
     });
 }
 
+// ===== Resume: "Download" becomes "Downloaded" after a click =====
+const resumeLink = document.querySelector(".resume-link");
+if (resumeLink) {
+    resumeLink.addEventListener("click", () => {
+        resumeLink.querySelector(".caption").textContent = "Downloaded";
+    });
+}
+
 // ===== Mint cursor dot: follows the mouse, grows over links and buttons (mouse only) =====
 const cursorDot = document.querySelector(".cursor-dot");
 if (cursorDot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
