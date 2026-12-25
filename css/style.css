@@ -1821,6 +1821,30 @@ strong {
     border-radius: var(--radius-sm);
 }
 
+/* Phones: a short note, no app */
+.page--home .booth-dialog.is-phone {
+    outline: none;
+}
+
+.page--home .booth-note {
+    display: none;
+    max-width: 300px;
+    padding: var(--space-24) var(--space-16);
+    text-align: center;
+}
+
+.page--home .booth-note p + p {
+    margin-top: var(--space-24);
+}
+
+.page--home .booth-dialog.is-phone .booth-note {
+    display: block;
+}
+
+.page--home .booth-dialog.is-phone iframe {
+    display: none;
+}
+
 /* ----- Mint cursor dot: small dot that grows into a 120px circle over links and buttons ----- */
 .page--home .cursor-dot {
     display: none;

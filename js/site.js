@@ -193,8 +193,11 @@ if (cursorDot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
 const boothDialog = document.querySelector(".booth-dialog");
 if (boothDialog) {
     const booth = boothDialog.querySelector("iframe");
+    // Phone = a narrow screen, or a touch screen that is not tall (a phone on its side)
+    const phone = matchMedia("(max-width: 767px), (pointer: coarse) and (max-height: 500px)");
     const openBooth = () => {
-        booth.src = "fun/polaroid/index.html"; // load the app only now, so the homepage stays fast
+        boothDialog.classList.toggle("is-phone", phone.matches); // style.css shows the "use a computer" note
+        if (!phone.matches) booth.src = "fun/polaroid/index.html"; // load the app only now, so the homepage stays fast
         boothDialog.showModal();
     };
     document.querySelector(".fun-stage").addEventListener("click", openBooth);
