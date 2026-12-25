@@ -1366,7 +1366,7 @@ strong {
     font-size: 11px;
 }
 
-/* Preview box: ASH logo by default; Sheridan Ride's cover fades in while its row is hovered or focused. */
+/* Preview box: ASH logo by default; Sheridan Ride's cover fades in while its row is hovered. */
 .page--home .work-preview {
     position: relative;
     display: grid;
@@ -1389,7 +1389,7 @@ strong {
     transition: opacity 0.2s ease;
 }
 
-.page--home .work-card:has(.project-row--ride:hover, .project-row--ride:focus-visible) .work-preview-cover {
+.page--home .work-card:has(.project-row--ride:hover) .work-preview-cover {
     opacity: 1;
 }
 
