@@ -1352,7 +1352,8 @@ strong {
 }
 
 .page--home a.project-row:hover,
-.page--home a.project-row:focus-visible {
+.page--home a.project-row:focus-visible,
+.page--home .project-row--ride:hover {
     background: var(--color-bg-hover);
 }
 
