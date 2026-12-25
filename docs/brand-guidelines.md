@@ -114,7 +114,7 @@ Files: `assets/brand/ash-logo.svg` (wordmark, 1263 × 515) and `assets/brand/fav
 Current direction: **Layout B — Modular studio** (Figma frame "Layout B — v3").
 
 - Desktop frame 1440 px. Sticky left sidebar 300 px, content column on the right, 12 px gap and 12 px outer margin.
-- Content is a stack of cards: `--color-bg-raised`, `--radius-md` (10 px), padding 24 px (hero 32 px).
+- Content is a stack of cards: `--color-bg-raised`, `--radius-md` (10 px), padding 24 px (hero too).
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 45, 64, 96, 160 (`--space-*`).
 - Radius: 0, 4 (small tags), 10 (cards, images), 999 (pills) (`--radius-*`).
 - Separate items inside a card with 1 px `--color-border-default` lines.

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Polaroid - Code Creativity</title>
+
+    <!-- zimjs.com - JavaScript Canvas Framework -->
+    <script type="module">
+
+        import "https://zimjs.org/cdn/020/zim_cam";
+
+        // See Docs under Frame for FIT, FILL, FULL, and TAG
+        // stickers: [file name, sticker box inside the image: left, top, right, bottom]
+        const stickerList = [
+            // Christmas set, first in the tray
+            ["santa-hat-red", 71, 76, 454, 439],
+            ["gingerbread-man", 6, 6, 442, 506],
+            ["bow-tartan", 3, 3, 491, 509],
+            ["bells-gold", 54, 95, 450, 402],
+            ["stocking-cookie", 4, 4, 509, 359],
+            ["reindeer-plush", 3, 4, 387, 509],
+            ["holly", 68, 52, 491, 404],
+            ["gift-stack", 2, 2, 435, 510],
+            ["jingle-bells", 41, 158, 369, 354],
+            ["santa-hat-pink", 2, 1, 511, 392],
+            ["clip-dots-red", 17, 78, 498, 431],
+            ["pushpin-checker-red", 71, 21, 420, 440],
+            ["pushpin-heart-brown", 162, 152, 352, 368],
+            ["glasses-candy-cane", 0, 214, 512, 337],
+            // the usual set
+            ["star-gingham", 85, 106, 937, 917],
+            ["star-sequin-purple", 45, 41, 977, 992],
+            ["star-glitter-gold", 44, 60, 979, 963],
+            ["star-stitched-red", 121, 133, 909, 889],
+            ["star-puffy-red", 88, 90, 938, 933],
+            ["pushpin-pink", 241, 108, 782, 906],
+            ["glasses-star-purple", 11, 99, 1340, 691],
+            ["glasses-heart-red", 32, 231, 1105, 706],
+            ["binder-clip", 87, 40, 1064, 823],
+            ["clip-gold-wide", 58, 196, 966, 911],
+            ["heart-metal-blue", 122, 140, 898, 884],
+            ["clip-hinge-silver", 64, 130, 959, 894],
+            ["pushpin-black", 268, 126, 840, 864],
+            ["thumbtack-gold", 197, 303, 827, 721],
+            ["pushpin-pink-glossy", 251, 102, 772, 863],
+            ["pushpin-silver", 172, 156, 871, 860],
+            ["binder-clip-red", 260, 185, 763, 836],
+            ["binder-clip-pink", 187, 152, 839, 872],
+            ["pushpin-red", 272, 157, 759, 838],
+            ["star-green", 119, 101, 904, 923],
+            ["star-glass", 35, 60, 989, 965],
+            ["pushpin-glass-red-big", 136, 228, 895, 793],
+            ["lily-red", 118, 68, 914, 948],
+            ["pushpin-pale-pink", 223, 212, 814, 818],
+            ["star-smiley-yellow", 117, 124, 907, 900],
+            ["pushpin-light-blue", 255, 153, 763, 871],
+            ["tape-pink-pin-silver", 301, 110, 783, 923],
+            ["pushpin-glass-red-small", 175, 321, 849, 703],
+            ["tape-kraft", 125, 77, 911, 947],
+            ["clothespin-wood", 157, 314, 872, 709],
+            ["tape-pink-pin-gold", 98, 45, 947, 989],
+            ["apple-heart-bite", 119, 134, 904, 897],
+            ["heart-01", 111, 160, 911, 862],
+            ["heart-02", 106, 135, 917, 889],
+            ["heart-03", 88, 53, 936, 973],
+            ["heart-04", 133, 148, 891, 877],
+            ["heart-05", 184, 118, 840, 906],
+            ["heart-06", 16, 120, 1007, 963],
+            ["heart-07", 102, 134, 923, 892],
+            ["heart-08", 52, 80, 971, 944],
+            ["heart-09", 123, 203, 901, 820],
+            ["heart-10", 74, 141, 950, 884],
+            ["heart-11", 209, 193, 815, 841],
+            ["heart-12", 51, 163, 973, 861],
+            ["heart-13", 0, 60, 1011, 967],
+            ["heart-14", 102, 130, 914, 904],
+            ["heart-15", 37, 100, 987, 972],
+            ["heart-16", 45, 53, 980, 972],
+            ["heart-17", 19, 97, 1005, 946],
+            ["heart-18", 0, 100, 1021, 924]
+        ]
+
+        // backgrounds in assets/background/: the BG button picks a random one
+        const bgList = [
+            "gingham-brown.webp", "gingham-plum.webp", "plaid-green.webp", "plaid-red.webp",
+            "cowhide.webp", "denim-stars.webp", "fuzzy-stripes.webp", "wavy-stripes-pink.webp",
+            "polka-dot-cream.webp", "confetti-dots.webp", "grid-yellow.webp",
+            "tartan-red-green.webp", "argyle-christmas.webp", "tartan-red.webp" // Christmas
+        ]
+        // patterns that look too big: tile them smaller (sizes come out in whole pixels, so no seams)
+        const bgScale = {
+            "plaid-red.webp": .25, "wavy-stripes-pink.webp": .5,
+            "tartan-red-green.webp": .5, "argyle-christmas.webp": .5, "tartan-red.webp": .5
+        }
+        // each background's main color, picked by eye, for the dot on the BG button
+        const bgMain = {
+            "gingham-brown.webp": "#4A3426", "gingham-plum.webp": "#744A55", "plaid-green.webp": "#535031",
+            "plaid-red.webp": "#5E2522", "cowhide.webp": "#3A2213", "denim-stars.webp": "#18223C",
+            "fuzzy-stripes.webp": "#32221D", "wavy-stripes-pink.webp": "#F4BCD3", "polka-dot-cream.webp": "#6B5445",
+            "confetti-dots.webp": "#C0453E", "grid-yellow.webp": "#FAF0A8",
+            "tartan-red-green.webp": "#A51E22", "argyle-christmas.webp": "#59654A", "tartan-red.webp": "#6E1018"
+        }
+
+        // all images live in assets/, so names below are relative to that folder
+        new Frame(FIT, 1024, 768, light, dark, ready, [
+            "polaroid.webp",
+            ...bgList.map(name => `background/${name}`),
+            "crayons/crayon-red.webp", "crayons/crayon-orange.webp", "crayons/crayon-yellow.webp",
+            "crayons/crayon-green.webp", "crayons/crayon-blue.webp",
+            ...stickerList.map(([name]) => `sticker/${name}.webp`),
+            "bin.webp", // cropped to the bin, no empty border
+            "gf_Special+Elite", // typewriter font from Google Fonts: buttons and words on photos
+            "gf_Hanken+Grotesk" // the website's text font: help notes
+        ], "assets/");
+        async function ready() {
+            // wait for both fonts, so every note and button is measured with the right letters (no internet font: go on anyway)
+            await Promise.all(["Special Elite", "Hanken Grotesk"].map(name => document.fonts.load(`16px "${name}"`))).catch(() => {})
+            document.querySelector(".loading").classList.add("is-done") // everything is loaded: fade the loading screen out
+
+            // tile background at natural size (no stretch), mirror every other tile so seams match
+            const saveSpace = 110 // how much background Save keeps around the photos and drawings
+            let bgName, bgTile
+            function setBg(name) {
+                bgName = name
+                const bg = new Pic(`background/${name}`).sca(bgScale[name] || 1)
+                if (bgTile) bgTile.dispose()
+                bgTile = new Tile({obj:bg, cols:Math.ceil((W + saveSpace * 2) / bg.width), rows:Math.ceil((H + saveSpace * 2) / bg.height), mirrorH:true, mirrorV:true, spacingH:-1, spacingV:-1}) // tiles overlap by 1px, so no thin lines show between them
+                    .addTo(S, 0).loc(-saveSpace, -saveSpace) // at the very back; it goes past the canvas edges, for photos near an edge
+            }
+            setBg("argyle-christmas.webp") // Christmas; the usual first background is gingham-brown.webp
+            Ticker.always(); // redraw every frame so videos keep playing (also while dragging)
+
+            // colors for buttons and labels: each has its own solid background, so it reads on light and dark backgrounds
+            const cream = "#FFF8EC", active = "#EFE3CE", ink = "#3A2E28"
+            const accent = "#EBB0BF", accentInk = "#5B2333", hintInk = "#5E4C40"
+            const softShadow = ["rgba(58,46,40,.18)", 0, 1, 4] // for .sha(...softShadow)
+            // a pill button: corner = height / 2, as wide as its label (or the longer fit text) plus half the height each side
+            function makeButton(text, { width = null, height = 38, size = 15, bg = cream, roll = active, color = ink,
+                border = null, borderWidth = 0, fit = text, shadow = true } = {}) {
+                width = width || Math.round(new Label(fit, size, "Special Elite").width + height)
+                const b = new Button({
+                    width, height, corner: height / 2,
+                    label: new Label(text, size, "Special Elite", color), color, rollColor: color,
+                    backgroundColor: bg, rollBackgroundColor: roll, borderColor: border, borderWidth,
+                    shadowColor: -1 // no default ZIM shadow; the soft one below instead
+                })
+                return shadow ? b.sha(...softShadow) : b
+            }
+
+            const base = new Pic("polaroid.webp").sca(.38) // new image is 1088px wide; .38 keeps the old on-screen size
+            const polaroid = new Container(base.width,base.height).center().mov(0, -150)
+            base.addTo(polaroid)
+            const mask = new Rectangle(polaroid.width, H - polaroid.y - polaroid.height+48, clear).pos(0, 0, CENTER, BOTTOM)
+
+            // size of a photo card: paper 70% of the camera wide, the picture 65%, plus a thick bottom border;
+            // measured on a 640 x 480 box, the size new Cam() makes, so it works before the webcam is on
+            const probe = new Rectangle(640, 480).scaleTo(polaroid, 70)
+            const paperW = probe.width, paperH = probe.height + 50
+            const photoW = probe.width * 65 / 70, photoH = probe.height * 65 / 70
+
+            // After the first photo (camera or upload), the big camera tucks into the top left, so there is room to decorate.
+            // Tap the small camera for one more photo: it comes back, takes one, and tucks away again
+            const clipTime = 3 // seconds: how long a clip is recorded, loops, and is saved (the photo also takes 3s to come out)
+            let shots = 0, limit = 1 // limit: shots allowed until the camera tucks away
+            let stowed = false, rollDone = false, recording = 0 // recording: clips still being recorded
+
+            // the guide: yellow notes with an arrow, next to the thing to tap. Square corners, so it doesn't look like a button.
+            // x, y = where the arrow points; side = where the note sits: "above", "left" or "right" of that point; gap = arrow length
+            const noteColor = "#FFDF6B"
+            let guide = null, tipTimer = null
+            // say([...]) shows one note, say([...], [...]) shows two; the old ones go away
+            function say(...notes) {
+                if (guide) guide.removeFrom()
+                if (tipTimer) tipTimer.clear()
+                tipTimer = timeout(5, later) // every note stays at least 5s
+                guide = new Container(W, H).addTo(S)
+                notes.forEach(n => addNote(...n))
+                guide.sha("rgba(58,46,40,.25)", 0, 2, 5).alp(0).animate({ alpha: 1 }, .3)
+                guide.mouseEnabled = guide.mouseChildren = false // only text: presses go through it
+            }
+            function addNote(text, x, y, side, gap = 16) {
+                const arrow = new Shape().addTo(guide)
+                const note = new Label({
+                    text, size: 16, font: "Hanken Grotesk", color: ink,
+                    backgroundColor: noteColor, paddingH: 12, paddingV: 10, corner: 3, lineHeight: 20
+                }).centerReg(guide)
+                const w = note.width / 2, h = note.height / 2
+                if (side == "above") note.loc(Math.min(W - 16 - w, Math.max(16 + w, x)), y - gap - h) // stay on the canvas
+                if (side == "left") note.loc(x - gap - w, y)
+                if (side == "right") note.loc(x + gap + w, y)
+                // the arrow: a triangle from the edge of the note to the point
+                const [ax, ay, bx, by] = side == "above" ? [x - 7, y - gap - 1, x + 7, y - gap - 1]
+                    : side == "left" ? [x - gap - 1, y - 7, x - gap - 1, y + 7]
+                    : [x + gap + 1, y - 7, x + gap + 1, y + 7]
+                arrow.graphics.f(noteColor).mt(ax, ay).lt(x, y).lt(bx, by).cp()
+            }
+            // at the start: both ways to begin, at the same time
+            const startNotes = [["Take a\nmoving pic", 318, 224, "left"], ["Upload a pic\nor video", 918, 34, "left"]]
+            say(...startNotes)
+            // an example photo under the camera's slot, so people see what they will get: a photo that moves.
+            // It goes away when the first real photo comes out
+            const sample = new Container(paperW, paperH)
+            new Rectangle(paperW, paperH, "#F7F5F0").addTo(sample).sha("rgba(0,0,0,.25)", 2, 3, 6)
+            const sampleEdge = (paperW - photoW) / 2
+            new Rectangle(photoW, photoH, accent).loc(sampleEdge, sampleEdge, sample)
+            new Pic("sticker/star-smiley-yellow.webp").sca(.16).centerReg(sample).loc(paperW / 2, sampleEdge + photoH / 2).rot(-14)
+                .animate({ props: { rotation: 14 }, time: .6, rewind: true, loop: true, ease: "quadInOut" }) // waves left and right
+            new Label(`${clipTime}s video loop`, 20, "Special Elite", ink).centerReg(sample).loc(paperW / 2, (sampleEdge + photoH + paperH) / 2)
+            sample.sca(.84).addTo(S).loc((W - paperW * .84) / 2, 366)
+            sample.mouseEnabled = sample.mouseChildren = false // only a picture: presses go through it
+            // after the first photo: one note at a time, while nothing else is going on
+            const tips = [
+                ["Drag a sticker onto a pic", 465, 664, "above"],
+                ["Draw", 100, 668, "above", 70],
+                ["Change background", 57, 602, "above"],
+                ["Add text or date", 168, 602, "above"],
+                ["One more pic", 110, 54, "right"],
+                ["Save it", 969, 602, "above"]
+            ]
+            let tipNo = 0
+            function shutterTip() {
+                const press = [`Press here\nRecords ${clipTime}s`, 334, 224, "left"]
+                if (rollDone) say(press, ["Tap here\nto cancel", 770, 224, "right"]) // see the pad in openBoard()
+                else say(press)
+            }
+            function nextTip() {
+                // no photo left (undone or thrown away): show how to get a new one
+                if (!pics.length) return say(["Take a\nmoving pic", 110, 54, "right"], startNotes[1])
+                say(tips[tipNo++ % tips.length]) // after the last one, start again
+            }
+            // 5s after a note: show the next tip, or wait 5s more if the user is busy
+            function later() {
+                const busy = waking || crayon || tool || saving || askCamera.stage || askSave.stage
+                if (stowed && !busy) nextTip()
+                else tipTimer = timeout(5, later)
+            }
+            const home = { x: polaroid.x, y: polaroid.y }
+            function stow() {
+                polaroid.stopAnimate() // in case it was on its way out
+                stowed = true
+                waking = false
+                polaroid.animate({ props: { x: 15, y: 15, scale: 90 / polaroid.width }, time: .8, ease: "quadInOut" }) // top left corner
+                toolsOnTop()
+                nextTip()
+                if (!recording) camOff()
+            }
+            let waking = false
+            let cam = null // the webcam: made only when the user picks "Turn on camera"
+            // a pop-up question with two buttons; a tap outside the card closes it
+            function makeAsk(question, leftText, leftTap, rightText, rightTap) {
+                const box = new Container(W, H)
+                new Rectangle(W, H, "rgba(30,20,15,.35)").addTo(box).tap(() => box.removeFrom()) // dims the whole canvas
+                new Rectangle(300, 150, cream, "rgba(58,46,40,.3)", 1, 28).sha("rgba(30,20,15,.4)", 0, 8, 24).center(box)
+                const card = new Container(300, 150).center(box) // holds the card's contents, apart so the card's shadow doesn't fall on them
+                new Label(question, 20, "Special Elite", ink).pos(0, 34, CENTER, TOP, card)
+                makeButton(leftText, { width: 121, height: 42, shadow: false, border: "rgba(58,46,40,.35)", borderWidth: 1 })
+                    .pos(24, 32, LEFT, BOTTOM, card) // 24 + 121 + 10 gap + 121 + 24 = 300
+                    .tap(() => { box.removeFrom(); leftTap() })
+                makeButton(rightText, { width: 121, height: 42, shadow: false, bg: ink, roll: "#54443B", color: cream })
+                    .pos(24, 32, RIGHT, BOTTOM, card)
+                    .tap(() => { box.removeFrom(); rightTap() })
+                return box
+            }
+            // shown when the camera is tapped and the webcam isn't on
+            const askCamera = makeAsk("Use camera?", "Upload", () => upload(), "Turn on", () => {
+                say(["Tap Allow\nin your browser", 318, 224, "left"])
+                cam = new Cam() // the browser asks for permission here; the shutter works once cam.ready
+                cam.on("ready", () => stowed ? bringBack() : shutterTip())
+                cam.on("error", () => { cam = null; say(["Camera is off\nUpload instead", 918, 34, "left"]) }) // the next tap asks again
+            })
+            polaroid.tap(() => {
+                if (!cam) return askCamera.addTo(S) // no webcam yet (or the user picked Upload last time): ask
+                if (stowed && !waking) bringBack()
+                else shoot() // anywhere on the camera, not only the round button
+            })
+            // the small camera comes back to the middle for one more photo
+            function bringBack() {
+                waking = true
+                toolsOnTop() // above the photos, so none of them covers the camera
+                camOn(() => polaroid.animate({
+                    props: { x: home.x, y: home.y, scale: 1 }, time: .8, ease: "quadInOut",
+                    call: () => {
+                        stowed = waking = false
+                        limit = shots + 1 // one more photo, then it tucks away again
+                        shutterTip()
+                    }
+                }))
+            }
+            // a new photo slides out of the camera's slot: layered just above the camera (older photos stay under it),
+            // and the mask hides everything above the slot, so the paper appears right out of the slot
+            function eject(pic, done) {
+                toolsOnTop()
+                guide.removeFrom() // no note while the photo comes out
+                sample.removeFrom() // the real one is here
+                pic.pos(0, polaroid.height * 0.13, CENTER, BOTTOM, polaroid)
+                    .addTo(S, S.getChildIndex(polaroid) + 1) // between the camera and the tools
+                    .setMask(mask)
+                pic.animate({
+                    props: { y: pic.y + pic.height }, time: 3, ease: "quadOut",
+                    call: () => {
+                        pic.setMask(null)
+                        pic.reg(CENTER, CENTER, true) // spin around its middle, without moving
+                        pics.push(pic)
+                        if (!crayon && !tool) pic.drag({ all: true }) // only drag when not drawing or typing
+                        done()
+                    }
+                })
+            }
+            const photoScale = 1.05 // every photo on the canvas has this size
+            // later photos go right, then left, then right..., so they don't cover the first one
+            const side = series([325, -325])
+            const scatter = p => p.animate({
+                props: { x: W / 2 + side(), y: H / 2 + rand(-120, 60), rotation: 0, scale: photoScale },
+                time: .8, ease: "quadInOut"
+            })
+            // the canvas itself: after the first photo, crayons draw on the background too
+            const board = new Container(W, H).addTo(S, 1) // just above the background
+            const boardInk = new Container().addTo(board)
+            let boardStrokes = []
+            function openBoard() {
+                const pad = new Rectangle(W, H, clear).addTo(board, 0) // catches presses on the background
+                pad.hitArea = new Rectangle(W, H, black) // a clear shape alone can't be pressed
+                pad.on("mousedown", e => {
+                    if (!stowed && !waking && shots < limit) return stow() // the camera came back but no photo wanted
+                    if (!crayon) return
+                    const p = board.globalToLocal(e.stageX, e.stageY)
+                    boardStrokes = startStroke(boardInk, p)
+                    boardStrokes.forEach(s => s.points = [p]) // remembered, so Save knows where the drawing is
+                })
+                pad.on("pressmove", e => {
+                    if (!crayon) return
+                    const p = board.globalToLocal(e.stageX, e.stageY)
+                    boardStrokes.forEach(s => { s.graphics.lt(p.x, p.y); s.points.push(p) })
+                })
+            }
+            let camSize // the webcam's picture size, to ask for the same size when turning it back on
+            function camOff() {
+                if (!cam?.tag.srcObject?.active) return // already off, or never on (roll finished with uploaded videos)
+                const { width, height } = cam.tag.srcObject.getVideoTracks()[0].getSettings()
+                camSize = { width, height }
+                cam.tag.srcObject.getTracks().forEach(t => t.stop()) // webcam light goes off
+            }
+            function camOn(then) {
+                if (cam.tag.srcObject?.active) return then() // still on: a clip was still recording
+                navigator.mediaDevices.getUserMedia({ video: camSize || true }).then(stream => {
+                    cam.tag.srcObject = stream
+                    cam.tag.play()
+                    then()
+                }).catch(() => waking = false) // camera refused: tap again to retry
+            }
+            // Polaroid film frame colors: classic white, Black Frame, Color Frame edition
+            const paperColors = series(["#F7F5F0", "#1C1C1C", "#1F7CC1", "#E03A3E", "#F28C28", "#F7D117", "#3BAA59"])
+
+            // crayons: tap one to draw on photos in its color, tap it again to drag photos
+            // wax grain texture: holes are where the paper shows through
+            function makeGrain(color, holes) {
+                const c = document.createElement("canvas")
+                c.width = c.height = 64
+                const g = c.getContext("2d")
+                g.fillStyle = color
+                for (let x = 0; x < 64; x += 2) for (let y = 0; y < 64; y++) {
+                    if (Math.random() < holes) continue
+                    g.globalAlpha = .75 + Math.random() * .25
+                    g.fillRect(x, y, 2 + Math.round(Math.random()), 1)
+                }
+                return c
+            }
+            const needPic = (x, y, gap) => say(...(rollDone ? [] : startNotes), ["Add a pic first", x, y, "above", gap])
+            // modes: a crayon draws, Text and Time add words; with neither on you can drag photos
+            let crayon = null // crayon in use
+            let tool = null // "text" or "time" while that button is on
+            const pics = []
+            const history = [] // undo steps, newest last
+            function setMode(newCrayon, newTool) {
+                if ((newCrayon || newTool) && !pics.length) return needPic(newCrayon ? 100 : 168, newCrayon ? 668 : 602, newCrayon ? 70 : 16)
+                const wasBusy = Boolean(crayon || tool)
+                crayon = newCrayon
+                tool = newTool
+                crayons.forEach(k => k.y = k == crayon ? k.homeY - 12 : k.homeY) // the one in use sticks up a little
+                // the button in use stays in the darker cream
+                ;[[textBtn, "text"], [timeBtn, "time"]].forEach(([b, name]) => {
+                    b.backgroundColor = tool == name ? active : cream
+                })
+                const pic = pics[pics.length - 1] // the newest photo: Text and Time point at it
+                if (crayon) say(["Draw anywhere\nTap again to stop", 100, 668, "above", 70])
+                else if (tool && pic) say(["Tap here", pic.x, pic.y - paperH * pic.scaleY / 2, "above"])
+                else if (stowed) nextTip()
+                const busy = Boolean(crayon || tool)
+                if (busy != wasBusy) pics.forEach(p => busy ? p.noDrag() : p.drag({all:true})) // can't draw or type and drag at once
+            }
+            // a crayon line on a photo or on the canvas: wide rough edge plus solid core, undoable
+            function startStroke(layer, p) {
+                const line = crayon.grains.map(([img, w]) => {
+                    const s = new Shape().addTo(layer)
+                    s.graphics.bs(img).ss(w, "round", "round").mt(p.x, p.y)
+                    return s
+                })
+                history.push(() => line.forEach(s => s.removeFrom()))
+                return line
+            }
+            // [name, color from the crayon tip, crayon box inside the image: left, top, right, bottom]
+            // the images have wide transparent margins and crayons of different widths
+            // the bottom tray: 96 tall, 16px above the stage bottom; stickers in it are 60 tall, 16px apart
+            const trayY = H - 16 - 96, trayMid = trayY + 48, itemH = 60, itemGap = 16
+            const crayonW = 26 // every crayon this thick, so they sit nicely next to the stickers
+            // crayons stand in the tray: tips in a row with the sticker tops, the rest hidden inside the tray
+            const crayonBox = new Container().addTo(S)
+            crayonBox.setMask(new Rectangle(itemGap * 2 + 5 * crayonW, 95, clear, null, null, [0, 0, 0, 20]).loc(20, trayY)) // 95: the tray border stays visible
+            const crayons = [
+                ["blue", "#2F3B7F", 173, 104, 402, 1623],
+                ["green", "#258636", 147, 84, 428, 1643],
+                ["yellow", "#FED014", 134, 83, 440, 1644],
+                ["orange", "#FE7D48", 204, 119, 371, 1609],
+                ["red", "#C60E17", 183, 125, 388, 1611]
+            ].map(([name, color, l, t, r, b], i) => {
+                const c = new Bitmap(new Pic(`crayons/crayon-${name}.webp`).image, r - l, b - t, l, t) // crop to the crayon
+                    .sca(crayonW / (r - l)) // same thickness for every crayon
+                    .loc(20 + itemGap + i * crayonW, trayMid - itemH / 2, crayonBox) // side by side at the tray's left end
+                c.homeY = c.y
+                c.grains = [[makeGrain(color, .7), 15], [makeGrain(color, .2), 9]] // rough wide edge, then solid core
+                return c.tap(() => setMode(crayon == c ? null : c, null)) // same crayon again = stop drawing
+            })
+
+            // ZIM Buttons. Bottom left above the crayons: BG on its own, then one pill with Text = type on a photo,
+            // Time = stamp the date, Undo = take back the last step. Top right: Upload. Bottom right: Save
+            const rowY = trayY - 12 - 38 // the control bar, 12px above the tray
+
+            // BG, alone at the bottom left: a random other background; the dot shows the background's color
+            const bgBtn = makeButton("BG", { fit: "BG    " }).loc(20, rowY).tap(() => {
+                const others = bgList.filter(name => name != bgName)
+                setBg(others[rand(others.length - 1)])
+                bgDot.color = bgMain[bgName]
+            })
+            bgBtn.label.x += 10 // room for the dot on the left
+            const bgDot = new Circle(6, bgMain[bgName], "rgba(58,46,40,.25)", 1).loc(22, 19, bgBtn) // hairline so a cream background still shows
+
+            // tool group: flat buttons (no shadow, no border) on one cream pill (padding 4, gap 4), 12px right of BG
+            const tool14 = { height: 30, size: 14, shadow: false, border: clear, borderWidth: 0 }
+            const textBtn = makeButton("Text", tool14).tap(() => setMode(null, tool == "text" ? null : "text"))
+            const timeBtn = makeButton("Time", tool14).tap(() => setMode(null, tool == "time" ? null : "time"))
+            const undoBtn = makeButton("Undo", tool14).tap(() => {
+                const undo = history.pop()
+                if (undo) undo()
+            })
+            const toolBtns = [textBtn, timeBtn, undoBtn]
+            const toolW = 4 + toolBtns.reduce((w, b) => w + b.width + 4, 0)
+            const toolPill = new Rectangle(toolW, 38, cream, "rgba(58,46,40,.12)", 1, 19).alp(.95).sha(...softShadow)
+                .loc(bgBtn.x + bgBtn.width + 12, rowY)
+            toolBtns.reduce((x, b) => { b.loc(x, rowY + 4); return x + b.width + 4 }, toolPill.x + 4)
+
+            // Upload, top right: pick an image from the computer; it comes out of the camera as a photo card
+            const fileInput = document.createElement("input")
+            fileInput.type = "file"
+            fileInput.accept = "image/*,video/*"
+            fileInput.onchange = () => {
+                const file = fileInput.files[0]
+                fileInput.value = "" // so the same file can be picked again
+                if (!file) return
+                if (file.type.startsWith("video/")) {
+                    // a video plays its first 3s on a loop, muted, like the camera clips
+                    const video = document.createElement("video")
+                    video.muted = video.loop = video.playsInline = true
+                    video.ontimeupdate = () => { if (video.currentTime >= clipTime) video.currentTime = 0 }
+                    video.onloadeddata = () => { video.onloadeddata = null; video.play(); addUpload(video) } // only once: looping fires it again
+                    video.onerror = badFile
+                    video.src = URL.createObjectURL(file)
+                    return
+                }
+                const img = new Image()
+                img.onload = () => addUpload(img)
+                img.onerror = badFile
+                img.src = URL.createObjectURL(file)
+            }
+            const badFile = () => say(["Can't open this file\nTry JPG, PNG or MP4", 918, 34, "left"])
+            // pink accent, the one colored button
+            const uploadBtn = makeButton("Upload", { size: 16, bg: accent, roll: "#E39FB1", color: accentInk })
+                .pos(15, 15, RIGHT, TOP)
+                .tap(upload)
+            function upload() { if (!waking) fileInput.click() } // not while the camera is on its way
+            // a small pill under the button, lined up with its right edge
+            const hint = new Label({
+                text: "Photo/video", size: 12, font: "Hanken Grotesk", color: ink, // short, so it stays narrower than Upload
+                backgroundColor: cream, paddingH: 10, paddingV: 4, corner: 11
+            }).pos(15, 15 + 38 + 6, RIGHT, TOP)
+            function addUpload(img) { // an image or a playing video
+                // crop the longer side so the image fills the photo window, like the camera picture does
+                const iw = img.videoWidth || img.width, ih = img.videoHeight || img.height
+                let w = iw, h = ih
+                if (w / h > photoW / photoH) w = h * photoW / photoH
+                else h = w * photoH / photoW
+                const isVideo = !!img.videoWidth
+                let picture = new Bitmap(img, w, h, (iw - w) / 2, (ih - h) / 2) // the middle of the image
+                if (isVideo) {
+                    // cover crop: the whole video, scaled to fill the photo area, centered, masked to it; all in one container
+                    picture = new Container(photoW, photoH)
+                    const clip = new Bitmap(img, iw, ih).sca(Math.max(photoW / iw, photoH / ih)).center(picture)
+                    clip.setMask(new Rectangle(photoW, photoH, clear).addTo(picture)) // only its shape clips; clear so it never shows
+                    clip.alp(0).animate({ props: { alpha: 1 }, time: 2, wait: 2 }) // develops slowly, like a camera shot
+                }
+                const pic = makePic(picture)
+                pic.moving = isVideo
+                // the first upload counts as the first photo, so the camera tucks away after it
+                const counts = !rollDone
+                if (counts) shots++
+                const last = counts && shots == limit
+                history.push(() => {
+                    pic.gone = true
+                    const wasOut = pics.includes(pic)
+                    pic.stopAnimate().removeFrom()
+                    if (wasOut) pics.splice(pics.indexOf(pic), 1)
+                    else if (pic.trip) stow() // undone before it was out: tuck the camera away again
+                    if (counts && (!rollDone || !wasOut)) shots-- // same as undoing a camera shot
+                })
+                // camera out: the image just comes out of it (after the roll it joins the others)
+                if (!stowed) return eject(pic, () => { if (last || rollDone) endRoll(pic) })
+                // camera tucked away: it comes out (webcam stays off), the image comes out, it tucks away again
+                pic.trip = waking = true
+                toolsOnTop() // above the photos
+                polaroid.animate({
+                    props: { x: home.x, y: home.y, scale: 1 }, time: .8, ease: "quadInOut",
+                    call: () => { if (!pic.gone) eject(pic, () => { scatter(pic); stow() }) }
+                })
+            }
+
+            const download = (file, name) => {
+                const a = document.createElement("a")
+                a.href = URL.createObjectURL(file)
+                a.download = name
+                a.click()
+            }
+            // paint(ctx) draws into a w x h canvas (at 2x for sharpness). wantPng: download it as a picture.
+            // wantVideo: download 3s of video (one loop of the clips), by repainting it 30 times a second while recording
+            let saving = false // true while the video is being recorded
+            const saved = () => say(["Saved!\nSee your Downloads", 969, 602, "above"])
+            function record(name, w, h, paint, matte, wantPng, wantVideo) {
+                const out = document.createElement("canvas")
+                out.width = w * 2
+                out.height = h * 2
+                const ctx = out.getContext("2d")
+                const draw = fill => {
+                    ctx.setTransform(2, 0, 0, 2, 0, 0)
+                    ctx.clearRect(0, 0, w, h)
+                    if (fill) {
+                        ctx.fillStyle = fill
+                        ctx.fillRect(0, 0, w, h)
+                    }
+                    paint(ctx)
+                }
+                draw()
+                if (wantPng) out.toBlob(png => download(png, `${name}.png`)) // the PNG keeps see-through parts
+                if (!wantVideo) return saved()
+                saving = true
+                saveBtn.text = "Saving"
+                say(["Saving\nPlease wait", 969, 602, "above"])
+                draw(matte) // mp4 can't be see-through, so the video gets a matte behind
+                const rec = new MediaRecorder(out.captureStream(30), { mimeType: videoType })
+                rec.ondataavailable = e => download(e.data, `${name}.${videoType.split("/")[1]}`)
+                rec.onstop = () => {
+                    saving = false
+                    saveBtn.text = "Save"
+                    saved()
+                }
+                const loop = interval(1 / 30, () => draw(matte))
+                rec.start()
+                timeout(clipTime, () => { loop.clear(); rec.stop() })
+            }
+            const videoType = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm" // webm only where mp4 can't be made (Firefox)
+
+            // Save = the photos and drawings plus a bit of space around them: drawing, words and photos, with or without the background. No camera, tools or buttons.
+            // Without the background, the PNG is see-through and the video gets a light gray behind
+            const saveBtn = makeButton("Save", {
+                fit: "Saving", bg: ink, roll: "#4A3C35", color: cream, border: "rgba(255,248,236,.35)", borderWidth: 1
+            }).pos(15, rowY, RIGHT, TOP).tap(() => {
+                if (saving) return
+                if (!pics.length) return needPic(969, 602)
+                if (recording) return say(["Still recording", 969, 602, "above"])
+                askSave.addTo(S)
+            })
+            const askSave = makeAsk("Keep the background?", "No", () => saveCanvas(false), "Yes", () => saveCanvas(true))
+            // something moves: save a video. Nothing moves: save a picture. Without the background there is always a picture too
+            function saveArea() {
+                const xs = [], ys = [] // the edges of every photo and every point of the drawings
+                pics.forEach(p => {
+                    const b = p.getTransformedBounds()
+                    xs.push(b.x, b.x + b.width)
+                    ys.push(b.y, b.y + b.height)
+                })
+                boardInk.children.forEach(s => s.points.forEach(p => { xs.push(p.x); ys.push(p.y) }))
+                const left = Math.round(Math.min(...xs) - saveSpace), right = Math.round(Math.max(...xs) + saveSpace)
+                const top = Math.round(Math.min(...ys) - saveSpace), bottom = Math.round(Math.max(...ys) + saveSpace)
+                return { left, top, width: right - left, height: bottom - top }
+            }
+            function saveCanvas(withBg) {
+                const area = saveArea(), moving = pics.some(p => p.moving)
+                record("polaroid", area.width, area.height, ctx => {
+                    ctx.translate(-area.left, -area.top)
+                    S.children.filter(c => (withBg && c == bgTile) || c == board || pics.includes(c)).forEach(c => {
+                        ctx.save()
+                        c.updateContext(ctx) // its place, tilt and shadow on the stage
+                        c.draw(ctx)
+                        ctx.restore()
+                    })
+                }, "#D9D9D9", !withBg || !moving, moving)
+            }
+
+            // bin, alone at the bottom right, 60px tall like the stickers: drop a photo on it to throw it away
+            const bin = new Pic("bin.webp").sca(itemH / 378).centerReg(S)
+            bin.loc(W - 15 - bin.width / 2, trayMid) // right edge lines up with Save, centered with the tray
+
+            // credit line: small and faint inside the sticker tray, bottom right, under the stickers (they end 18px above the tray bottom)
+            const credit = new Label("© Ashley · Built with ZIM.js · Images from Pinterest, rights belong to original creators", 9, "Special Elite", hintInk).alp(.55)
+            credit.loc(bin.x - bin.width / 2 - 12 - 16 - credit.width, trayY + 96 - 4 - credit.height) // 16px in from the tray's right edge, 4px up from its bottom
+            // not draggable; Save only draws photos and drawing, so it stays out
+
+            // tap a photo: Text puts a typewriter-font text box there, Time puts today's date; both can be dragged
+            function addText(pic, p) {
+                const tag = tool == "time" ? addDate(pic, p) : addBox(pic, p)
+                // press the text or date, not drag the whole photo; but with Text or Time on, let the press
+                // through so you can place a new one next to it (the text box is wider than its letters)
+                tag.on("mousedown", e => { if (!tool) e.stopPropagation() })
+                setMode(null, null) // one per tap, then back to dragging
+                history.push(() => tag.dispose())
+            }
+            function addBox(pic, p) {
+                const box = new TextInput({
+                    width: 200, size: 18, font: "Special Elite",
+                    color: pic.textColor, cursorColor: pic.textColor,
+                    backgroundColor: clear, borderColor: clear, // just the letters on the paper
+                    shadowColor: -1, shadowBlur: 0 // no default box shadow
+                })
+                // a text box handles the mouse itself, so put it in a holder:
+                // when not typing, the holder takes the presses (drag moves it, a click opens the box for typing again)
+                const holder = new Container().loc(p.x, p.y - box.height / 2, pic)
+                box.addTo(holder)
+                box.focus = true // start typing right away
+                box.label.on("blur", () => holder.mouseChildren = false)
+                holder.tap(() => {
+                    holder.mouseChildren = true
+                    box.focus = true
+                })
+                // move by hand: ZIM drag() did not move this holder in testing
+                let grab
+                holder.on("mousedown", e => {
+                    const q = pic.globalToLocal(e.stageX, e.stageY)
+                    grab = { x: q.x - holder.x, y: q.y - holder.y } // where on the box you pressed
+                })
+                holder.on("pressmove", e => {
+                    if (holder.mouseChildren) return // typing, not moving
+                    const q = pic.globalToLocal(e.stageX, e.stageY)
+                    holder.loc(q.x - grab.x, q.y - grab.y)
+                })
+                return holder
+            }
+            function addDate(pic, p) {
+                // date like "10 Dec 2026" (own month list, so every month is 3 letters)
+                const now = new Date()
+                const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+                const date = new Label(`${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`, 14, "Special Elite", pic.textColor)
+                return date.loc(p.x, p.y - date.height / 2, pic).drag() // a plain label: nothing to edit, just drag it
+            }
+
+            // stickers: a strip from the crayons to the bin. Drag sideways (or swipe the trackpad) to look through them;
+            // pull one up out of the strip and drop it on a photo to stick it there
+            // the cream tray runs from BG's left edge to 12px before the bin, behind the crayons
+            const trayRight = bin.x - bin.width / 2 - 12
+            const trayBox = new Rectangle(trayRight - 20, 96, cream, "rgba(58,46,40,.3)", 1, 20).sha(...softShadow)
+                .loc(20, trayY, S, S.getChildIndex(crayonBox))
+            const trayX = 20 + itemGap + 5 * crayonW + itemGap, trayW = trayRight - itemGap - trayX // where stickers show
+            // every sticker 60 tall; very wide ones (the glasses) fit in a 60 x 60 box instead
+            const stickerScale = (w, h) => itemH / (w > 2 * h ? w : h)
+            const stickerW = stickerList.map(([, l, t, r, b]) => (r - l) * stickerScale(r - l, b - t))
+            const contentW = stickerW.reduce((sum, w) => sum + w + itemGap, -itemGap)
+            const tray = new Container().loc(trayX, trayMid)
+            tray.setMask(new Rectangle(trayW, 96, clear).loc(trayX, trayY)) // hide stickers outside the strip
+            const trayPad = new Rectangle(contentW, 96, clear).loc(0, -48, tray) // swipe on the gaps too
+            trayPad.hitArea = new Rectangle(contentW, 96, black) // a clear shape alone can't be pressed
+            let nextX = 0
+            stickerList.forEach(([name, l, t, r, b], i) => {
+                const make = () => new Bitmap(new Pic(`sticker/${name}.webp`).image, r - l, b - t, l, t) // crop to the sticker
+                    .sca(stickerScale(r - l, b - t))
+                    .centerReg(S)
+                make().loc(nextX + stickerW[i] / 2, 0, tray).make = make
+                nextX += stickerW[i] + itemGap // equal gaps
+            })
+            const scrollTray = x => tray.x = Math.min(trayX, Math.max(trayX + trayW - contentW, x)) // stop at both ends
+            let press
+            tray.on("mousedown", e => press = { x: e.stageX, y: e.stageY, from: tray.x, sticker: e.target.make && e.target })
+            tray.on("pressmove", e => {
+                const p = S.globalToLocal(e.stageX, e.stageY), start = S.globalToLocal(press.x, press.y)
+                const dx = p.x - start.x, dy = p.y - start.y
+                // decide once, after a small move: up or down = pull the sticker out, sideways = swipe the strip
+                if (!press.mode && Math.hypot(dx, dy) > 6) press.mode = press.sticker && Math.abs(dy) > Math.abs(dx) ? "pull" : "swipe"
+                if (press.mode == "swipe") scrollTray(press.from + dx)
+                if (press.mode == "pull") (press.ghost = press.ghost || press.sticker.make()).loc(p.x, p.y).top()
+            })
+            tray.on("pressup", () => {
+                const ghost = press.ghost
+                if (!ghost) return
+                // the top photo under the sticker's center, if any; dropped anywhere else, it fades away
+                const target = pics.filter(p => p.hitTestReg(ghost)).sort((a, b) => S.getChildIndex(b) - S.getChildIndex(a))[0]
+                if (!target) {
+                    if (pics.length) say(["Drop it on a pic", 465, 664, "above"])
+                    else needPic(465, 664)
+                }
+                if (!target) return ghost.animate({ props: { alpha: 0, scale: 0 }, time: .2, call: () => ghost.removeFrom() })
+                ghost.addTo(target) // addTo keeps it where it was dropped
+                // handles to scale, rotate and move it; tap it to show or hide them
+                ghost.transform({ stretchX: false, stretchY: false, showReg: false, showRotate: true }) // round handles = rotate
+                ghost.on("mousedown", e => e.stopPropagation()) // press the sticker, not drag the whole photo
+                // moved onto the bin (center within 60px, like photos): it shrinks into the bin; Undo brings it back
+                ghost.on("transformed", () => {
+                    const c = ghost.localToGlobal(0, 0), b = bin.localToGlobal(0, 0) // centers, both centerReg
+                    if (!ghost.parent || Math.hypot(c.x - b.x, c.y - b.y) > 60 * S.scaleX) return
+                    const parent = ghost.parent, spot = { x: ghost.x, y: ghost.y, scale: ghost.scaleX }, to = parent.globalToLocal(b.x, b.y)
+                    ghost.transformControls.hide()
+                    ghost.animate({ props: { x: to.x, y: to.y, scale: 0, alpha: 0 }, time: .3, call: () => ghost.removeFrom() })
+                    history.push(() => ghost.stopAnimate().addTo(parent).loc(spot.x, spot.y).sca(spot.scale).alp(1))
+                })
+                history.push(() => {
+                    ghost.transformControls.dispose()
+                    ghost.removeFrom()
+                })
+            })
+            // trackpad or mouse wheel over the strip scrolls it too
+            window.addEventListener("wheel", e => {
+                const m = S.globalToLocal(S.mouseX, S.mouseY)
+                if (m.y > trayY && m.x > trayX && m.x < trayX + trayW) scrollTray(tray.x - (e.deltaX || e.deltaY))
+            })
+            // a photo card: paper in the next film color with a soft shadow, the picture near the top,
+            // a layer for crayon lines; press it to tilt it, drag it onto the bin to throw it away
+            // the first photo goes to the middle, ready to decorate; later ones join it. Then the camera tucks away
+            function endRoll(pic) {
+                if (!rollDone) {
+                    rollDone = true
+                    tipNo = 0 // start with the first decorating tip
+                    pic.animate({ props: { x: W / 2, y: H / 2 - 60, rotation: 0, scale: photoScale }, time: .8, ease: "quadInOut" })
+                    openBoard() // from now on, crayons draw on the background too
+                } else scatter(pic)
+                stow()
+            }
+            function makePic(picture) {
+                const pic = new Container(paperW, paperH)
+                const paperColor = paperColors() // next color each photo
+                pic.textColor = ["#F7F5F0", "#F28C28", "#F7D117"].includes(paperColor) ? "#2B2B2B" : "#F7F5F0" // dark text on light paper
+                new Rectangle(paperW, paperH, paperColor).addTo(pic)
+                    .sha("rgba(0,0,0,.25)", 2, 3, 6) // soft shadow under the paper only
+                const margin = (paperW - photoW) / 2
+                picture.siz(photoW, photoH).loc(margin, margin, pic)
+                // crayon lines go in ink, which stays above photo and video
+                const ink = new Container().addTo(pic)
+                let strokes = []
+                pic.on("mousedown", e => {
+                    const p = pic.globalToLocal(e.stageX, e.stageY)
+                    if (tool) return addText(pic, p)
+                    if (!crayon) {
+                        if (!pics.includes(pic)) return // still sliding out
+                        pic.before = { x: pic.x, y: pic.y, rotation: pic.rotation, scale: pic.scaleX } // where Undo puts it back from the bin
+                        // left third tilts clockwise, right third counter-clockwise, middle goes straight
+                        const third = Math.floor(p.x / (paperW / 3)) // p is unscaled, so compare with the unscaled width
+                        const turn = third <= 0 ? rand(5, 20) : third >= 2 ? -rand(5, 20) : 0
+                        return pic.animate({ props: { rotation: turn }, time: .2 })
+                    }
+                    strokes = startStroke(ink, p)
+                })
+                pic.on("pressmove", e => {
+                    if (!crayon) return
+                    const p = pic.globalToLocal(e.stageX, e.stageY)
+                    strokes.forEach(s => s.graphics.lt(p.x, p.y))
+                })
+                // let go of a photo over the bin: it shrinks into the bin; Undo brings it back
+                pic.on("pressup", e => {
+                    if (crayon || tool || !pics.includes(pic)) return // only a finished photo being dragged
+                    // the bin is small, so anywhere within 60px of its center counts
+                    if (Math.hypot(e.stageX - bin.x, e.stageY - bin.y) > 60) return
+                    const spot = pic.before
+                    pics.splice(pics.indexOf(pic), 1)
+                    pic.animate({ props: { x: bin.x, y: bin.y, scale: 0, alpha: 0 }, time: .3, call: () => pic.removeFrom() })
+                    history.push(() => {
+                        pic.stopAnimate().addTo(S).sca(spot.scale).alp(1).loc(spot.x, spot.y).rot(spot.rotation)
+                        pics.push(pic)
+                        if (crayon || tool) pic.noDrag() // match the current mode
+                    })
+                })
+                return pic
+            }
+            function toolsOnTop() {
+                polaroid.top() // above older photos, so they can't cover it and it can always be tapped
+                trayBox.top()
+                crayonBox.top() // crayons stay above new photos
+                tray.top() // stickers too
+                ;[toolPill, textBtn, timeBtn, undoBtn, saveBtn, bgBtn, uploadBtn, hint, bin, credit].forEach(b => b.top()) // buttons and bin too
+            }
+
+            function shoot() {
+                if (!cam?.ready || stowed || shots == limit) return // webcam not on yet, camera tucked away, or no shots left until it is
+                const last = ++shots == limit // put the camera away once the photo is out
+                const bitmap = new Bitmap(cam)
+                const pic = makePic(bitmap)
+                bitmap.alp(0).animate({ props: { alpha: 1 }, time: 2, wait: 2 }) // develops slowly
+
+                // record 3s from the cam, then loop it on the paper over the still photo
+                const chunks = []
+                const rec = new MediaRecorder(cam.tag.srcObject)
+                rec.ondataavailable = e => chunks.push(e.data)
+                rec.onstop = () => {
+                    if (!--recording && stowed) camOff() // the last clip is done
+                    const video = document.createElement("video")
+                    video.muted = video.loop = video.playsInline = true
+                    video.src = URL.createObjectURL(chunks[0]) // not new Blob(): in ZIM, Blob is a shape
+                    video.onloadeddata = () => {
+                        if (!pic.stage) return // photo was undone
+                        const clip = new Bitmap(video, video.videoWidth, video.videoHeight)
+                            .siz(bitmap.width, bitmap.height)
+                            // start at right edge because we flip it; layer it just above the still photo,
+                            // so crayon lines and stickers stay on top of the video
+                            .loc(bitmap.x + bitmap.width, bitmap.y, pic, pic.getChildIndex(bitmap) + 1)
+                            .alp(bitmap.alpha)
+                            .animate({ alpha: 1 }, 1)
+                        clip.scaleX *= -1 // cam shows mirrored, the recording is not
+                        video.play()
+                        pic.moving = true
+                    }
+                }
+                rec.start()
+                recording++
+                timeout(clipTime, () => rec.stop())
+
+                eject(pic, () => { if (last) endRoll(pic) })
+                say(["Recording\nKeep moving", 334, 224, "left"])
+                // count down in the lens while recording: 3, 2, 1
+                let left = clipTime
+                const count = new Label(left, 64, "Special Elite", cream).centerReg(polaroid).loc(204, 170)
+                interval(1, tick => {
+                    count.text = --left
+                    if (left < 1) { tick.clear(); count.removeFrom() }
+                })
+                history.push(() => {
+                    const wasOut = pics.includes(pic)
+                    pic.stopAnimate().removeFrom() // stop: an unfinished slide-out would add it back to pics
+                    if (wasOut) pics.splice(pics.indexOf(pic), 1)
+                    // you get the shot back during the roll, or if it was still sliding out
+                    if (!rollDone || !wasOut) shots--
+                })
+            }
+
+        } // end ready
+
+    </script>
+    <meta name="viewport" content="width=device-width, user-scalable=no" />
+    <style>
+        .loading {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+            gap: 20px;
+            background: #FFF8EC;
+            color: #3A2E28;
+            font: 15px "Courier New", monospace;
+            transition: opacity .5s ease;
+        }
+
+        .loading.is-done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* a small white photo; the picture inside slowly appears, like real film */
+        .loading-photo {
+            padding: 8px 8px 28px;
+            background: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(58, 46, 40, .2);
+            transform: rotate(-4deg);
+        }
+
+        .loading-photo div {
+            width: 96px;
+            height: 80px;
+            background: #EBB0BF;
+            animation: develop 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes develop {
+            from { opacity: .15; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loading-photo div { animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading screen: covers the page until ready() runs -->
+    <div class="loading">
+        <div class="loading-photo"><div></div></div>
+        <p>Loading</p>
+    </div>
+</body>
+
+</html>

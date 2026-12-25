@@ -82,19 +82,48 @@ if (daypart) {
     daypart.textContent = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
 }
 
-// ===== Hero: design → code → ship, every 1.5 seconds =====
-// This only moves two class names. The smooth movement itself is in style.css (.swap-words).
-const swapWords = document.querySelectorAll(".swap-words span");
+// ===== Hero: design → code → ship → the whole sentence, stay a while, start again =====
+// This only adds and removes class names. The smooth movement itself is in style.css (.swap-words, .word-window).
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (swapWords.length && !lessMotion) {
-    let current = 0;
-    setInterval(() => {
-        const next = (current + 1) % swapWords.length; // 0, 1, 2, then back to 0
-        swapWords.forEach((word) => word.classList.remove("is-out"));
-        swapWords[current].classList.replace("is-on", "is-out");
-        swapWords[next].classList.add("is-on");
-        current = next;
-    }, 1500);
+const wordWindow = document.querySelector(".word-window");
+if (wordWindow) {
+    const [bigRow, sentence] = wordWindow.children;
+    const [design, code, ship] = document.querySelectorAll(".swap-words span");
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms)); // 1000 = 1 second
+    const swap = (oldOne, newOne) => {
+        oldOne.classList.replace("is-on", "is-out"); // rolls up and away
+        newOne.classList.add("is-on"); // rolls in from below
+    };
+
+    // Read this from top to bottom, like a script
+    const play = async () => {
+        while (true) {
+            await wait(1000);
+            sentence.classList.remove("is-out"); // back to waiting below
+            swap(design, code);
+            await wait(1000);
+            swap(code, ship);
+            await wait(1000);
+            swap(bigRow, sentence);
+
+            // While the sentence is in view, put the big word back to "design" (nobody sees this)
+            await wait(1000);
+            bigRow.classList.remove("is-out");
+            design.classList.remove("is-out");
+            code.classList.remove("is-out");
+            swap(ship, design);
+
+            await wait(4000); // the sentence stays
+            ship.classList.remove("is-out");
+            swap(sentence, bigRow);
+        }
+    };
+
+    if (lessMotion) {
+        swap(bigRow, sentence); // no movement: only show the whole sentence
+    } else {
+        play();
+    }
 }
 
 // ===== Sidebar role cards: stack at the bottom of the scroll area =====
@@ -158,4 +187,82 @@ if (cursorDot && matchMedia("(hover: hover) and (pointer: fine)").matches) {
         cursorDot.classList.toggle("is-big", Boolean(event.target.closest("a, button")));
     });
     document.documentElement.addEventListener("pointerleave", () => cursorDot.classList.remove("is-visible"));
+}
+
+// ===== Polaroid booth: open the app in a popup =====
+const boothDialog = document.querySelector(".booth-dialog");
+if (boothDialog) {
+    const booth = boothDialog.querySelector("iframe");
+    const openBooth = () => {
+        booth.src = "fun/polaroid/index.html"; // load the app only now, so the homepage stays fast
+        boothDialog.showModal();
+    };
+    document.querySelector(".fun-stage").addEventListener("click", openBooth);
+    // Closing empties the frame, so the camera turns off
+    boothDialog.addEventListener("close", () => {
+        booth.src = "about:blank";
+    });
+    // The link ashleymadesign.com/#booth opens the popup right away, and it can't be closed.
+    // For now only: delete this block when the portfolio is ready.
+    if (location.hash === "#booth") {
+        boothDialog.classList.add("is-locked"); // style.css hides the Close button
+        boothDialog.setAttribute("closedby", "none"); // the Esc key does nothing
+        boothDialog.addEventListener("cancel", (event) => event.preventDefault()); // same, for older browsers
+        openBooth();
+    }
+}
+
+// ===== Fun space cover: a short demo of the Polaroid booth, again and again =====
+// Read play() from top to bottom, like a script. add("...") adds a class name; style.css does the movement.
+const cover = document.querySelector(".fun-stage");
+if (cover) {
+    const newPhoto = cover.querySelector(".cover-photo video");
+    const catPlay = cover.querySelector(".cover-play");
+    const catPet = cover.querySelector(".cover-pet");
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms)); // 1000 = 1 second
+    const add = (...names) => cover.classList.add(...names);
+    const start = (video) => {
+        video.currentTime = 0; // always begin at the still picture
+        video.play().catch(() => {}); // not allowed to play (phone saving battery): the picture stays
+    };
+
+    const play = async () => {
+        while (true) {
+            await wait(600);
+            add("is-printing"); // the paper comes out of the camera
+            await wait(1300);
+            add("is-big");
+            await wait(500);
+            start(newPhoto);
+            add("is-alive"); // the picture appears and moves
+            await wait(1500);
+            add("has-star");
+            await wait(800);
+            add("has-heart");
+            await wait(800);
+            add("has-hi");
+            await wait(600);
+            add("has-date");
+            await wait(1200);
+            add("is-landed"); // it flies to its place on the line
+
+            await wait(1200);
+            start(catPlay); // the photo next to it wakes up
+            await wait(700);
+            start(catPet); // then the other one
+            await wait(3800);
+            add("is-gone");
+            await wait(700);
+            newPhoto.pause();
+            [catPlay, catPet].forEach((video) => (video.currentTime = 0)); // back to their still pictures
+            cover.className = "fun-stage"; // take all the names away and start again
+        }
+    };
+
+    if (lessMotion) {
+        // no movement: show the finished photo in its place
+        add("is-printing", "is-big", "is-alive", "has-star", "has-heart", "has-hi", "has-date", "is-landed");
+    } else {
+        play();
+    }
 }
