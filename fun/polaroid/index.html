@@ -634,6 +634,8 @@
                 const holder = new Container().loc(p.x, p.y - box.height / 2, pic)
                 box.addTo(holder)
                 box.focus = true // start typing right away
+                // ZIM blocks the space key so the page can't scroll: stop that while typing
+                box.label.hiddenInput.addEventListener("keydown", e => e.stopPropagation())
                 box.label.on("blur", () => holder.mouseChildren = false)
                 holder.tap(() => {
                     holder.mouseChildren = true
