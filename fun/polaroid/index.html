@@ -102,6 +102,10 @@
             "tartan-red-green.webp": "#A51E22", "argyle-christmas.webp": "#59654A", "tartan-red.webp": "#6E1018"
         }
 
+        // sound effects in assets/sound/ (free to use, CC0). sound("pick") plays pick.mp3
+        const soundList = ["shutter", "tick", "paper", "swoosh", "click", "pick", "stick", "undo", "key", "stamp"]
+        const sound = name => new Aud(`sound/${name}.mp3`).play()
+
         // all images live in assets/, so names below are relative to that folder
         new Frame(FIT, 1024, 768, light, dark, ready, [
             "polaroid.webp",
@@ -110,6 +114,7 @@
             "crayons/crayon-green.webp", "crayons/crayon-blue.webp",
             ...stickerList.map(([name]) => `sticker/${name}.webp`),
             "bin.webp", // cropped to the bin, no empty border
+            ...soundList.map(name => `sound/${name}.mp3`),
             "gf_Special+Elite", // typewriter font from Google Fonts: buttons and words on photos
             "gf_Hanken+Grotesk" // the website's text font: help notes
         ], "assets/");
@@ -145,6 +150,7 @@
                     backgroundColor: bg, rollBackgroundColor: roll, borderColor: border, borderWidth,
                     shadowColor: -1 // no default ZIM shadow; the soft one below instead
                 })
+                b.on("click", () => sound("click")) // every button clicks
                 return shadow ? b.sha(...softShadow) : b
             }
 
@@ -238,6 +244,7 @@
             const home = { x: polaroid.x, y: polaroid.y }
             function stow() {
                 polaroid.stopAnimate() // in case it was on its way out
+                sound("swoosh")
                 stowed = true
                 waking = false
                 polaroid.animate({ props: { x: 15, y: 15, scale: 90 / polaroid.width }, time: .8, ease: "quadInOut" }) // top left corner
@@ -291,6 +298,7 @@
             // and the mask hides everything above the slot, so the paper appears right out of the slot
             function eject(pic, done) {
                 toolsOnTop()
+                sound("paper")
                 guide.removeFrom() // no note while the photo comes out
                 sample.removeFrom() // the real one is here
                 pic.pos(0, polaroid.height * 0.13, CENTER, BOTTOM, polaroid)
@@ -430,6 +438,7 @@
             const bgBtn = makeButton("BG", { fit: "BG    " }).loc(20, rowY).tap(() => {
                 const others = bgList.filter(name => name != bgName)
                 setBg(others[rand(others.length - 1)])
+                sound("swoosh")
                 bgDot.color = bgMain[bgName]
             })
             bgBtn.label.x += 10 // room for the dot on the left
@@ -441,7 +450,9 @@
             const timeBtn = makeButton("Time", tool14).tap(() => setMode(null, tool == "time" ? null : "time"))
             const undoBtn = makeButton("Undo", tool14).tap(() => {
                 const undo = history.pop()
-                if (undo) undo()
+                if (!undo) return
+                undo()
+                sound("undo")
             })
             const toolBtns = [textBtn, timeBtn, undoBtn]
             const toolW = 4 + toolBtns.reduce((w, b) => w + b.width + 4, 0)
@@ -635,7 +646,10 @@
                 box.addTo(holder)
                 box.focus = true // start typing right away
                 // ZIM blocks the space key so the page can't scroll: stop that while typing
-                box.label.hiddenInput.addEventListener("keydown", e => e.stopPropagation())
+                box.label.hiddenInput.addEventListener("keydown", e => {
+                    e.stopPropagation()
+                    sound("key")
+                })
                 box.label.on("blur", () => holder.mouseChildren = false)
                 holder.tap(() => {
                     holder.mouseChildren = true
@@ -656,6 +670,7 @@
             }
             function addDate(pic, p) {
                 // date like "10 Dec 2026" (own month list, so every month is 3 letters)
+                sound("stamp")
                 const now = new Date()
                 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
                 const date = new Label(`${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`, 14, "Special Elite", pic.textColor)
@@ -694,7 +709,12 @@
                 // decide once, after a small move: up or down = pull the sticker out, sideways = swipe the strip
                 if (!press.mode && Math.hypot(dx, dy) > 6) press.mode = press.sticker && Math.abs(dy) > Math.abs(dx) ? "pull" : "swipe"
                 if (press.mode == "swipe") scrollTray(press.from + dx)
-                if (press.mode == "pull") (press.ghost = press.ghost || press.sticker.make()).loc(p.x, p.y).top()
+                if (press.mode != "pull") return
+                if (!press.ghost) {
+                    press.ghost = press.sticker.make()
+                    sound("pick")
+                }
+                press.ghost.loc(p.x, p.y).top()
             })
             tray.on("pressup", () => {
                 const ghost = press.ghost
@@ -707,6 +727,7 @@
                 }
                 if (!target) return ghost.animate({ props: { alpha: 0, scale: 0 }, time: .2, call: () => ghost.removeFrom() })
                 ghost.addTo(target) // addTo keeps it where it was dropped
+                sound("stick")
                 // handles to scale, rotate and move it; tap it to show or hide them
                 ghost.transform({ stretchX: false, stretchY: false, showReg: false, showRotate: true }) // round handles = rotate
                 ghost.on("mousedown", e => e.stopPropagation()) // press the sticker, not drag the whole photo
@@ -825,6 +846,7 @@
                     }
                 }
                 rec.start()
+                sound("shutter")
                 recording++
                 timeout(clipTime, () => rec.stop())
 
@@ -836,6 +858,7 @@
                 interval(1, tick => {
                     count.text = --left
                     if (left < 1) { tick.clear(); count.removeFrom() }
+                    else sound("tick")
                 })
                 history.push(() => {
                     const wasOut = pics.includes(pic)
